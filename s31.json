@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.3.3-rc118-koko93",
+  "version": "0.3.3-rc118-koko94",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko93-lockbatt.bin",
-  "sha256": "e97094873a8f40c55733fb0d6db6d6d58c855e9a2ce75a43226eaddc4c11a793",
-  "notes": "koko93\n1. 改用自架 OTA 更新\n2. 含 koko92 鎖屏充電 tick 修正（待實機測試）",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko94-lockbatt.bin",
+  "sha256": "78032c9a56338f98950e91ef0775378b29e1ec6dd5e5504e26049c12039c4a6d",
+  "notes": "koko94\n1. 聯網 OTA 狀態訊息改為繁體",
   "size": 5173840
 }
