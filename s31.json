@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.3.3-rc118-koko96",
+  "version": "0.3.3-rc118-koko97",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko96-lockbatt.bin",
-  "sha256": "a0b52389203981f39384ef17be0862d373589fdd07cb5738afa160f410ba6e08",
-  "notes": "koko96 診斷版\n票根顯示檢查次數",
-  "size": 5173840
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko97-lockbatt.bin",
+  "sha256": "192936a81f0b8341d2cb3ae174cab68cd5c4c983b4c3e4d0d4c0f639ab076715",
+  "notes": "koko97 診斷版\n系統升級頁顯示刷新檢查步驟",
+  "size": 5174368
 }
