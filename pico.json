@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "version": "0.3.3-rc110-kopi60",
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_rc110-kopi60-lockbatt.bin",
+  "sha256": "ad9da25404ef7ec47ae8956924c6bdc36f972b1c05f90f970dc964683e05a695",
+  "notes": "kopi60\n1. 改用自架 OTA 更新\n2. 含 kopi59 鎖屏 hook 修正（尚不顯示電量）",
+  "size": 4176704
+}
