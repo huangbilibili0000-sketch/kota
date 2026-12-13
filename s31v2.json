@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko2",
+  "version": "2.0.0-rc118-koko3",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko2.bin",
-  "sha256": "58e87f4dcab0b2e245bce275781fe29d15ae6362473c17155af807fd0090712f",
-  "notes": "2.0 koko2（原始碼版）\n1. 系統語言新增「繁體中文」\n2. 內建字型改為原俠正楷，系統字號預設 190%",
-  "size": 5239504
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko3.bin",
+  "sha256": "074b3733d0ae6152966530f174caacf2c95c4d51d803f5d0d9fc275bd7fd75aa",
+  "notes": "2.0 koko3（原始碼版）\n1. 系統語言新增「繁體中文」\n2. 內建原俠正楷，系統字號預設 190%\n3. 首頁改為 koko102 版面",
+  "size": 5235568
 }
