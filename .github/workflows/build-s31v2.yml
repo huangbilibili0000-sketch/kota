@@ -41,12 +41,25 @@ jobs:
             --output build/boards --s31-pie --s31-reader-panel37 --s31-shelf37 \
             --s31-settings-short-motion --s31-early-power-key --s31-rc110-ripple
           ls -la build/boards/packages
+      - name: Size report
+        shell: bash
+        working-directory: src
+        run: |
+          . "$IDF_PATH/export.sh"
+          mkdir -p "$RUNNER_TEMP/size"
+          map=$(find build -name "*.map" -size +100k | head -1); echo "map: $map"
+          gzip -c "$map" > "$RUNNER_TEMP/size/firmware.map.gz"
+          python -m esp_idf_size --format json --archives "$map" > "$RUNNER_TEMP/size/archives.json" || true
+          python -m esp_idf_size --format json --files "$map" > "$RUNNER_TEMP/size/files.json" || true
+          python -m esp_idf_size --format text --archives "$map" > "$RUNNER_TEMP/size/archives.txt" || true
+          ls -la "$RUNNER_TEMP/size"
       - name: Push packages to s31v2-builds branch
         shell: bash
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/out"; mkdir -p "$out/run-${GITHUB_RUN_NUMBER}"
           cp -r src/build/boards/packages/. "$out/run-${GITHUB_RUN_NUMBER}/"
+          cp -r "$RUNNER_TEMP/size" "$out/run-${GITHUB_RUN_NUMBER}/size"
           (cd "$out/run-${GITHUB_RUN_NUMBER}" && sha256sum $(find . -type f | sort) > SHA256SUMS.txt && echo "$PATCH" > PATCH.txt)
           cd kota
           git config user.name "github-actions[bot]"
