@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.3.3-rc118-koko101",
+  "version": "0.3.3-rc118-koko102",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko101-lockbatt.bin",
-  "sha256": "360ceae005e3c00c039ff3dae7e2c83ad2db8a3e8a1e894a4d0376c41ca1cfb5",
-  "notes": "koko101 內測版\n下載中狀態列改往上移",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko102-lockbatt.bin",
+  "sha256": "40142b968e98ca86f22d0d702f5bd8b5e923a358efb9a31d2255b592737d6b77",
+  "notes": "koko102 內測版\n修正鎖屏刷新沿用舊狀態",
   "size": 5174368
 }
