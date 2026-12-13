@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "version": "2.0.0-rc118-koko1",
+  "project": "Kiikoread_Metalio_S31",
+  "board": "Metalio-EINK4-Plus-S31",
+  "layout": "metalio-s31-dual-5m-v1",
+  "minimum_base_version": "0.3.3-rc98",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko1.bin",
+  "sha256": "1339ac4d4f94a3bea086ee3a683a32781e702a4ed6b940a61f6a28a7817bee05",
+  "notes": "2.0 koko1（原始碼版）\n1. 系統語言新增「繁體中文」",
+  "size": 5229376
+}
