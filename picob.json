@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.3.3-rc110-kopi65",
+  "version": "0.3.3-rc110-kopi66",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_rc110-kopi65-lockbatt.bin",
-  "sha256": "6a305816b5dd61144f63134ad2b941a5ca7699144a7cbc10bc501c0147255b49",
-  "notes": "kopi65 內測版\n只改版本號，測下載畫面",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_rc110-kopi66-lockbatt.bin",
+  "sha256": "f3bf5973d9bcad41e68412b24f22868f02b6d56fb12eed9bf23f0559a00e374a",
+  "notes": "kopi66 內測版\n下載中狀態列改往上移",
   "size": 4176704
 }

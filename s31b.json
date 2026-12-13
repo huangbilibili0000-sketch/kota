@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.3.3-rc118-koko100",
+  "version": "0.3.3-rc118-koko101",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko100-lockbatt.bin",
-  "sha256": "4a2133a3bb76aa04a5960ff578be328c095eb9183f7ef5c585de774894089c32",
-  "notes": "koko100 內測版\n只改版本號，測下載畫面",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko101-lockbatt.bin",
+  "sha256": "360ceae005e3c00c039ff3dae7e2c83ad2db8a3e8a1e894a4d0376c41ca1cfb5",
+  "notes": "koko101 內測版\n下載中狀態列改往上移",
   "size": 5174368
 }
