@@ -1,0 +1,12 @@
+8b89b5533949782003c5e1ba392cafe11fadc13796830d79157157f3e6a14160  ./kiikoread-metalio47-2.0.0-rc118-koko1-USB.zip
+af058d68de3d2914e76ca3b02778919157069bff541a8f078e5188c6489b39e1  ./metalio47/SHA256SUMS.txt
+3a09d172ce7f16a0635da88b96545bd7cda1986e3875305df04cdd3e89849a2b  ./metalio47/bootloader.bin
+1339ac4d4f94a3bea086ee3a683a32781e702a4ed6b940a61f6a28a7817bee05  ./metalio47/firmware.bin
+e8eae1decfe21afc0a046f52cb1df134dabed3a67621c813ad87fab95e5f3336  ./metalio47/flash-command.txt
+856bef802eca2e0e6c30c9d3c1427e6a3e079c7d6776e1d444a95ac094cdef32  ./metalio47/flash_args
+1339ac4d4f94a3bea086ee3a683a32781e702a4ed6b940a61f6a28a7817bee05  ./metalio47/kiikoread-metalio47-2.0.0-rc118-koko1.bin
+ec6e99b90b29bb1c717cd3afaf93e523f94063148e9662e7d4c73a92c8c04f3e  ./metalio47/manifest.json
+7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f  ./metalio47/ota_data_initial.bin
+6a5500c826a7957e06233d2a580e8378106ce88a31db2857ccb5333a3c5f84bc  ./metalio47/partitions.bin
+05b93bbfe43fb158d1e0f1afe69f5b0272174176c5f2d48292eb5ce719562f7d  ./metalio47/verification.json
+06acdb96277dc40adc92f17613e530443d1c36f639bac69a42fa3f2cec238d78  ./metalio47/使用说明.txt
