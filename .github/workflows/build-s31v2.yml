@@ -1,0 +1,62 @@
+name: build-s31v2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src2/**', '.github/workflows/build-s31v2.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kota
+      - name: Fetch official rc118 source and apply patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=$(cut -d' ' -f2 kota/src2/BASE.txt)
+          git config --global --add safe.directory '*'
+          git init -q src && cd src
+          git remote add origin https://github.com/wegooo-cell/read-pico-reader
+          git fetch -q --depth 1 origin "$base"
+          git checkout -q FETCH_HEAD
+          patch=$(ls ../kota/src2/patches/*.patch | sort | tail -1)
+          echo "PATCH=$(basename "$patch")" >> "$GITHUB_ENV"
+          git apply --binary "$patch"
+          git status --short | head -50
+      - name: Build Metalio S31
+        shell: bash
+        working-directory: src
+        run: |
+          . "$IDF_PATH/export.sh"
+          python tools/build_firmware.py --board metalio47 \
+            --idf-metalio47 "$IDF_PATH" --python "$(command -v python)" \
+            --output build/boards --s31-pie --s31-reader-panel37 --s31-shelf37 \
+            --s31-settings-short-motion --s31-early-power-key --s31-rc110-ripple
+          ls -la build/boards/packages
+      - name: Push packages to s31v2-builds branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/out"; mkdir -p "$out/run-${GITHUB_RUN_NUMBER}"
+          cp -r src/build/boards/packages/. "$out/run-${GITHUB_RUN_NUMBER}/"
+          (cd "$out/run-${GITHUB_RUN_NUMBER}" && sha256sum $(find . -type f | sort) > SHA256SUMS.txt && echo "$PATCH" > PATCH.txt)
+          cd kota
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin s31v2-builds >/dev/null 2>&1; then
+            git fetch -q origin s31v2-builds && git checkout -q s31v2-builds
+          else
+            git checkout -q --orphan s31v2-builds && git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          cp -r "$out/run-${GITHUB_RUN_NUMBER}" .
+          git add "run-${GITHUB_RUN_NUMBER}"
+          git commit -q -m "build run ${GITHUB_RUN_NUMBER} ($PATCH)"
+          git push -q origin s31v2-builds
