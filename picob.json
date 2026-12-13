@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "version": "0.3.3-rc110-kopi63",
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_rc110-kopi63-lockbatt.bin",
+  "sha256": "2cc9482fbc0eb52d5e2c3b5031e3a0542f478174e06ea0b647e21e9c48844c4b",
+  "notes": "kopi63 內測版\n改用內測更新網址",
+  "size": 4176704
+}
