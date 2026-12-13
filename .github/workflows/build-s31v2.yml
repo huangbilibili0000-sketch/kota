@@ -27,7 +27,7 @@ jobs:
           git remote add origin https://github.com/wegooo-cell/read-pico-reader
           git fetch -q --depth 1 origin "$base"
           git checkout -q FETCH_HEAD
-          patch=$(ls ../kota/src2/patches/*.patch | sort | tail -1)
+          patch=$(ls ../kota/src2/patches/*.patch | sort -V | tail -1)
           echo "PATCH=$(basename "$patch")" >> "$GITHUB_ENV"
           git apply --binary "$patch"
           git status --short | head -50
