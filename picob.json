@@ -6,7 +6,7 @@
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
   "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_rc110-kopi66-lockbatt.bin",
-  "sha256": "a9058daf0a7fe3f87b03ccafddfc53a8bfc3803a603cdb5225482650d2e3fa0a",
-  "notes": "kopi66 內測版\n下載中狀態列不再被進度區塊蓋掉",
+  "sha256": "f3bf5973d9bcad41e68412b24f22868f02b6d56fb12eed9bf23f0559a00e374a",
+  "notes": "kopi66 內測版\n下載中狀態列改往上移",
   "size": 4176704
 }

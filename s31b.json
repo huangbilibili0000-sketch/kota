@@ -6,7 +6,7 @@
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
   "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko101-lockbatt.bin",
-  "sha256": "ece310b8b68af59d1b5f2e52a5ee57fe51fe7523f582c637a591ea29f359b954",
-  "notes": "koko101 內測版\n下載中狀態列不再被進度區塊蓋掉",
+  "sha256": "360ceae005e3c00c039ff3dae7e2c83ad2db8a3e8a1e894a4d0376c41ca1cfb5",
+  "notes": "koko101 內測版\n下載中狀態列改往上移",
   "size": 5174368
 }
