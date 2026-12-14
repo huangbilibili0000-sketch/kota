@@ -39547,7 +39547,7 @@ index 2fa6c2b..2bed7a5 100644
  bool app_font_activate_reading(void);
  bool app_font_retry_active(void);
 diff --git a/main/font/ttf_font.c b/main/font/ttf_font.c
-index 3e68f1e..153efdf 100644
+index 3e68f1e..a01d478 100644
 --- a/main/font/ttf_font.c
 +++ b/main/font/ttf_font.c
 @@ -266,6 +266,7 @@ typedef struct {
@@ -39889,7 +39889,22 @@ index 3e68f1e..153efdf 100644
  int ttf_draw_text_px_vertical(
      uint8_t* framebuffer, int x, int y, int pixel_height, const char* text,
      int tracking_px, uint8_t fg, uint8_t bg
-@@ -3445,12 +3554,20 @@ int ttf_draw_text_px_vertical(
+@@ -3427,6 +3536,14 @@ int ttf_draw_text_px_vertical(
+     // the right and a chapter number came off the ideographs' axis.
+     const glyph_entry_t* fullwidth = get_glyph(0x4e00, pixel_height);
+     const int cell_px = fullwidth != NULL && fullwidth->advance_x > 0 ? fullwidth->advance_x : pixel_height;
++#if KIIKO_BOARD_METALIO47
++    // koko18：汉字实际墨迹中线（相对字格顶）。字格只走约 0.69 em、汉字却按上升线落位，
++    // 墨迹比字格中线低；全角！？：；改对齐这条线，才会和前后汉字真正置中（字越大偏得越多）。
++    // Actual ideograph ink midline within the cell; centered marks align to it instead of the cell
++    // midline, which sits higher than the ideographs (more so at larger sizes).
++    const glyph_entry_t* ideo = get_glyph(0x4e2d, pixel_height);
++    const int ideo_mid = ideo != NULL && ideo->height > 0 ? baseline - ideo->top + ideo->height / 2 : cell_px / 2;
++#endif
+     int cell = 0;
+     const char* cursor = text;
+     uint32_t previous_cp = 0;
+@@ -3445,12 +3562,20 @@ int ttf_draw_text_px_vertical(
          uint32_t draw_cp = cp;
          bool rotate = false;
          const glyph_entry_t* glyph = vertical_glyph_for(cp, pixel_height, &draw_cp, &rotate);
@@ -39911,7 +39926,7 @@ index 3e68f1e..153efdf 100644
          previous_cp = cp;
          const bool centered = !rotate && vertical_centered_cp(draw_cp) && glyph->width > 0;
          if (centered && !in_centered_run) {
-@@ -3473,7 +3590,19 @@ int ttf_draw_text_px_vertical(
+@@ -3473,7 +3598,22 @@ int ttf_draw_text_px_vertical(
              run_dx = (cell_px - (ink_right - ink_left)) / 2 - ink_left;
          } else if (!centered) in_centered_run = false;
          if (cp != ' ' && cp != '\t') {
@@ -39924,6 +39939,9 @@ index 3e68f1e..153efdf 100644
 +                int lx = x + (cell_px - line_w) / 2;
 +                int inset = glyph->advance_x / 12;
 +                int top = y + cell + (vertical_dash_prev_cp(prev_cp) ? 0 : inset);
++#if KIIKO_BOARD_METALIO47
++                if (!vertical_dash_prev_cp(prev_cp)) top += 5; // 使用者實機（koko18）：破折號起點再往下 5px。
++#endif
 +                int bottom = y + cell + glyph->advance_x - inset;
 +                for (int yy = top; yy < bottom; ++yy)
 +                    for (int xx = lx; xx < lx + line_w; ++xx)
@@ -39932,7 +39950,7 @@ index 3e68f1e..153efdf 100644
                  blit_rotated(framebuffer, x, y, cell, pixel_height, baseline, glyph, fg, bg);
              } else {
                  // 全角句读抬到字格右上角；半角字形（数字、西文标点）按整串在字身框里水平居中，
-@@ -3481,13 +3610,28 @@ int ttf_draw_text_px_vertical(
+@@ -3481,13 +3621,33 @@ int ttf_draw_text_px_vertical(
                  // Fullwidth stops lift into the cell's top-right corner; halfwidth glyphs (digits,
                  // Western punctuation) center across the em box as a whole run, otherwise a run hugs
                  // the left edge and looks half a cell off against the ideographs.
@@ -39950,13 +39968,18 @@ index 3e68f1e..153efdf 100644
 +                } else if (digit_upright && glyph->height > 0) {
 +                    // 照 koko102：正立數字墨跡在數字步進框內垂直置中。
 +                    base_y = y + cell + advance / 2 + glyph->top - glyph->height / 2;
++#if KIIKO_BOARD_METALIO47
++                    base_y += 5; // 使用者實機（koko18）：正立數字再往下 5px。
++#endif
 +                } else if (centered && glyph->width > 0 && glyph->height > 0) {
 +                    // 使用者要求：冒號等全角！？：；墨跡置於字格中央（新修正，102 未置中）。
 +                    pen_x = x + ((cell_px - glyph->width) >> 1) - glyph->left;
++#if KIIKO_BOARD_METALIO47
++                    // 使用者實機：冒號、問號偏上；改對齊漢字墨跡中線（koko18）。
++                    base_y = y + cell + ideo_mid + glyph->top - (glyph->height >> 1);
++#else
 +                    base_y = y + cell + (cell_px >> 1) + glyph->top - (glyph->height >> 1);
-+                    // 使用者實機：全角冒號置中後仍偏上，再往下 10px（koko18）。
-+                    // Device check: the fullwidth colon still sat high after centering; drop it 10px more.
-+                    if (draw_cp == 0xff1a) base_y += 10;
++#endif
 +                }
 +                blit_upright(framebuffer, pen_x, base_y, glyph, fg, bg, s_antialias);
              }
@@ -39966,7 +39989,7 @@ index 3e68f1e..153efdf 100644
          if (*cursor != '\0') cell += tracking_px;
      }
      return cell;
-@@ -3505,10 +3649,17 @@ int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking
+@@ -3505,10 +3665,17 @@ int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking
      pixel_height = clamp_px(pixel_height);
      int total = 0;
      const char* cursor = text;
@@ -39987,7 +40010,7 @@ index 3e68f1e..153efdf 100644
          if (*cursor != '\0') total += tracking_px;
      }
      return total;
-@@ -3565,7 +3716,7 @@ void ttf_draw_text_px_fitted(
+@@ -3565,7 +3732,7 @@ void ttf_draw_text_px_fitted(
          uint32_t cp = decode_utf8(&cursor);
          const glyph_entry_t* glyph = get_glyph(cp, pixel_height);
          if (glyph) blit_upright(framebuffer, cursor_x, y, glyph, fg, bg, s_antialias);
@@ -39996,7 +40019,7 @@ index 3e68f1e..153efdf 100644
          if (*cursor) {
              const char* peek = cursor;
              uint32_t next = decode_utf8(&peek);
-@@ -3609,7 +3760,7 @@ void ttf_draw_text_px_bw(
+@@ -3609,7 +3776,7 @@ void ttf_draw_text_px_bw(
          run_apply((size_t)(cursor - text));
          uint32_t cp = decode_utf8(&cursor);
          const glyph_entry_t* glyph = get_glyph(cp, pixel_height);
