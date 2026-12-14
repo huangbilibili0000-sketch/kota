@@ -38161,7 +38161,7 @@ index 0000000..14de415
 +};
 +#endif
 diff --git a/main/apps/book_reader_controls_runtime.inc b/main/apps/book_reader_controls_runtime.inc
-index 0955c00..a2f501d 100644
+index 0955c00..24fa6af 100644
 --- a/main/apps/book_reader_controls_runtime.inc
 +++ b/main/apps/book_reader_controls_runtime.inc
 @@ -125,8 +125,8 @@ static app_redraw_t rc_panel_action(app_ctx_t*ctx,int x,int y,bool*handled){
@@ -38175,7 +38175,7 @@ index 0955c00..a2f501d 100644
              if(!i){if(!app_settings_set_reader_default_fullscreen(!app_settings_reader_default_fullscreen()))rc_notice(ctx,"保存失败，请重试");return APP_REDRAW_PAGE;}
              return apply_reader_option(ctx,i);
          }
-@@ -165,15 +165,20 @@ static app_redraw_t rc_panel_action(app_ctx_t*ctx,int x,int y,bool*handled){
+@@ -165,15 +165,25 @@ static app_redraw_t rc_panel_action(app_ctx_t*ctx,int x,int y,bool*handled){
          *handled=true;return s_rc_font_root?rc_to_root(ctx,0):rc_open(ctx,READER_PANEL_NONE);
      }
      if(s_reader_panel==READER_PANEL_LAYOUT_SETTINGS&&
@@ -38192,12 +38192,31 @@ index 0955c00..a2f501d 100644
          if (ui_rect_hit(rc_heading_link_rect(),x,y)) return rc_open(ctx,READER_PANEL_HEADING_SETTINGS);
 +        if (ui_rect_hit(rc_ruby_rect(),x,y)) {
 +            if(!app_settings_set_ruby_enabled(!app_settings_ruby_enabled()))rc_notice(ctx,"保存失败，请重试");
-+            else { book_layout_set_ruby(s_ruby, s_ruby_count, app_settings_ruby_enabled()); invalidate_prep(); }
++            else {
++#if KIIKO_BOARD_METALIO47
++                book_layout_set_ruby(s_ruby, s_ruby_count, app_settings_ruby_enabled());
++#endif
++                invalidate_prep();
++            }
 +            return APP_REDRAW_PAGE;
 +        }
          for(int i=0;i<4;++i)if(ui_rect_hit(rc_grid_rect(i),x,y)){
              const reader_panel_t panels[]={READER_PANEL_FONT_SETTINGS,READER_PANEL_LAYOUT_SETTINGS,READER_PANEL_READING_DISPLAY,READER_PANEL_RULE_SETTINGS};
              s_rc_font_root=true;return rc_open(ctx,panels[i]);}
+@@ -343,8 +353,13 @@ static app_redraw_t rc_gesture(app_ctx_t*ctx,const ui_gesture_event_t*ev,bool*ha
+ #if KIIKO_BOARD_METALIO47
+             if(s_rc_side_action==RC_SIDE_BRIGHTNESS||s_rc_side_action==RC_SIDE_WARMTH)metalio_frontlight_commit();
+ #endif
++#if KIIKO_BOARD_METALIO47
++            if(s_rc_side_action==RC_SIDE_FONT)return apply_reader_layout(ctx,value,s_margin,app_settings_book_line_spacing(),app_settings_book_paragraph_spacing(),app_settings_book_margin_y());
++            if(s_rc_side_action==RC_SIDE_LINE)return apply_reader_layout(ctx,s_px,s_margin,value,app_settings_book_paragraph_spacing(),app_settings_book_margin_y());
++#else
+             if(s_rc_side_action==RC_SIDE_FONT)return apply_reader_layout(ctx,value,s_margin,app_settings_book_line_spacing(),app_settings_book_paragraph_spacing());
+             if(s_rc_side_action==RC_SIDE_LINE)return apply_reader_layout(ctx,s_px,s_margin,value,app_settings_book_paragraph_spacing());
++#endif
+             return APP_REDRAW_PAGE;
+         }
+         if(changed){char text[64];snprintf(text,sizeof(text),"%s %d",rc_side_name(s_rc_side_action),value);rc_notice(ctx,text);render(ctx,ctx->fb);s_area=(EpdRect){208,150,268,68};s_mode=MODE_GL16;return APP_REDRAW_AREA;}
 diff --git a/main/apps/book_reader_controls_ui.inc b/main/apps/book_reader_controls_ui.inc
 index b31585d..99534ae 100644
 --- a/main/apps/book_reader_controls_ui.inc
