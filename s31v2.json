@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko10",
+  "version": "2.0.0-rc118-koko11",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko10.bin",
-  "sha256": "349d85d2b410d71be43df5e9fdb11953f982106eb7f7d3fc787a18f128b16018",
-  "notes": "2.0 koko10（原始碼版）\n1. 系統語言新增「繁體中文」\n2. 內建原俠正楷，系統字號預設 190%\n3. 首頁、底欄、傳輸頁、圓角外框、下拉選單照 koko102\n4. 缺字由 TF 卡 fonts/原俠正楷.ttf 補上\n5. 設定頁照 koko102\n6. 書架固定列表書架\n7. 電量 1% 增減\n8. 點陣補字改為原俠正楷",
-  "size": 5238720
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko11.bin",
+  "sha256": "61e43e5d9da5ff1253dec8eb1d945b56e16d64c8cea102a1843f839cfb820c49",
+  "notes": "2.0 koko11（原始碼版）\n1. 狀態列時間、電量字體照 koko102（34px）\n2. 開機畫面繁體顯示「準備資源」\n3. 發現新版本頁版面照 koko95\n4. 下載中狀態列不再被切到\n5. 系統升級頁狀態訊息改繁體",
+  "size": 5238768
 }
