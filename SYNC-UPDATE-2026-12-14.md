@@ -51,3 +51,6 @@
 
 ### koko25（Muse，2026-12-14，run-32）
 內建字型補缺字＋解鎖崩壞修復：粗黑根因是 builtin.ttf 輪廓子集漢字僅 635 字（PIF4 不缺）。自使用者上傳原俠正楷補 builtin.ttf +279 字（書名/作者字＋Big5 常用字依字頻）、PIF4 +6 字（Big5 常用字齊全），增量 88,976 B，OTA 剩餘約 9 KB（空間再次吃緊，後續加功能前先騰空間；JIS 缺字 464 字約 +54 KB 未做）。解鎖殘餘五縫隙修復（點陣快取污染作廢、UI 槽 resume 失敗回報、重試不放棄、封面失敗退避重試）。另：開機電量沿用上次值（NVS batt_pct）、目前閱讀空狀態大字 52px。SHA256 3a6c13588db107326532056d4d42b1aac47894475cad6212f4353cd4c9be8d1f。下一號 koko26。
+
+### koko26（Muse，2026-12-14，run-33）
+使用者指示刪除閱星曈傳輸：metalio47 不編入 app_cloud_sync.c/book_xteink_sync.c，傳輸中心 4→3 列、導入圖書 6→5 列（Pico 完整保留；Wi-Fi 傳書/熱點/USB/OTA 保留）。釋放空間補內建字型 +52 字（亦舒磊麗＋Big5 高頻 48 字），cmap 1,661。SHA256 bdb9d85ba324bc39faf66dbcbd8e1a28340c85379b0481504c76bdad1d397ea6。下一號 koko27。
