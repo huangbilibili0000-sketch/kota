@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko29",
+  "version": "2.0.0-rc118-koko30",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko29.bin",
-  "sha256": "51bf3a0647f4a9c6dd448497e0ab2063668d9d34d7e525fff7d065d48d2b5daa",
-  "notes": "2.0 koko29\n1. 刪死碼騰空間、JIS日文字補齊\n2. 不連中國伺服器、對時改台灣\n3. 書架跳頁/維護功能",
-  "size": 4954784
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko30.bin",
+  "sha256": "ac6032d2fae6ce9162a8b3e9a2e765dc7f08f367757364c58bb564ef9e7c3ad8",
+  "notes": "2.0 koko30\n閱讀器字型選單：字型名稱統一同字級，太長自動換第二行。\nDC 平衡頁：說明文字改成跟同步字型彈窗一樣大，按鈕下移。\n（含 koko29 全部內容）",
+  "size": 4955776
 }

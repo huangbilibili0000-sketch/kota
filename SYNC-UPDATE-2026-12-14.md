@@ -63,3 +63,4 @@ Wi-Fi 斷網修復：koko21 pick_saved_wifi 每次 STA 啟動掃描改連最強�
 
 ### koko29（Muse，2026-12-14，run-38）
 刪死碼（只刪 metalio47）：時鐘小工具/設備同步/拼貼鎖屏/書架三樣式/個人資料/設定頁四項/Z-Library/拼音搜尋排序表（注音候選表保留）/取得封面/書摘日曆圓環頭像/閱讀統計；JIS 464 字輪廓補齊；不連中國伺服器、NTP 改台灣（time.stdtime.gov.tw）。SHA256 51bf3a0647f4a9c6dd448497e0ab2063668d9d34d7e525fff7d065d48d2b5daa。下一號 koko30。
+- koko30（run-40，4,955,776 B，剩 287,104，sha ac6032d2fae6ce9162a8b3e9a2e765dc7f08f367757364c58bb564ef9e7c3ad8）已上架（Claude 接手後第一版，基於 Muse koko29）：ttf_font.c draw_preview（無名）字型卡名稱固定字級（ui_text_effective_px(25)），過長逐字斷兩行、第二行不以）)，、。開頭，兩行仍放不下才縮；app_device_settings.c DC 平衡頁說明與確認提示改 dc_wrap_line（系統字號 22＝同步字型彈窗，576px 逐字斷行，先 ui_tr 再切），dc_button y 640→750、間距 104→100。下一號 2.0 koko31。
