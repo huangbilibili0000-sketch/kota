@@ -41558,7 +41558,7 @@ index 3f0a5fa..920e2d6 100644
          s_pixels=heap_caps_malloc((size_t)r.width*r.height,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
          if(!s_pixels) {
 diff --git a/main/ui/ui_keyboard.c b/main/ui/ui_keyboard.c
-index 02657f7..2b74d41 100644
+index 02657f7..0e896e9 100644
 --- a/main/ui/ui_keyboard.c
 +++ b/main/ui/ui_keyboard.c
 @@ -19,6 +19,10 @@
@@ -41572,7 +41572,7 @@ index 02657f7..2b74d41 100644
  #include "esp_heap_caps.h"
  #if KIIKO_BOARD_METALIO47
  #include "metalio_hw.h"
-@@ -56,11 +60,38 @@ static const char *const groups[] = {"", "abc", "def", "ghi", "jkl", "mno", "pqr
+@@ -56,11 +60,39 @@ static const char *const groups[] = {"", "abc", "def", "ghi", "jkl", "mno", "pqr
  static const char *const symbols[] = {"，","。","？","！","：","；","“","”","（","）","、","…","—","·","-","_","/","@","#","&","+","=","%","\\","*","$","<",">","[","]"};
  static const char *const ascii_symbols[] = {"!","@","#","$","%","^","&","*","(",")","-","_","+","=","/","\\",":",";","\"","'",".",",","?","<",">","[","]","{","}","|","`","~"};
  static EpdRect rect(int x, int y, int w, int h, int top) { return (EpdRect){x, y + top, w, h}; }
@@ -41580,7 +41580,8 @@ index 02657f7..2b74d41 100644
 +// 键盘文字独立放大、加浓，不跟系统字号（使用者 koko21）。/ Keyboard text: own larger size and darker ink, independent of the system size.
 +static int kb_px(int px) { return px * 3 / 2 + 2; } // koko22：再大一点。/ A little larger.
 +static int s_kb_stroke;
-+static void kb_ink_begin(void) { ui_font_set_darken(true); s_kb_stroke = ttf_set_current_stroke(8); // koko22：细一点。/ Thinner. }
++// koko22：笔画细一点。/ Thinner strokes.
++static void kb_ink_begin(void) { ui_font_set_darken(true); s_kb_stroke = ttf_set_current_stroke(8); }
 +static void kb_ink_end(void) { ui_font_set_darken(false); (void)ttf_set_current_stroke(s_kb_stroke); }
 +static void kb_text_vc(uint8_t *fb, int x, int cy, int px, const char *text, enum EpdFontFlags align, bool inverted) {
 +    kb_ink_begin(); ui_text_fixed_vc(fb, x, cy, kb_px(px), text, align, inverted); kb_ink_end();
@@ -41611,7 +41612,7 @@ index 02657f7..2b74d41 100644
      return ui_ime_candidates_page(s_raw, s_nine, s_preferred, before, start, s_candidates);
  }
  static void refresh(void) {
-@@ -81,6 +112,9 @@ void ui_keyboard_end(void) {
+@@ -81,6 +113,9 @@ void ui_keyboard_end(void) {
      s_word_updates = 0; s_words_idle_since = -1;
      memset(s_raw, 0, sizeof(s_raw)); memset(s_preferred, 0, sizeof(s_preferred));
      memset(s_notice, 0, sizeof(s_notice)); s_page = 0;
@@ -41621,7 +41622,7 @@ index 02657f7..2b74d41 100644
  }
  void ui_keyboard_begin(ui_text_edit_t *edit, bool ascii_only) {
      ui_keyboard_end(); s_edit = edit; s_ascii = ascii_only;
-@@ -104,6 +138,9 @@ static bool commit(size_t index) {
+@@ -104,6 +139,9 @@ static bool commit(size_t index) {
      if (!insert(item->text)) return false;
      size_t consume = item->consume, length = strlen(s_raw);
      if (consume > length) return false;
@@ -41631,7 +41632,7 @@ index 02657f7..2b74d41 100644
      memmove(s_raw, s_raw + consume, length - consume + 1);
      s_preferred[0] = 0; refresh(); return true;
  }
-@@ -114,7 +151,11 @@ static void key_paint(uint8_t *fb, EpdRect r, const char *text, int px, bool dar
+@@ -114,7 +152,11 @@ static void key_paint(uint8_t *fb, EpdRect r, const char *text, int px, bool dar
      if (s_keys_only && !intersects(r, s_key_clip)) return;
      bool pressed = s_pressed && same_rect(r, s_pressed_area);
      ui_fill_round_rect(fb, r, 12, dark ? (pressed ? 0x50 : UI_GRAY_BLACK) : pressed ? 0xb0 : utility ? 0xd8 : UI_GRAY_WHITE);
@@ -41643,7 +41644,7 @@ index 02657f7..2b74d41 100644
      if (!strcmp(text, "⌫")) {
          int cx = r.x + r.width / 2, cy = r.y + r.height / 2 + (pressed ? 2 : 0);
          for (int d = 0; d < 2; ++d) {
-@@ -136,14 +177,24 @@ static void key_paint(uint8_t *fb, EpdRect r, const char *text, int px, bool dar
+@@ -136,14 +178,24 @@ static void key_paint(uint8_t *fb, EpdRect r, const char *text, int px, bool dar
              epd_draw_line(cx+points[i-1][0]+d,cy+points[i-1][1],cx+points[i][0]+d,cy+points[i][1],dark?UI_GRAY_WHITE:UI_GRAY_BLACK,fb);
  #else
  #endif
@@ -41670,7 +41671,7 @@ index 02657f7..2b74d41 100644
          if (width < 78) width = 78;
          if (width > limit - 78) width = limit - 78;
          if (left + width > limit) break;
-@@ -158,7 +209,11 @@ bool ui_keyboard_page(int direction) {
+@@ -158,7 +210,11 @@ bool ui_keyboard_page(int direction) {
      if (direction > 0 && count) {
          if (s_page + count < s_candidates->count) s_page += count;
          else if (s_candidates->has_more) {
@@ -41682,7 +41683,7 @@ index 02657f7..2b74d41 100644
              if (!load_candidates(next)) return false;
              s_window = next; s_page = 0;
          } else return false;
-@@ -180,6 +235,9 @@ static size_t syllables(const char *out[4], bool *more) {
+@@ -180,6 +236,9 @@ static size_t syllables(const char *out[4], bool *more) {
      size_t count = 0, seen = 0;
      if (more) *more = false;
      if (!s_chinese || !s_nine || !s_raw[0]) return 0;
@@ -41692,7 +41693,7 @@ index 02657f7..2b74d41 100644
      // 先展示匹配最长的完整读音；更多键可遍历全部读音，避免只保留四种解释。
      // Prefer longer matching syllables; More cycles through every reading instead of keeping only four.
      for (size_t length = 8; length; --length) for (size_t i = 0;; ++i) {
-@@ -197,6 +255,9 @@ static size_t syllables(const char *out[4], bool *more) {
+@@ -197,6 +256,9 @@ static size_t syllables(const char *out[4], bool *more) {
  // Show unresolved T9 codes as letter groups, never as Pinyin or committable digits.
  static void composition_text(char out[UI_IME_RAW_MAX * 7 + 1]) {
      if (!s_nine) { snprintf(out, UI_IME_RAW_MAX * 7 + 1, "%s", s_raw); return; }
@@ -41702,7 +41703,7 @@ index 02657f7..2b74d41 100644
      size_t consumed = 0, used = 0, length = strlen(s_raw);
      out[0] = 0;
      if (s_best_consume <= length && s_best_consume == strlen(s_best_roman)) {
-@@ -209,16 +270,22 @@ static void composition_text(char out[UI_IME_RAW_MAX * 7 + 1]) {
+@@ -209,16 +271,22 @@ static void composition_text(char out[UI_IME_RAW_MAX * 7 + 1]) {
      }
  }
  static void paint_words(uint8_t *fb, int top) {
@@ -41729,7 +41730,7 @@ index 02657f7..2b74d41 100644
              size_t n = strlen(text) - 1; while (n && ((unsigned char)text[n] & 192) == 128) --n; text[n] = 0;
          }
          key_paint(fb, boxes[i], text, 25, false, i == 0);
-@@ -234,11 +301,22 @@ static void paint_syllables(uint8_t *fb, int top) {
+@@ -234,11 +302,22 @@ static void paint_syllables(uint8_t *fb, int top) {
  void ui_keyboard_draw(uint8_t *fb, int top) {
      if (!s_probe && !s_keys_only) {
      ui_fill_round_rect(fb, rect(16, -12, 652, 534, top), 26, 0xe8);
@@ -41752,7 +41753,7 @@ index 02657f7..2b74d41 100644
      paint_words(fb, top);
      if (s_panel || !s_nine) {
          static const char *const rows[] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
-@@ -265,6 +343,11 @@ void ui_keyboard_draw(uint8_t *fb, int top) {
+@@ -265,6 +344,11 @@ void ui_keyboard_draw(uint8_t *fb, int top) {
              key_paint(fb, rect(578, 336, 82, 68, top), "⌫", 31, false, true);
          }
      } else {
@@ -41764,7 +41765,7 @@ index 02657f7..2b74d41 100644
          paint_syllables(fb, top);
          for (int i = 0; i < 9; ++i) {
              char upper[6]; snprintf(upper, sizeof(upper), "%s", groups[i]);
-@@ -279,10 +362,17 @@ void ui_keyboard_draw(uint8_t *fb, int top) {
+@@ -279,10 +363,17 @@ void ui_keyboard_draw(uint8_t *fb, int top) {
      key_paint(fb, rect(24, 430, 86, 72, top), s_panel ? "ABC" : "123", 25, false, true);
      key_paint(fb, rect(118, 430, 80, 72, top), s_panel == 2 ? "更多" : "符号", 24, false, true);
      key_paint(fb, rect(206, 430, 220, 72, top), s_raw[0] ? "选择" : "空格", 26, false, false);
@@ -41782,7 +41783,7 @@ index 02657f7..2b74d41 100644
      size_t n = strlen(s_raw);
      if (n) { s_raw[n - 1] = 0; s_preferred[0] = 0; refresh(); }
      else if (s_edit) { ui_text_edit_backspace(s_edit); refresh(); }
-@@ -299,6 +389,11 @@ static ui_keyboard_result_t tap(int x, int y, int top) {
+@@ -299,6 +390,11 @@ static ui_keyboard_result_t tap(int x, int y, int top) {
      if (ui_rect_hit(rect(24, 0, 144, 44, top), x, y) || ui_rect_hit(rect(176, 0, 144, 44, top), x, y)) {
          bool nine = x < 168;
          if ((nine && (s_ascii || !s_candidates)) || (nine == s_nine && !s_panel)) return UI_KEYBOARD_NONE;
@@ -41794,7 +41795,7 @@ index 02657f7..2b74d41 100644
          if (s_raw[0] && nine != s_nine) {
              char converted[UI_IME_RAW_MAX + 1];
              if (nine && ui_ime_digits(s_raw, converted, sizeof(converted))) snprintf(s_raw, sizeof(s_raw), "%s", converted);
-@@ -322,12 +417,22 @@ static ui_keyboard_result_t tap(int x, int y, int top) {
+@@ -322,12 +418,22 @@ static ui_keyboard_result_t tap(int x, int y, int top) {
              if (!s_raw[0]) return UI_KEYBOARD_DONE;
              snprintf(s_notice, sizeof(s_notice), "请先选择词语，再保存");
          } else if (x >= 434) {
@@ -41817,7 +41818,7 @@ index 02657f7..2b74d41 100644
              else insert(" ");
          } else if (s_raw[0]) snprintf(s_notice, sizeof(s_notice), "请先选词，再输入数字符号");
          else if (x < 110) s_panel = s_panel ? 0 : 1;
-@@ -354,6 +459,9 @@ static ui_keyboard_result_t tap(int x, int y, int top) {
+@@ -354,6 +460,9 @@ static ui_keyboard_result_t tap(int x, int y, int top) {
              }
          }
      } else {
@@ -41827,7 +41828,7 @@ index 02657f7..2b74d41 100644
          const char *choices[4]; bool more; size_t n = syllables(choices, &more);
          if (ui_rect_hit(rect(24, 354, 82, 50, top), x, y) && (more || s_syllable_offset)) {
              s_syllable_offset = more ? s_syllable_offset + 3 : 0;
-@@ -413,7 +521,11 @@ void ui_keyboard_hold_start(int x, int y, int top, int64_t now_ms) {
+@@ -413,7 +522,11 @@ void ui_keyboard_hold_start(int x, int y, int top, int64_t now_ms) {
      ui_keyboard_hold_cancel();
      if (!s_edit || now_ms < 0) return;
      EpdRect area = s_panel ? rect(600, 336, 56, 68, top)
@@ -41839,7 +41840,7 @@ index 02657f7..2b74d41 100644
      if (!ui_rect_hit(area, x, y)) return;
      s_delete_area = area; s_delete_top = top;
      s_delete_hold = true; s_delete_last_ms = now_ms; s_delete_next_ms = now_ms + UI_LONG_PRESS_MS;
-@@ -467,7 +579,11 @@ ui_keyboard_result_t ui_keyboard_tap(int x, int y, int top, int64_t now_ms) {
+@@ -467,7 +580,11 @@ ui_keyboard_result_t ui_keyboard_tap(int x, int y, int top, int64_t now_ms) {
      if (nine != s_nine || chinese != s_chinese || upper != s_upper || panel != s_panel) s_dirty |= DIRTY_LAYOUT;
      else {
          if (revision != s_candidates_revision || raw != stamp(s_raw) || notice != stamp(s_notice)) s_dirty |= DIRTY_WORDS;
