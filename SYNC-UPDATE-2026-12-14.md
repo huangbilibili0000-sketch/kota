@@ -45,3 +45,6 @@
 - koko21（run-26，5,141,776 B，sha 210553a2…c2cc）已上架：ruby 改用繪製時記錄的字位（ttf_draw_capture，book_layout.c ruby_capture_*）；冒號 +8；鍵盤 kb_px＝px×1.3+2、加濃（ui_font_set_darken＋ttf_set_current_stroke 14）；搜尋頁清空字級；WiFi 密碼頁重排（PW_* 常數）；USB 頁小標題上移、「結束電腦傳輸」；pick_saved_wifi（多組 WiFi 自動選，熱點排除，手動選的優先一次）；system_path 選內建也載 TF 原俠正楷補字；poll_media 只在上傳中才擋喚醒恢復（STA 連線曾讓字型永遠卡在等卡→崩字、換不了字型）；系統字型同步彈窗字級＝效果預覽、載入失敗提示。下一號 2.0 koko22。
 - koko22（run-29，5,142,816 B，sha 6451086e…c6ba）已上架：ruby 偏移根因＝s_line 從 visible_off（略過段首空白）開始，ruby 卻用行起點換算，新增 s_line_src_off；直排數字/破折號改依「中」字墨跡中線偏移（ideo_mid−cell/2）再 +5，U+2500 視為破折號；鍵盤 kb_px＝px×1.5+2、stroke 8、darken 1.25；ui_font 缺字改用 ttf_copy_glyph 向系統/UI 槽 TF 借外框（整行仍走內建引擎），ui_font_cache_clear 於字體變更/回復時清快取。下一號 2.0 koko23。
 - koko23（run-30，sha fb13b78f51338a7944ddfa434e674035461348fca1ad29b0573a0eb65fb5f179）已上架：ui_nav.c status_percent 記住上次有效電量/充電狀態，喚醒時 PMU 快照暫時無效不再閃「--%」。下一號 2.0 koko24。
+
+### koko24（Muse，2026-12-14，run-31）
+使用者指示 DC 平衡先做。調查：公開原始碼無 DC 平衡實作（Pico 板亦無），字串組只在出貨 bin；S31 已有自己的清屏盲刷（epd_clear_checked）供屏幕修復使用。實作只用 S31 已驗證路徑，不碰波形表/VCOM/供電/OTP：正向約 6 秒（4 輪清屏盲刷 + 3 次 GC48 收尾，力度不超過屏幕修復）、反向約 2 秒（新增 epd_push_white_checked，白段盲推 6 輪 + GC48）、16 級灰階檢查頁。UI：設定→升級和恢復→DC 平衡，正/反向二次確認，執行中不可中斷（與屏幕修復相同）。序列為 S31 等效實作，非原廠原始序列，效果待實機灰階對照。bin 5,145,856 B（以發布清單為準），SHA256 bace0b6f197fed4c27964464b6d673d279c12358781b0e1d8c7b99f80886cc97。下一號 koko25。
