@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko14",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko14.bin",
+  "version": "2.0.0-rc118-koko15",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko15.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-17/metalio47/kiikoread-metalio47-2.0.0-rc118-koko14.bin",
-  "sha256": "bcca260dc482b556477ba99834697f234072112066f600b427a9bb4808247f43",
-  "size": 5129680,
+  "source_path": "run-18/metalio47/kiikoread-metalio47-2.0.0-rc118-koko15.bin",
+  "sha256": "9eb6642bb6d694f6cd12457d786e8a5b1a3e14b40f316447299044d7e7b37061",
+  "size": 5131472,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko14\n1. 閱讀設定照 koko102（漢字讀音、排版、閱讀顯示、閱讀線）\n2. 票根繁體、書架照 102、開機字幕、同步按鈕\n3. 簡體殘留掃描修正、圖示壓縮",
-  "nonce": "2026-12-14T10:13+08:00"
+  "notes": "2.0 koko15\n1. 標點、漢字讀音位置照 102\n2. 同步移最右、題頭置中字級、底欄字級\n3. 升級頁字級統一、進度%加大\n4. 上下翻頁與手勢改預設、閱讀線預設+4",
+  "nonce": "2026-12-14T10:41+08:00"
 }
