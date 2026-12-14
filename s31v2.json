@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko19",
+  "version": "2.0.0-rc118-koko20",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko19.bin",
-  "sha256": "c1589bed67912b8431733645eaf51789b14af4725f5064ac0199c0b1c7ff9057",
-  "notes": "2.0 koko19\n1. 日期與時間頁點時間那列可切換 12／24 小時（狀態列跟著變）\n2. 工廠測試頁等文字轉繁體\n3. 解鎖後字體破碎：TF 字型回來後自動整頁重畫",
-  "size": 5136736
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko20.bin",
+  "sha256": "d65d78fbe5ac8722b31c778fb55a6b7555f78f7904ed27533b9e746be93e6301",
+  "notes": "2.0 koko20\n鍵盤照 koko102：只有「注音」「英文」兩頁，拿掉九宮格與拼音；注音選字輸出繁體。\n（含 koko19：12／24 小時、工廠頁繁體、解鎖字體重畫）",
+  "size": 5139120
 }
