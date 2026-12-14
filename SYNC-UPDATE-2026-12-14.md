@@ -57,3 +57,9 @@
 
 ### koko27（Muse，2026-12-14，run-34）
 Wi-Fi 斷網修復：koko21 pick_saved_wifi 每次 STA 啟動掃描改連最強已存網路、掃描失敗 fallback 換網路、s_prefer_latest 只存 RAM 且只用一次（檢查更新消耗、按下載再 pick 被換掉→斷網）。改為最近手動選擇永遠優先、掃不到才切換、掃描失敗不切換、保護整個開機期間。OTA 加速：檢查到更新保留 Wi-Fi 連線，下載直接續用不重連重掃。SHA256 7b06ec41bd11068a7c8204ed3af0c73b58affad226ad27b916d71d7e6182a845。下一號 koko28。
+
+### koko28（Muse，2026-12-14，run-37，未發布 OTA，由 koko29 取代）
+書架百分比跳頁預覽目標頁碼、初始化內建儲存、清除恢復記錄、搜尋提示改注音。注意：初版 patch 漏 5 個 untracked 檔（ui_locale_hant.inc、ui_keyboard_zhuyin.inc、app_transfer_hub.c、gen_zh_hant.py、zh_hant_koko102.json）導致建置失敗，產 patch 前務必 git add -N 並乾淨基底逐檔比對。
+
+### koko29（Muse，2026-12-14，run-38）
+刪死碼（只刪 metalio47）：時鐘小工具/設備同步/拼貼鎖屏/書架三樣式/個人資料/設定頁四項/Z-Library/拼音搜尋排序表（注音候選表保留）/取得封面/書摘日曆圓環頭像/閱讀統計；JIS 464 字輪廓補齊；不連中國伺服器、NTP 改台灣（time.stdtime.gov.tw）。SHA256 51bf3a0647f4a9c6dd448497e0ab2063668d9d34d7e525fff7d065d48d2b5daa。下一號 koko30。

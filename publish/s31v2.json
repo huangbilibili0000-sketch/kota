@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko27",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko27.bin",
+  "version": "2.0.0-rc118-koko29",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko29.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-34/metalio47/kiikoread-metalio47-2.0.0-rc118-koko27.bin",
-  "sha256": "7b06ec41bd11068a7c8204ed3af0c73b58affad226ad27b916d71d7e6182a845",
-  "size": 5230464,
+  "source_path": "run-38/metalio47/kiikoread-metalio47-2.0.0-rc118-koko29.bin",
+  "sha256": "51bf3a0647f4a9c6dd448497e0ab2063668d9d34d7e525fff7d065d48d2b5daa",
+  "size": 4954784,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko27\n1. Wi-Fi 不再亂切換（手動選擇優先）\n2. OTA 下載啟動加速",
-  "nonce": "2026-12-14T15:38+08:00"
+  "notes": "2.0 koko29\n1. 刪死碼騰空間、JIS日文字補齊\n2. 不連中國伺服器、對時改台灣\n3. 書架跳頁/維護功能",
+  "nonce": "2026-12-14T17:00+08:00"
 }
