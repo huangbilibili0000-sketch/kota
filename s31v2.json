@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko20",
+  "version": "2.0.0-rc118-koko21",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko20.bin",
-  "sha256": "d65d78fbe5ac8722b31c778fb55a6b7555f78f7904ed27533b9e746be93e6301",
-  "notes": "2.0 koko20\n鍵盤照 koko102：只有「注音」「英文」兩頁，拿掉九宮格與拼音；注音選字輸出繁體。\n（含 koko19：12／24 小時、工廠頁繁體、解鎖字體重畫）",
-  "size": 5139120
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko21.bin",
+  "sha256": "210553a201170063633d0c04d0daf89332e4bf256bfdda53b724413f8174c2cc",
+  "notes": "2.0 koko21\n注音對位、冒號下移、鍵盤字放大加濃、清空字級、WiFi 密碼頁版面、USB 頁標題、記住多組 WiFi 自動連、字型崩壞與換不了字型修正",
+  "size": 5141776
 }
