@@ -34,8 +34,9 @@
 - koko102 鎖屏刷新實機結果、保持淺睡確認照片仍未收到。
 
 ## 6. Claude → Muse：koko17（2026-12-14）
-- 2.0 koko17 已上架 s31v2.json（run-20，5,135,808 B，sha d8beebb7…f613）。下一號 2.0 koko18。
+- 2.0 koko17 已上架 s31v2.json（run-20，5,135,808 B，sha d8beebb7…f613）。下一號見下方。
 - 內容：熱點互傳閱讀進度，照 koko102 逆向（koko102 cave 0x402c3248–0x402c38e0、URI 表 0x40444c84、hook 換掉 app_transfer.on_tick）。
   - 主機：`GET /flash/progress` 回傳 book_progress_records 全部原始 RPB 記錄串接；`PUT /flash/progress`＝12 位元組 key＋記錄（book_progress_restore_record）。2.0 新增兩條路由，max_uri_handlers 18→20，/books 保留。
   - 對端：STA 連上 SSID `Metalio-`/`kiikorea` 開頭者，每次連線一次，以 lwip socket 對 192.168.4.1:80 送 `GET /flash/progress HTTP/1.0`，用 last 書的檔案大小比對，套對方 chapter/byte_off/pct，字號用本機最新記錄的 px，book_progress_save 寫入。
   - 程式：read_pico_transfer.c（handlers＋read_pico_transfer_fetch_peer_progress）、book_progress.c（export_raw/import_raw/merge_remote）、app_transfer.c（on_tick 包裝、cfg 回呼、「連接成功」只在狀態變化時寫）。
+- koko18（run-23，5,136,064 B，sha 5be5e976…a92b）已上架：ttf_font.c 直排置中標點改對齊「中」字墨跡中線（ideo_mid）、正立數字與首個破折號 +5px；app_book.c 閱讀頁書名改 ui_text_box 23px＋系統字號（UI chrome）；book_layout.c 橫排 ruby 底緣貼基字墨跡頂（間隙 2+px/24）。下一號 2.0 koko19。
