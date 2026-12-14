@@ -1,0 +1,16 @@
+{
+  "manifest": "s31v2.json",
+  "version": "2.0.0-rc118-koko13",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko13.bin",
+  "source_branch": "s31v2-builds",
+  "source_path": "run-15/metalio47/kiikoread-metalio47-2.0.0-rc118-koko13.bin",
+  "sha256": "06ba38827dcc59f2d5f8202df38f50f306740cd9f00896b1fd6842a0e81a322e",
+  "size": 5124256,
+  "max_size": 5242880,
+  "project": "Kiikoread_Metalio_S31",
+  "board": "Metalio-EINK4-Plus-S31",
+  "layout": "metalio-s31-dual-5m-v1",
+  "minimum_base_version": "0.3.3-rc98",
+  "notes": "2.0 koko13（原始碼版）\n1. 閱讀票根統計行改繁體（已讀／今日閱讀／累計閱讀／翻頁）\n2. 開機畫面「準備資源」字級照 koko102\n3. 書架頁照 koko102（狀態文字取代進度條、作者行、標題繁體）\n4. 閱讀選單取消閱讀統計，改同步按鈕\n5. 目錄頁分頁改繁體，全介面簡體殘留掃描修正\n6. 圖示表壓縮，韌體縮小約 114 KB",
+  "nonce": "2026-12-14T09:15+08:00"
+}
