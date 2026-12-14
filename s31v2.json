@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko18",
+  "version": "2.0.0-rc118-koko19",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko18.bin",
-  "sha256": "5be5e97680aba9436aedde4aee3ad704c7725869be10fb6a2b0bf087ee52a92b",
-  "notes": "2.0 koko18\n1. 直排冒號、問號等對齊漢字中線\n2. 破折號、正立數字下移 5px\n3. 閱讀頁書名跟底欄標籤一樣大\n4. 橫排注音貼近漢字\n（含 koko17 熱點互傳進度）",
-  "size": 5136064
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko19.bin",
+  "sha256": "c1589bed67912b8431733645eaf51789b14af4725f5064ac0199c0b1c7ff9057",
+  "notes": "2.0 koko19\n1. 日期與時間頁點時間那列可切換 12／24 小時（狀態列跟著變）\n2. 工廠測試頁等文字轉繁體\n3. 解鎖後字體破碎：TF 字型回來後自動整頁重畫",
+  "size": 5136736
 }

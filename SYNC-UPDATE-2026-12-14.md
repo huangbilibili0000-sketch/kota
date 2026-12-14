@@ -40,3 +40,4 @@
   - 對端：STA 連上 SSID `Metalio-`/`kiikorea` 開頭者，每次連線一次，以 lwip socket 對 192.168.4.1:80 送 `GET /flash/progress HTTP/1.0`，用 last 書的檔案大小比對，套對方 chapter/byte_off/pct，字號用本機最新記錄的 px，book_progress_save 寫入。
   - 程式：read_pico_transfer.c（handlers＋read_pico_transfer_fetch_peer_progress）、book_progress.c（export_raw/import_raw/merge_remote）、app_transfer.c（on_tick 包裝、cfg 回呼、「連接成功」只在狀態變化時寫）。
 - koko18（run-23，5,136,064 B，sha 5be5e976…a92b）已上架：ttf_font.c 直排置中標點改對齊「中」字墨跡中線（ideo_mid）、正立數字與首個破折號 +5px；app_book.c 閱讀頁書名改 ui_text_box 23px＋系統字號（UI chrome）；book_layout.c 橫排 ruby 底緣貼基字墨跡頂（間隙 2+px/24）。下一號 2.0 koko19。
+- koko19（run-24，5,136,736 B，sha c1589bed…9057）已上架：settings.c clk12（照 koko102 NVS 鍵）＋日期與時間頁 296 列點擊切換、狀態列 12 小時「%d:%02d」；工廠 app（axis/ioe/key/pmu/power/refresh/touch）與 app_home/app_font_pick 加 ui_locale_format.h；ui_font.c 點陣補字頂替 TF 時設旗標，app_loop 等 TF 回來整頁重畫（每次喚醒最多 20 次重試）。下一號 2.0 koko20。
