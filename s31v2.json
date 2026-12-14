@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko11",
+  "version": "2.0.0-rc118-koko13",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko11.bin",
-  "sha256": "61e43e5d9da5ff1253dec8eb1d945b56e16d64c8cea102a1843f839cfb820c49",
-  "notes": "2.0 koko11（原始碼版）\n1. 狀態列時間、電量字體照 koko102（34px）\n2. 開機畫面繁體顯示「準備資源」\n3. 發現新版本頁版面照 koko95\n4. 下載中狀態列不再被切到\n5. 系統升級頁狀態訊息改繁體",
-  "size": 5238768
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko13.bin",
+  "sha256": "06ba38827dcc59f2d5f8202df38f50f306740cd9f00896b1fd6842a0e81a322e",
+  "notes": "2.0 koko13（原始碼版）\n1. 閱讀票根統計行改繁體（已讀／今日閱讀／累計閱讀／翻頁）\n2. 開機畫面「準備資源」字級照 koko102\n3. 書架頁照 koko102（狀態文字取代進度條、作者行、標題繁體）\n4. 閱讀選單取消閱讀統計，改同步按鈕\n5. 目錄頁分頁改繁體，全介面簡體殘留掃描修正\n6. 圖示表壓縮，韌體縮小約 114 KB",
+  "size": 5124256
 }
