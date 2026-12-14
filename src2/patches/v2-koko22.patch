@@ -36777,7 +36777,7 @@ index 27c7fd3..0d2f75c 100644
 +target_compile_definitions(${COMPONENT_LIB} PRIVATE KIIKO_UI_ICONS_DEFLATE=1)
  target_compile_definitions(${COMPONENT_LIB} PRIVATE KIIKO_UI_LOCALIZATION=1)
 diff --git a/main/app/app_loop.c b/main/app/app_loop.c
-index c544030..28f19c4 100644
+index c544030..e941371 100644
 --- a/main/app/app_loop.c
 +++ b/main/app/app_loop.c
 @@ -89,6 +89,7 @@
@@ -36844,7 +36844,7 @@ index c544030..28f19c4 100644
                  wake_page_pending = false;
                  media_redraw = true;
              }
-@@ -1700,6 +1709,38 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1700,6 +1709,39 @@ void app_loop_run(const app_loop_config_t* config) {
              }
          }
  
@@ -36863,6 +36863,7 @@ index c544030..28f19c4 100644
 +                fallback_check_ms = ctx.now_ms;
 +                if (ttf_font_ready() && !ttf_font_is_builtin()) {
 +                    ui_font_fallback_clear();
++                    ui_font_cache_clear();
 +                    fallback_attempts = 0;
 +                    held_key = -1;
 +                    cancel_gesture(&ctx, current, &gesture);
@@ -40027,10 +40028,18 @@ index 360eec5..c40ea06 100644
      size_t part_base, source_begin, source_end;
      bool part_more, target_found;
 diff --git a/main/font/app_font_context.c b/main/font/app_font_context.c
-index 9e97c3e..0c222f8 100644
+index 9e97c3e..69e151b 100644
 --- a/main/font/app_font_context.c
 +++ b/main/font/app_font_context.c
-@@ -43,8 +43,21 @@ static const char* system_path(char fallback[TTF_FONT_PATH_MAX]) {
+@@ -15,6 +15,7 @@
+ #include "settings.h"
+ #include "boot_state.h"
+ #include "ttf_font.h"
++#include "ui_font.h"
+ #include "ui_kit.h"
+ #include "ui_nav.h"
+ #if KIIKO_BOARD_METALIO47
+@@ -43,8 +44,21 @@ static const char* system_path(char fallback[TTF_FONT_PATH_MAX]) {
      if(app_sleep_media_pending() || !read_pico_sd_io_ready())return ttf_font_path();
  #endif
      const char* chosen = app_settings_system_font_path();
@@ -40052,7 +40061,7 @@ index 9e97c3e..0c222f8 100644
          return TTF_FONT_BUILTIN;
      struct stat st;
      if (stat(fallback, &st) == 0 && S_ISREG(st.st_mode)) return fallback;
-@@ -113,12 +126,25 @@ static bool activate(const char* path) {
+@@ -113,12 +127,28 @@ static bool activate(const char* path) {
  
  bool app_font_activate_system(void) {
      s_reading = false;
@@ -40075,10 +40084,13 @@ index 9e97c3e..0c222f8 100644
 +        changed = ttf_font_open_ui(path) == ESP_OK || changed;
 +    }
 +#endif
++#if KIIKO_BOARD_METALIO47
++    if (changed) ui_font_cache_clear(); // koko22：借来的字跟着新字体走。/ Borrowed glyphs follow the new face.
++#endif
      // 未选字体时由内建思源黑体绘制界面；TTF 仍保留完整字库供文件名缺字回退。
      // Built-in Source Han Sans draws default UI; the full TTF remains loaded for missing glyphs.
      ui_text_set_system_font(!pico_boot_recovery() && chosen[0] && ttf_font_ready() &&
-@@ -128,12 +154,53 @@ bool app_font_activate_system(void) {
+@@ -128,12 +158,53 @@ bool app_font_activate_system(void) {
      return changed;
  }
  
@@ -40132,7 +40144,7 @@ index 9e97c3e..0c222f8 100644
      ui_text_set_system_font(false);
      ui_text_set_system_scale(false);
      ui_nav_status_font_context(true, changed);
-@@ -179,7 +246,7 @@ void app_font_end_lock(const app_lock_font_t *saved) {
+@@ -179,7 +250,7 @@ void app_font_end_lock(const app_lock_font_t *saved) {
          (ttf_font_path_is_builtin(restore)||read_pico_sd_io_ready())) (void)activate(restore);
  #else
  #endif
@@ -40156,7 +40168,7 @@ index 2fa6c2b..2bed7a5 100644
  bool app_font_activate_reading(void);
  bool app_font_retry_active(void);
 diff --git a/main/font/ttf_font.c b/main/font/ttf_font.c
-index 3e68f1e..152df51 100644
+index 3e68f1e..c243501 100644
 --- a/main/font/ttf_font.c
 +++ b/main/font/ttf_font.c
 @@ -266,6 +266,7 @@ typedef struct {
@@ -40274,9 +40286,37 @@ index 3e68f1e..152df51 100644
          }
      }
      return width;
-@@ -2324,7 +2332,13 @@ bool ttf_font_ready(void) {
+@@ -2323,8 +2331,41 @@ bool ttf_font_ready(void) {
+     return s_slots[TTF_FONT_SLOT_SYSTEM].f_ready;
  }
  
++#if KIIKO_BOARD_METALIO47
++// koko22：给界面内建字引擎“借字”——内建轮廓缺的字，从已载入的 TF 字体（介面/系统槽）取外框位图，
++// 由内建引擎用同一套墨色画，不再整行换成 TF 字体（看起来糊）或点阵放大（锯齿）。
++// Lend glyphs to the built-in UI engine: absent built-in glyphs come from the loaded TF face's outline,
++// inked by the built-in engine, instead of switching the whole line to TF (soft) or enlarging bitmaps.
++bool ttf_copy_glyph(uint32_t cp, int px, uint8_t **bitmap, int *width, int *height, int *left, int *top, int *advance) {
++    const int slot = s_cur_index == TTF_FONT_SLOT_UI ? TTF_FONT_SLOT_UI : TTF_FONT_SLOT_SYSTEM;
++    ttf_slot_t *face = &s_slots[slot];
++    if (!bitmap || !face->f_ready || face->f_io_suspended || ttf_font_path_is_builtin(face->f_path) ||
++        !stbtt_FindGlyphIndex(&face->f_font_info, (int)cp)) return false;
++    ttf_slot_t *saved = s_cur; const int saved_index = s_cur_index;
++    s_cur = face; s_cur_index = slot;
++    const glyph_entry_t *g = get_glyph(cp, px);
++    bool ok = g && g->width > 0 && g->height > 0 && g->bitmap;
++    if (ok) {
++        size_t bytes = (size_t)g->width * g->height;
++        *bitmap = heap_caps_malloc(bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
++        ok = *bitmap != NULL;
++        if (ok) {
++            memcpy(*bitmap, g->bitmap, bytes);
++            *width = g->width; *height = g->height; *left = g->left; *top = g->top; *advance = g->advance_x;
++        }
++    }
++    s_cur = saved; s_cur_index = saved_index;
++    return ok;
++}
++#endif
  bool ttf_font_has_text(const char *text) {
 +#if KIIKO_BOARD_METALIO47
 +    // 介面繪製期間游標在 UI 槽，覆蓋查詢要看 UI 字面；其餘時間看 0 號槽。
@@ -40288,7 +40328,7 @@ index 3e68f1e..152df51 100644
      if (!sys->f_ready || !text) return false;
      while (*text) {
          if (!stbtt_FindGlyphIndex(&sys->f_font_info, (int)decode_utf8(&text))) return false;
-@@ -2348,9 +2362,26 @@ void ttf_set_stroke_adjust_fine(int steps) {
+@@ -2348,9 +2389,26 @@ void ttf_set_stroke_adjust_fine(int steps) {
      if(steps < -32)steps=-32;
      if(steps > 32)steps=32;
      if(s_stroke_adjust==steps)return;
@@ -40316,7 +40356,7 @@ index 3e68f1e..152df51 100644
  void ttf_set_stroke_adjust(int level) {
      if(level < -2)level=-2;
      if(level > 2)level=2;
-@@ -2688,6 +2719,9 @@ void ttf_font_close_embedded(void) {
+@@ -2688,6 +2746,9 @@ void ttf_font_close_embedded(void) {
      ttf_font_slots_init();
      int keep = s_cur_index;
      for (int i = TTF_FONT_SLOT_SYSTEM + 1; i < TTF_FONT_SLOTS; i++) {
@@ -40326,7 +40366,7 @@ index 3e68f1e..152df51 100644
          if (!s_slots[i].f_used) continue;
          s_cur_index = i;
          s_cur = &s_slots[i];
-@@ -2710,6 +2744,9 @@ int ttf_font_open_mem(uint8_t* data, size_t len, const char* label) {
+@@ -2710,6 +2771,9 @@ int ttf_font_open_mem(uint8_t* data, size_t len, const char* label) {
  
      int slot = -1;
      for (int i = TTF_FONT_SLOT_SYSTEM + 1; i < TTF_FONT_SLOTS; i++) {
@@ -40336,7 +40376,7 @@ index 3e68f1e..152df51 100644
          if (!s_slots[i].f_used) {
              slot = i;
              break;
-@@ -2763,7 +2800,7 @@ static esp_err_t open_builtin_here(void) {
+@@ -2763,7 +2827,7 @@ static esp_err_t open_builtin_here(void) {
  
  static esp_err_t open_path_here(const char* path) {
      if (ttf_font_path_is_builtin(path)) {
@@ -40345,7 +40385,7 @@ index 3e68f1e..152df51 100644
      }
  
  #if KIIKO_BOARD_METALIO47
-@@ -2801,10 +2838,10 @@ static esp_err_t open_path_here(const char* path) {
+@@ -2801,10 +2865,10 @@ static esp_err_t open_path_here(const char* path) {
  #if KIIKO_BOARD_METALIO47
          // 恢复旧字库不等于新选择成功；始终向调用者保留失败结果。
          // Restoring the previous face is not a successful new selection; preserve the original error.
@@ -40358,7 +40398,7 @@ index 3e68f1e..152df51 100644
  #endif
      }
  
-@@ -2815,7 +2852,7 @@ static esp_err_t open_path_here(const char* path) {
+@@ -2815,7 +2879,7 @@ static esp_err_t open_path_here(const char* path) {
              font_fd = try_open_path(prev);
              if (font_fd >= 0 && load_opened_font() == ESP_OK) return err;
          }
@@ -40367,7 +40407,7 @@ index 3e68f1e..152df51 100644
      }
      return ESP_OK;
  }
-@@ -2838,6 +2875,25 @@ esp_err_t ttf_font_open(const char* path) {
+@@ -2838,6 +2902,25 @@ esp_err_t ttf_font_open(const char* path) {
      return err;
  }
  
@@ -40393,7 +40433,7 @@ index 3e68f1e..152df51 100644
  #if KIIKO_BOARD_METALIO47
  struct ttf_font_prepared { ttf_slot_t face, scratch; };
  static void unload_prepared_here(void) {
-@@ -2911,8 +2967,12 @@ bool ttf_font_draw_with_path(const char *path, ttf_face_draw_fn draw, void *cont
+@@ -2911,8 +2994,12 @@ bool ttf_font_draw_with_path(const char *path, ttf_face_draw_fn draw, void *cont
      int slot = TTF_FONT_SLOT_SYSTEM;
      const bool borrowed = !ttf_font_ready() || strcmp(path, ttf_font_path());
      if (borrowed) {
@@ -40407,7 +40447,7 @@ index 3e68f1e..152df51 100644
          if (slot == TTF_FONT_SLOTS) return false;
      }
      const int saved_weight = s_slots[slot].f_weight;
-@@ -3037,7 +3097,7 @@ int ttf_text_left_bearing_px(int pixel_height, const char* text) {
+@@ -3037,7 +3124,7 @@ int ttf_text_left_bearing_px(int pixel_height, const char* text) {
              if (!ui_hanzi_get_aa_cached(&s_reader_hanzi,cp,record)) return 0;
              ui_hanzi_aa_bounds(record,pixel_height,&x0,&y0,&x1,&y1);
          }
@@ -40416,7 +40456,7 @@ index 3e68f1e..152df51 100644
          return x0-(stroke+15)/16;
      }
      stbtt_GetGlyphHMetrics(&font_info, gid, &advance, &lsb);
-@@ -3159,6 +3219,19 @@ void ttf_draw_text(
+@@ -3159,6 +3246,19 @@ void ttf_draw_text(
      ttf_draw_text_px(framebuffer, x, y, size_to_px(size), text, align, fg, bg);
  }
  
@@ -40436,7 +40476,7 @@ index 3e68f1e..152df51 100644
  void ttf_draw_text_px(
      uint8_t* framebuffer, int x, int y, int pixel_height, const char* text,
      enum EpdFontFlags align, uint8_t fg, uint8_t bg
-@@ -3177,11 +3250,16 @@ void ttf_draw_text_px(
+@@ -3177,11 +3277,16 @@ void ttf_draw_text_px(
  
      const char* cursor = text;
      while (*cursor != '\0') {
@@ -40456,7 +40496,7 @@ index 3e68f1e..152df51 100644
          blit_upright(framebuffer, cursor_x, y, glyph, fg, bg, s_antialias);
          cursor_x += glyph->advance_x;
      }
-@@ -3231,10 +3309,17 @@ void ttf_draw_text_px_spaced(
+@@ -3231,10 +3336,17 @@ void ttf_draw_text_px_spaced(
      int cursor_x = x;
      const char* cursor = text;
      while (*cursor != '\0') {
@@ -40476,7 +40516,7 @@ index 3e68f1e..152df51 100644
          blit_upright(framebuffer, cursor_x, y, glyph, fg, bg, s_antialias);
          cursor_x += glyph->advance_x;
          if (*cursor) cursor_x += tracking_px;
-@@ -3403,14 +3488,69 @@ int ttf_draw_text_px_rotated(
+@@ -3403,14 +3515,72 @@ int ttf_draw_text_px_rotated(
      const char* cursor = text;
      while (*cursor != '\0') {
          run_apply((size_t)(cursor - text));
@@ -40539,6 +40579,9 @@ index 3e68f1e..152df51 100644
 +// 照 koko102：破折號類直排改畫直線不畫字形。/ As koko102: dash marks draw as a rule.
 +static bool vertical_dash_cp(uint32_t cp) {
 +    return cp == 0x2013 || cp == 0x2014 || cp == 0x2015 || cp == 0x2501 ||
++#if KIIKO_BOARD_METALIO47
++           cp == 0x2500 || // koko22：台版书常用「──」（制表横线）当破折号。/ Taiwanese books often use U+2500 as the dash.
++#endif
 +           cp == 0x2e3a || cp == 0x2e3b || cp == 0xfe58;
 +}
 +static bool vertical_dash_prev_cp(uint32_t cp) {
@@ -40548,7 +40591,7 @@ index 3e68f1e..152df51 100644
  int ttf_draw_text_px_vertical(
      uint8_t* framebuffer, int x, int y, int pixel_height, const char* text,
      int tracking_px, uint8_t fg, uint8_t bg
-@@ -3427,6 +3567,14 @@ int ttf_draw_text_px_vertical(
+@@ -3427,6 +3597,14 @@ int ttf_draw_text_px_vertical(
      // the right and a chapter number came off the ideographs' axis.
      const glyph_entry_t* fullwidth = get_glyph(0x4e00, pixel_height);
      const int cell_px = fullwidth != NULL && fullwidth->advance_x > 0 ? fullwidth->advance_x : pixel_height;
@@ -40563,7 +40606,7 @@ index 3e68f1e..152df51 100644
      int cell = 0;
      const char* cursor = text;
      uint32_t previous_cp = 0;
-@@ -3440,17 +3588,28 @@ int ttf_draw_text_px_vertical(
+@@ -3440,17 +3618,28 @@ int ttf_draw_text_px_vertical(
      int run_dx = 0;
      bool in_centered_run = false;
      while (*cursor != '\0') {
@@ -40594,7 +40637,7 @@ index 3e68f1e..152df51 100644
          previous_cp = cp;
          const bool centered = !rotate && vertical_centered_cp(draw_cp) && glyph->width > 0;
          if (centered && !in_centered_run) {
-@@ -3473,7 +3632,22 @@ int ttf_draw_text_px_vertical(
+@@ -3473,7 +3662,23 @@ int ttf_draw_text_px_vertical(
              run_dx = (cell_px - (ink_right - ink_left)) / 2 - ink_left;
          } else if (!centered) in_centered_run = false;
          if (cp != ' ' && cp != '\t') {
@@ -40608,7 +40651,8 @@ index 3e68f1e..152df51 100644
 +                int inset = glyph->advance_x / 12;
 +                int top = y + cell + (vertical_dash_prev_cp(prev_cp) ? 0 : inset);
 +#if KIIKO_BOARD_METALIO47
-+                if (!vertical_dash_prev_cp(prev_cp)) top += 5; // 使用者實機（koko18）：破折號起點再往下 5px。
++                // 使用者實機（koko22）：破折號起點跟著漢字墨跡下移，再加 5px。
++                if (!vertical_dash_prev_cp(prev_cp)) top += (ideo_mid - (cell_px >> 1)) / 2 + 5;
 +#endif
 +                int bottom = y + cell + glyph->advance_x - inset;
 +                for (int yy = top; yy < bottom; ++yy)
@@ -40618,7 +40662,7 @@ index 3e68f1e..152df51 100644
                  blit_rotated(framebuffer, x, y, cell, pixel_height, baseline, glyph, fg, bg);
              } else {
                  // 全角句读抬到字格右上角；半角字形（数字、西文标点）按整串在字身框里水平居中，
-@@ -3481,13 +3655,34 @@ int ttf_draw_text_px_vertical(
+@@ -3481,13 +3686,35 @@ int ttf_draw_text_px_vertical(
                  // Fullwidth stops lift into the cell's top-right corner; halfwidth glyphs (digits,
                  // Western punctuation) center across the em box as a whole run, otherwise a run hugs
                  // the left edge and looks half a cell off against the ideographs.
@@ -40637,7 +40681,8 @@ index 3e68f1e..152df51 100644
 +                    // 照 koko102：正立數字墨跡在數字步進框內垂直置中。
 +                    base_y = y + cell + advance / 2 + glyph->top - glyph->height / 2;
 +#if KIIKO_BOARD_METALIO47
-+                    base_y += 5; // 使用者實機（koko18）：正立數字再往下 5px。
++                    // 使用者實機（koko22）：數字對齊漢字墨跡中線再下 5px（koko18 只加 5px 不夠）。
++                    base_y += ideo_mid - (cell_px >> 1) + 5;
 +#endif
 +                } else if (centered && glyph->width > 0 && glyph->height > 0) {
 +                    // 使用者要求：冒號等全角！？：；墨跡置於字格中央（新修正，102 未置中）。
@@ -40658,7 +40703,7 @@ index 3e68f1e..152df51 100644
          if (*cursor != '\0') cell += tracking_px;
      }
      return cell;
-@@ -3505,10 +3700,17 @@ int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking
+@@ -3505,10 +3732,17 @@ int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking
      pixel_height = clamp_px(pixel_height);
      int total = 0;
      const char* cursor = text;
@@ -40679,7 +40724,7 @@ index 3e68f1e..152df51 100644
          if (*cursor != '\0') total += tracking_px;
      }
      return total;
-@@ -3561,11 +3763,13 @@ void ttf_draw_text_px_fitted(
+@@ -3561,11 +3795,13 @@ void ttf_draw_text_px_fitted(
      int adjusted = 0, cursor_x = x;
      cursor = text;
      while (*cursor) {
@@ -40695,7 +40740,7 @@ index 3e68f1e..152df51 100644
          if (*cursor) {
              const char* peek = cursor;
              uint32_t next = decode_utf8(&peek);
-@@ -3609,7 +3813,7 @@ void ttf_draw_text_px_bw(
+@@ -3609,7 +3845,7 @@ void ttf_draw_text_px_bw(
          run_apply((size_t)(cursor - text));
          uint32_t cp = decode_utf8(&cursor);
          const glyph_entry_t* glyph = get_glyph(cp, pixel_height);
@@ -40705,7 +40750,7 @@ index 3e68f1e..152df51 100644
          if (glyph->bitmap != NULL) {
              for (int gy = 0; gy < glyph->height; gy++) {
 diff --git a/main/font/ttf_font.h b/main/font/ttf_font.h
-index 294fd99..fc8dbb3 100644
+index 294fd99..fdd163d 100644
 --- a/main/font/ttf_font.h
 +++ b/main/font/ttf_font.h
 @@ -45,6 +45,11 @@ typedef struct {
@@ -40733,7 +40778,7 @@ index 294fd99..fc8dbb3 100644
  /// 该槽的 cmap 是否覆盖 text 的每个字符；槽未就绪时返回 false。
  /// Whether the slot's cmap covers every character of text; false when the slot is empty.
  bool ttf_font_slot_has_text(int slot, const char* text);
-@@ -189,9 +200,19 @@ int ttf_draw_text_px_vertical(
+@@ -189,9 +200,21 @@ int ttf_draw_text_px_vertical(
  /// How many pixels a vertical column of this text takes; same measure ttf_draw_text_px_vertical
  /// returns, so UI layout can reserve room for it.
  int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking_px);
@@ -40750,11 +40795,13 @@ index 294fd99..fc8dbb3 100644
 +void ttf_draw_capture(int16_t *start, int16_t *end, size_t len);
 +/// 暂时改目前字体槽的笔画加粗，回传旧值。/ Temporarily set the current slot stroke; returns the previous value.
 +int ttf_set_current_stroke(int stroke);
++/// 从已载入的 TF 字体复制一个字形位图（调用方 free）。/ Copy one glyph bitmap from the loaded TF face (caller frees).
++bool ttf_copy_glyph(uint32_t cp, int px, uint8_t **bitmap, int *width, int *height, int *left, int *top, int *advance);
  int ttf_text_width_px(int pixel_height, const char* text);
  
  /// 绘制期的字体切换点：从 offset 起改用 slot，直到下一个切换点。
 diff --git a/main/font/ui_font.c b/main/font/ui_font.c
-index f4d83c1..4999e58 100644
+index f4d83c1..8c93c42 100644
 --- a/main/font/ui_font.c
 +++ b/main/font/ui_font.c
 @@ -12,6 +12,9 @@
@@ -40767,7 +40814,7 @@ index f4d83c1..4999e58 100644
  
  #include <math.h>
  #include <stdlib.h>
-@@ -81,11 +84,39 @@ static uint32_t next_cp(const char **p) {
+@@ -81,11 +84,42 @@ static uint32_t next_cp(const char **p) {
      return cp;
  }
  
@@ -40796,19 +40843,96 @@ index f4d83c1..4999e58 100644
          uint32_t cp = next_cp(&text);
 -        if (!stbtt_FindGlyphIndex(&s_font, (int)cp) && !ui_hanzi_has(cp)) return false;
 +        if (stbtt_FindGlyphIndex(&s_font, (int)cp)) continue;
-+        if (!ui_hanzi_has(cp)) return false;
 +#if KIIKO_BOARD_METALIO47
-+        if (tf_face_has(cp)) return false;
++        // koko22：TF 有的字由内建引擎借外框画（见 glyph()），整行仍走内建，不再换成 TF 整行。
++        // TF-covered glyphs are borrowed by the built-in engine (see glyph()); the line stays built-in.
++        if (tf_face_has(cp)) continue;
++        if (!ui_hanzi_has(cp)) return false;
 +        // koko18：TF 字体暂不可用（例如解锁后卡还在恢复）时只能用点阵补字，放大会锯齿；
 +        // 记下来，主循环等 TF 字体回来后整页重画一次。
-+        // Bitmap supplement drawn while no TF face is active (e.g. card still resuming after unlock):
-+        // flag it so the main loop repaints once a TF face is back.
++        // Bitmap supplement drawn while no TF face is active: the main loop repaints once TF is back.
 +        if (!ttf_font_ready() || ttf_font_is_builtin()) s_hanzi_fallback = true;
++#else
++        if (!ui_hanzi_has(cp)) return false;
 +#endif
      }
      return true;
  }
-@@ -199,6 +230,8 @@ int ui_font_text_width_px(int px, const char *text) {
+@@ -96,8 +130,11 @@ static float scale_for(int px) { return stbtt_ScaleForPixelHeight(&s_font, (floa
+ int ui_font_title_px(int preferred_px, const char *text) {
+     if (text && ready()) while (*text) {
+         uint32_t cp = next_cp(&text);
+-        if (!stbtt_FindGlyphIndex(&s_font, (int)cp) && ui_hanzi_has(cp))
+-            return UI_HANZI_BASE_PX;
++        if (!stbtt_FindGlyphIndex(&s_font, (int)cp) && ui_hanzi_has(cp)
++#if KIIKO_BOARD_METALIO47
++            && !tf_face_has(cp)
++#endif
++            ) return UI_HANZI_BASE_PX;
+     }
+     return clamp_px(preferred_px);
+ }
+@@ -108,6 +145,7 @@ int ui_font_ascender_px(int px) {
+     stbtt_GetFontVMetrics(&s_font, &asc, &desc, &gap);
+     return (int)lroundf(asc * scale_for(px));
+ }
++static ui_glyph_t *glyph(uint32_t cp, int px);
+ void ui_font_measure_line_px(int px, const char *text, int *above, int *below) {
+     int top = 0, bottom = 0;
+     if (text && ready()) {
+@@ -115,6 +153,13 @@ void ui_font_measure_line_px(int px, const char *text, int *above, int *below) {
+         while (*text) {
+             int x0, y0, x1, y1;
+             uint32_t cp = next_cp(&text); uint8_t extra[UI_HANZI_RECORD];
++#if KIIKO_BOARD_METALIO47
++            if (!stbtt_FindGlyphIndex(&s_font, (int)cp) && tf_face_has(cp)) {
++                ui_glyph_t *g = glyph(cp, px);
++                if (!g || g->height <= 0) continue;
++                y0 = g->y0; y1 = g->y0 + g->height; x0 = 0; x1 = 1;
++            } else
++#endif
+             if (!stbtt_FindGlyphIndex(&s_font, (int)cp) && ui_hanzi_get(cp, extra)) {
+                 y0 = (int)floorf((int8_t)extra[1] * (float)clamp_px(px) / UI_HANZI_BASE_PX);
+                 y1 = y0 + (extra[3] * clamp_px(px) + UI_HANZI_BASE_PX - 1) / UI_HANZI_BASE_PX;
+@@ -135,6 +180,11 @@ static void evict(ui_glyph_t *g) {
+     s_bytes -= g->bytes;
+     memset(g, 0, sizeof(*g));
+ }
++// TF 字体换了或刚恢复：借来的字和点阵替身都作废。/ Drop borrowed and bitmap stand-ins after a TF change.
++void ui_font_cache_clear(void) {
++    if (!s_glyphs) return;
++    for (int i = 0; i < UI_GLYPH_SLOTS; ++i) evict(&s_glyphs[i]);
++}
+ 
+ static ui_glyph_t *glyph(uint32_t cp, int px) {
+     if (!ready()) return NULL;
+@@ -150,6 +200,25 @@ static ui_glyph_t *glyph(uint32_t cp, int px) {
+         if (!s_glyphs[i].used || s_glyphs[i].age < s_glyphs[slot].age) slot = i;
+     ui_glyph_t *g = &s_glyphs[slot];
+     evict(g);
++#if KIIKO_BOARD_METALIO47
++    if (!stbtt_FindGlyphIndex(&s_font, (int)cp)) {
++        uint8_t *borrowed = NULL; int w = 0, h = 0, l = 0, t = 0, a = 0;
++        if (ttf_copy_glyph(cp, px, &borrowed, &w, &h, &l, &t, &a)) {
++            *g = (ui_glyph_t){.cp = cp, .px = px, .age = ++s_age, .used = true,
++                .x0 = (int16_t)l, .y0 = (int16_t)-t, .width = (int16_t)w, .height = (int16_t)h, .advance = (int16_t)a};
++            g->bytes = (size_t)w * h;
++            while (s_bytes + g->bytes > UI_GLYPH_LIMIT) {
++                ui_glyph_t *oldest = NULL;
++                for (int i = 0; i < UI_GLYPH_SLOTS; ++i)
++                    if (&s_glyphs[i] != g && s_glyphs[i].bitmap && (!oldest || s_glyphs[i].age < oldest->age)) oldest = &s_glyphs[i];
++                if (!oldest) break;
++                evict(oldest);
++            }
++            g->bitmap = borrowed; s_bytes += g->bytes;
++            return g;
++        }
++    }
++#endif
+     float scale = scale_for(px);
+     int advance, left;
+     stbtt_GetCodepointHMetrics(&s_font, (int)cp, &advance, &left);
+@@ -199,6 +268,8 @@ int ui_font_text_width_px(int px, const char *text) {
      return width;
  }
  
@@ -40817,20 +40941,20 @@ index f4d83c1..4999e58 100644
  static void draw_text_px(uint8_t *fb, int x, int baseline, int px,
                            const char *text, enum EpdFontFlags align,
                            uint8_t fg, uint8_t bg, unsigned threshold) {
-@@ -213,6 +246,8 @@ static void draw_text_px(uint8_t *fb, int x, int baseline, int px,
+@@ -213,6 +284,8 @@ static void draw_text_px(uint8_t *fb, int x, int baseline, int px,
              for (int xx = 0; xx < g->width; ++xx) {
                  uint8_t alpha = g->bitmap[y * g->width + xx];
                  if (!alpha) continue;
 +                // 加浓：覆盖率放大 1.6 倍，细笔画变黑。/ Darken: scale coverage 1.6x so thin strokes go black.
-+                if (s_darken) alpha = alpha >= 160 ? 255 : (uint8_t)(alpha * 8 / 5);
++                if (s_darken) alpha = alpha >= 204 ? 255 : (uint8_t)(alpha * 5 / 4); // koko22：减轻加浓。/ Milder.
                  uint8_t shade = threshold ? (alpha >= threshold ? fg : bg) :
                      (uint8_t)(bg + s_cover[alpha] * ((int)fg - (int)bg) / 255);
                  if (shade != bg) epd_draw_pixel(cursor + g->x0 + xx, baseline + g->y0 + y,
 diff --git a/main/font/ui_font.h b/main/font/ui_font.h
-index 4ac4edb..29453c6 100644
+index 4ac4edb..1d0df34 100644
 --- a/main/font/ui_font.h
 +++ b/main/font/ui_font.h
-@@ -12,7 +12,14 @@
+@@ -12,7 +12,16 @@
  #include "epdiy.h"
  
  bool ui_font_has_text(const char *text);
@@ -40842,6 +40966,8 @@ index 4ac4edb..29453c6 100644
  int ui_font_ascender_px(int px);
 +/// 内建字加浓（键盘用）。/ Darken built-in UI glyphs (keyboard).
 +void ui_font_set_darken(bool enabled);
++/// 丢掉全部界面字形快取（TF 字体变更后）。/ Drop all UI glyph caches after a TF face change.
++void ui_font_cache_clear(void);
  int ui_font_text_width_px(int px, const char *text);
  /// 含补充位图的标题整行使用原生24px；轮廓字形直接按目标字号生成。
  /// Titles containing bitmap supplements use native 24px throughout; outlines rasterize at the target size.
@@ -41432,7 +41558,7 @@ index 3f0a5fa..920e2d6 100644
          s_pixels=heap_caps_malloc((size_t)r.width*r.height,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
          if(!s_pixels) {
 diff --git a/main/ui/ui_keyboard.c b/main/ui/ui_keyboard.c
-index 02657f7..b83a3e4 100644
+index 02657f7..2b74d41 100644
 --- a/main/ui/ui_keyboard.c
 +++ b/main/ui/ui_keyboard.c
 @@ -19,6 +19,10 @@
@@ -41452,9 +41578,9 @@ index 02657f7..b83a3e4 100644
  static EpdRect rect(int x, int y, int w, int h, int top) { return (EpdRect){x, y + top, w, h}; }
 +#if KIIKO_BOARD_METALIO47
 +// 键盘文字独立放大、加浓，不跟系统字号（使用者 koko21）。/ Keyboard text: own larger size and darker ink, independent of the system size.
-+static int kb_px(int px) { return px * 13 / 10 + 2; }
++static int kb_px(int px) { return px * 3 / 2 + 2; } // koko22：再大一点。/ A little larger.
 +static int s_kb_stroke;
-+static void kb_ink_begin(void) { ui_font_set_darken(true); s_kb_stroke = ttf_set_current_stroke(14); }
++static void kb_ink_begin(void) { ui_font_set_darken(true); s_kb_stroke = ttf_set_current_stroke(8); // koko22：细一点。/ Thinner. }
 +static void kb_ink_end(void) { ui_font_set_darken(false); (void)ttf_set_current_stroke(s_kb_stroke); }
 +static void kb_text_vc(uint8_t *fb, int x, int cy, int px, const char *text, enum EpdFontFlags align, bool inverted) {
 +    kb_ink_begin(); ui_text_fixed_vc(fb, x, cy, kb_px(px), text, align, inverted); kb_ink_end();
@@ -41585,7 +41711,7 @@ index 02657f7..b83a3e4 100644
      else if (!s_probe && !s_keys_only && s_raw[0]) {
          char text[UI_IME_RAW_MAX * 7 + 1]; composition_text(text);
 -        ui_text_input_composition(fb, text, rect(28, 57, 552, 35, top), 25);
-+        ui_text_input_composition(fb, text, rect(28, 57, 552, 35, top), KB_PX(25));
++        ui_text_input_composition(fb, text, rect(28, 57, 552, 35, top), KB_PX(25) > 32 ? 32 : KB_PX(25));
      }
 -    else if (!s_probe && !s_keys_only) ui_text_fixed_vc(fb, 28, top + 75, 22, s_chinese ? "连续输入拼音，选择词语" : "轻点输入，可切换大小写", EPD_DRAW_ALIGN_LEFT, false);
 +    else if (!s_probe && !s_keys_only) kb_text_vc(fb, 28, top + 75, 22, s_chinese ?
