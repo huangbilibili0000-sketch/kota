@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko21",
+  "version": "2.0.0-rc118-koko22",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko21.bin",
-  "sha256": "210553a201170063633d0c04d0daf89332e4bf256bfdda53b724413f8174c2cc",
-  "notes": "2.0 koko21\n注音對位、冒號下移、鍵盤字放大加濃、清空字級、WiFi 密碼頁版面、USB 頁標題、記住多組 WiFi 自動連、字型崩壞與換不了字型修正",
-  "size": 5141776
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko22.bin",
+  "sha256": "6451086e47770461547ace29329968f0427dc843e7ccef94afed7e319637c6ba",
+  "notes": "2.0 koko22\n注音位置修正（段首空白造成偏移）、直排數字與破折號下移、鍵盤字再大且細一點、介面缺字改由內建引擎向 TF 借字（不再整行變糊）",
+  "size": 5142816
 }
