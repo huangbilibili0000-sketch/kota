@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko16",
+  "version": "2.0.0-rc118-koko17",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko16.bin",
-  "sha256": "52326b00c05d43163256e922d1175c37b3896a292c1015c5c845739cf4b10764",
-  "notes": "2.0 koko16\n1. 解鎖字體修復、介面統一系統字體\n2. 書名底欄加大加濃、書架首頁加濃黑\n3. 閱讀線+0真置中、數字英文破折號間距\n4. 冒號置中、漢字讀音即時作用",
-  "size": 5133680
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko17.bin",
+  "sha256": "d8beebb782fe976766fdaf5285055587f5c41d8e03cc5909bc15f650dab7f613",
+  "notes": "2.0 koko17\n熱點互傳閱讀進度（照 koko102）：一台開熱點傳書，另一台在 WiFi 頁連上它的熱點，就會自動把正在讀的書同步成對方的進度。",
+  "size": 5135808
 }
