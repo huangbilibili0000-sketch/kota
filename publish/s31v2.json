@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko24",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko24.bin",
+  "version": "2.0.0-rc118-koko25",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko25.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-31/metalio47/kiikoread-metalio47-2.0.0-rc118-koko24.bin",
-  "sha256": "bace0b6f197fed4c27964464b6d673d279c12358781b0e1d8c7b99f80886cc97",
-  "size": 5144784,
+  "source_path": "run-32/metalio47/kiikoread-metalio47-2.0.0-rc118-koko25.bin",
+  "sha256": "3a6c13588db107326532056d4d42b1aac47894475cad6212f4353cd4c9be8d1f",
+  "size": 5234384,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko24\n1. 新增 DC 平衡（正向/反向/16級灰階檢查）\n2. 設定→升級和恢復",
-  "nonce": "2026-12-14T14:28+08:00"
+  "notes": "2.0 koko25\n1. 內建字型補缺字、解鎖崩壞修復\n2. 開機電量直接顯示\n3. 目前閱讀空狀態大字",
+  "nonce": "2026-12-14T14:52+08:00"
 }
