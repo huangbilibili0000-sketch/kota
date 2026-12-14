@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko13",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko13.bin",
+  "version": "2.0.0-rc118-koko14",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko14.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-15/metalio47/kiikoread-metalio47-2.0.0-rc118-koko13.bin",
-  "sha256": "06ba38827dcc59f2d5f8202df38f50f306740cd9f00896b1fd6842a0e81a322e",
-  "size": 5124256,
+  "source_path": "run-17/metalio47/kiikoread-metalio47-2.0.0-rc118-koko14.bin",
+  "sha256": "bcca260dc482b556477ba99834697f234072112066f600b427a9bb4808247f43",
+  "size": 5129680,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko13（原始碼版）\n1. 閱讀票根統計行改繁體（已讀／今日閱讀／累計閱讀／翻頁）\n2. 開機畫面「準備資源」字級照 koko102\n3. 書架頁照 koko102（狀態文字取代進度條、作者行、標題繁體）\n4. 閱讀選單取消閱讀統計，改同步按鈕\n5. 目錄頁分頁改繁體，全介面簡體殘留掃描修正\n6. 圖示表壓縮，韌體縮小約 114 KB",
-  "nonce": "2026-12-14T09:15+08:00"
+  "notes": "2.0 koko14（原始碼版）\n閱讀設定介面照 koko102 移植：\n1. 新增開啟漢字讀音（EPUB 注音顯示）\n2. 排版設定照 102 重排（左右/上下頁邊距、行距、段距、字間距、首行縮排）\n3. 閱讀顯示六開關（新增左右對齊、標點可溢出）\n4. 閱讀線新增左右位置調整\n含 koko13 全部修正（票根繁體、書架、開機字幕、同步按鈕、圖示壓縮）",
+  "nonce": "2026-12-14T09:59+08:00"
 }
