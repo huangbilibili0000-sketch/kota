@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko7",
+  "version": "2.0.0-rc118-koko8",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko7.bin",
-  "sha256": "bcd8a8fabe94412845068325d14d9e94d8bca0a36473e8e9907a7142f5f270e4",
-  "notes": "2.0 koko7（原始碼版）\n1. 系統語言新增「繁體中文」\n2. 內建原俠正楷，系統字號預設 190%\n3. 首頁改為 koko102 版面\n4. 底欄五欄：傳輸獨立成頁\n5. 圓角外框照 koko102\n6. 下拉選單照 koko102\n7. 內建缺字改由 TF 卡 fonts/原俠正楷.ttf 補上",
-  "size": 5235168
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko8.bin",
+  "sha256": "56d57110a8d2639ff458d0b6a3ea6d6e41f36f6098dc09a25669b37820dc83d4",
+  "notes": "2.0 koko8（原始碼版）\n1. 系統語言新增「繁體中文」\n2. 內建原俠正楷，系統字號預設 190%\n3. 首頁改為 koko102 版面\n4. 底欄五欄：傳輸獨立成頁\n5. 圓角外框照 koko102\n6. 下拉選單照 koko102\n7. 內建缺字改由 TF 卡 fonts/原俠正楷.ttf 補上\n8. 設定頁照 koko102",
+  "size": 5234528
 }

@@ -19,7 +19,7 @@
 | `picob.json` | 小紙 內測版（使用者自己） | 0.3.3-rc110-kopi67 | Pico-update_rc110-kopi67-lockbatt.bin |
 | `s31.json` | 無名 正式版（給別人） | 0.3.3-rc118-koko95 | Metalio-S31-update_rc118-koko95-lockbatt.bin |
 | `s31b.json` | 無名 內測版（使用者自己） | 0.3.3-rc118-koko102 | Metalio-S31-update_rc118-koko102-lockbatt.bin |
-| `s31v2.json` | 無名 2.0 原始碼版 | 2.0.0-rc118-koko7 | Metalio-S31-update_2.0.0-rc118-koko7.bin |
+| `s31v2.json` | 無名 2.0 原始碼版 | 2.0.0-rc118-koko8 | Metalio-S31-update_2.0.0-rc118-koko8.bin |
 
 另外 `Metalio-S31-update_2.0.0-rc118-koko6.bin` 是使用者目前用 TF 卡裝著的版本，先留著，不要刪。
 
@@ -67,7 +67,7 @@
 
 - 1.x 韌體（koko/kopi 系列）的比較器：`主.次.修-rcN-XXXXM`，rc 後面接「-」加任意 4 個字元再接數字（koko、kopi 都是 4 個字元），比較 `[主, 次, 修, rc, M]` 五段。任一邊解析失敗就當作相同，不會更新。
 - 2.0 韌體的比較器：`2.0.0-rc118-kokoN`，一樣比較五段。
-- 版本號只能往上加，不跳號、不重複使用。1.x 的無名最新是 koko102，小紙最新是 kopi68；2.0 線最新是 2.0.0-rc118-koko7。
+- 版本號只能往上加，不跳號、不重複使用。1.x 的無名最新是 koko102，小紙最新是 kopi68；2.0 線最新是 2.0.0-rc118-koko8。
 - 版本號在 OTA 槽的 app_desc 版本欄位裡（無名在 0x402d0030，32 bytes）。無名 koko100 起改成三位數時，搬過後面「準」「資」兩個字串並改了指標；之後的 1.x 版沿用這個配置。
 
 ---
@@ -96,14 +96,14 @@
 ### 原始碼在哪
 
 - 基底：官方 `wegooo-cell/read-pico-reader`，S31 rc118 提交 `dc3a50ac7750b2fe767d8af7752f2d4b3118bdd6`（寫在 `kota/src2/BASE.txt`）。
-- 修改：`kota/src2/patches/v2-kokoN.patch`，每一份都是「相對基底的完整修改」（`git diff --binary dc3a50a HEAD`），不是增量。最新是 `v2-koko7.patch`。
+- 修改：`kota/src2/patches/v2-kokoN.patch`，每一份都是「相對基底的完整修改」（`git diff --binary dc3a50a HEAD`），不是增量。最新是 `v2-koko8.patch`。
 - 要接手開發：
   ```
   git clone https://github.com/wegooo-cell/read-pico-reader src
   cd src && git checkout dc3a50ac7750b2fe767d8af7752f2d4b3118bdd6
-  git apply --binary /path/to/kota/src2/patches/v2-koko7.patch
+  git apply --binary /path/to/kota/src2/patches/v2-koko8.patch
   ```
-  改完之後，用 `git diff --binary dc3a50a > v2-koko8.patch` 產生下一份完整修改。
+  改完之後，用 `git diff --binary dc3a50a > v2-koko9.patch` 產生下一份完整修改。
 
 ### 怎麼編譯
 
@@ -125,11 +125,11 @@
 
 ### 空間
 
-- OTA 槽 5 MB（0x500000 = 5,242,880 bytes），2.0 koko7 用了 5,235,168，只剩約 7.5 KB。
+- OTA 槽 5 MB（0x500000 = 5,242,880 bytes），2.0 koko8 用了 5,234,528，只剩約 8 KB。
 - 分區表不能用 OTA 或 TF 卡改，只能 USB 整機刷。
 - 要再加功能得先騰空間，候選：藍牙（約 500 KB）、拼音／輸入法表（約 335 KB）、英文斷字（50 KB）、時鐘圖、英文介面、微信讀書、display-test.png（11 KB）。要刪什麼由使用者決定。
 
-### 2.0 已經做的（koko1–koko7）
+### 2.0 已經做的（koko1–koko8）
 
 1. 系統語言新增「繁體中文」（設定的 NVS 鍵 `ui_lang`：0 簡體、1 English、2 繁體，與 koko102 相同）；轉換表由 `tools/gen_zh_hant.py` 產生（koko102 用語＋OpenCC）。
 2. 自架更新源 `s31v2.json`；版本比較支援第五段 `-kokoN`。
@@ -139,6 +139,7 @@
 6. 圓角外框照 koko102（輸入框、鍵盤、書架封面改兩像素純黑）。
 7. 下拉快捷選單照 koko102（四鍵一列、兩條橫向滑桿）。
 8. koko7：系統字體沒特別選時，預設用 TF 卡 `fonts/原俠正楷.ttf` 補內建字型缺的字（官方原本找 `fonts/Hei.ttf`），照 koko102。
+9. koko8：設定頁照 koko102——首頁刪掉個人資料卡、設備同步、系統對比度、首頁強刷、書架樣式、書籍百分比顯示、狀態欄簽名、螢幕修復；語言頁順序改為簡體／繁體／English；鎖屏樣式拿掉書架拼貼。
 
 ### 2.0 還沒做的（koko102 有、2.0 沒有）
 
@@ -146,7 +147,7 @@ Readest、漢字讀音開關、閱讀線左右位置、注音（功能內容不�
 
 ### 待確認
 
-- koko7 還沒裝到機器上：使用者目前是 TF 卡裝的 koko6。koko6 實測發現內建字型缺字、放大後模糊；koko7 就是為了修這個。
+- koko7、koko8 還沒裝到機器上：使用者目前是 TF 卡裝的 koko6。koko6 實測發現內建字型缺字、放大後模糊；koko7 就是為了修這個。
 - 閱讀票根「已讀」「累計」的「讀」「計」沒顯示，這兩個字都在內建字型裡，原因還沒查。
 - 1.x 的 koko102 鎖屏充電刷新修正，使用者還沒回報實機結果（鎖屏充電 3 分鐘以上，拍系統升級頁的狀態行）。
 
