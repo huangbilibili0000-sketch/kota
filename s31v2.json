@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko25",
+  "version": "2.0.0-rc118-koko26",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko25.bin",
-  "sha256": "3a6c13588db107326532056d4d42b1aac47894475cad6212f4353cd4c9be8d1f",
-  "notes": "2.0 koko25\n1. 內建字型補缺字、解鎖崩壞修復\n2. 開機電量直接顯示\n3. 目前閱讀空狀態大字",
-  "size": 5234384
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko26.bin",
+  "sha256": "bdb9d85ba324bc39faf66dbcbd8e1a28340c85379b0481504c76bdad1d397ea6",
+  "notes": "2.0 koko26\n1. 刪除閱星曈傳輸\n2. 內建字型再補52字（亦舒磊麗等）",
+  "size": 5230384
 }
