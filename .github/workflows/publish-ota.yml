@@ -1,0 +1,105 @@
+name: publish-ota
+
+# 由 Muse 推 publish/<清單名>.json 觸發：把已在倉庫其他分支的 bin
+# 搬到 main 根目錄並更新 OTA 清單。Muse 的 GitHub 連接只能上傳文字檔，
+# bin 是二進位，所以搬運與發布交給這個流程在伺服器端完成。
+# 發布前會核對 sha256、size、版本字串只出現一次、大小上限；
+# 正式清單（s31.json / pico.json）需要觸發檔含 stable_approved: true。
+
+on:
+  push:
+    branches: [main]
+    paths: ['publish/**']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish from trigger files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - << 'PYEOF'
+          import json, hashlib, os, re, subprocess, sys, glob
+
+          def parse_version(v):
+              m = re.match(r'^(\d+)\.(\d+)\.(\d+)-rc(\d+)-(.{4})(\d+)$', v)
+              if not m:
+                  return None
+              return [int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                      int(m.group(4)), int(m.group(6))]
+
+          changed = []
+          for trig_path in sorted(glob.glob('publish/*.json')):
+              trig = json.load(open(trig_path, encoding='utf-8'))
+              manifest_name = trig['manifest']
+              version = trig['version']
+              print(f'== {trig_path}: {manifest_name} -> {version} ==')
+              if manifest_name in ('s31.json', 'pico.json') and not trig.get('stable_approved'):
+                  print(f'SKIP: {manifest_name} is a stable manifest without stable_approved')
+                  continue
+              cur = None
+              if os.path.exists(manifest_name):
+                  cur = json.load(open(manifest_name, encoding='utf-8'))
+              if cur and cur.get('version') == version and cur.get('sha256') == trig['sha256']:
+                  print('SKIP: already published')
+                  continue
+              if cur:
+                  cv, tv = parse_version(cur.get('version', '')), parse_version(version)
+                  if cv is not None and tv is not None and tv <= cv:
+                      print(f'SKIP: trigger version {version} not newer than manifest {cur["version"]}')
+                      continue
+              # 取 bin（已在倉庫其他分支）
+              src_ref = f"origin/{trig['source_branch']}"
+              subprocess.run(['git', 'fetch', '-q', 'origin', trig['source_branch']], check=True)
+              data = subprocess.run(['git', 'show', f"{src_ref}:{trig['source_path']}"],
+                                    check=True, capture_output=True).stdout
+              # 核對
+              sha = hashlib.sha256(data).hexdigest()
+              if sha != trig['sha256']:
+                  sys.exit(f'FAIL sha256 mismatch: got {sha}, trigger {trig["sha256"]}')
+              if len(data) != trig['size']:
+                  sys.exit(f'FAIL size mismatch: got {len(data)}, trigger {trig["size"]}')
+              if len(data) >= trig['max_size']:
+                  sys.exit(f'FAIL size {len(data)} >= max {trig["max_size"]}')
+              count = data.count(version.encode())
+              if count != 1:
+                  sys.exit(f'FAIL version string {version} appears {count} times, want 1')
+              # 寫 bin 與清單
+              with open(trig['bin'], 'wb') as f:
+                  f.write(data)
+              manifest = {
+                  'schema': 1,
+                  'version': version,
+                  'project': trig['project'],
+                  'board': trig['board'],
+                  'layout': trig['layout'],
+                  'minimum_base_version': trig['minimum_base_version'],
+                  'url': 'https://huangbilibili0000-sketch.github.io/kota/' + trig['bin'],
+                  'sha256': sha,
+                  'notes': trig['notes'],
+                  'size': len(data),
+              }
+              with open(manifest_name, 'w', encoding='utf-8') as f:
+                  json.dump(manifest, f, ensure_ascii=False, indent=2)
+                  f.write('\n')
+              changed.append((manifest_name, version, trig['bin']))
+              print(f'OK: {trig["bin"]} ({len(data)} bytes) + {manifest_name}')
+          if not changed:
+              print('nothing to publish')
+              sys.exit(0)
+          for manifest_name, version, bin_name in changed:
+              subprocess.run(['git', 'add', bin_name, manifest_name], check=True)
+          msg = '; '.join(f'{m} -> {v}' for m, v, _ in changed)
+          subprocess.run(['git', 'commit', '-q', '-m', f'OTA 發布：{msg}（publish-ota 自動）'], check=True)
+          subprocess.run(['git', 'push', '-q', 'origin', 'main'], check=True)
+          print('pushed')
+          PYEOF
