@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko23",
+  "version": "2.0.0-rc118-koko24",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko23.bin",
-  "sha256": "fb13b78f51338a7944ddfa434e674035461348fca1ad29b0573a0eb65fb5f179",
-  "notes": "2.0 koko23\n鎖屏打開時電量不再先顯示「--%」和空電池：剛喚醒讀不到電量時，沿用上一次的電量與充電狀態。\n（含 koko22 全部修正）",
-  "size": 5142672
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko24.bin",
+  "sha256": "bace0b6f197fed4c27964464b6d673d279c12358781b0e1d8c7b99f80886cc97",
+  "notes": "2.0 koko24\n1. 新增 DC 平衡（正向/反向/16級灰階檢查）\n2. 設定→升級和恢復",
+  "size": 5144784
 }
