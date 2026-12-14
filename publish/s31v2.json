@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko15",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko15.bin",
+  "version": "2.0.0-rc118-koko16",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko16.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-18/metalio47/kiikoread-metalio47-2.0.0-rc118-koko15.bin",
-  "sha256": "9eb6642bb6d694f6cd12457d786e8a5b1a3e14b40f316447299044d7e7b37061",
-  "size": 5131472,
+  "source_path": "run-19/metalio47/kiikoread-metalio47-2.0.0-rc118-koko16.bin",
+  "sha256": "52326b00c05d43163256e922d1175c37b3896a292c1015c5c845739cf4b10764",
+  "size": 5133680,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko15\n1. 標點、漢字讀音位置照 102\n2. 同步移最右、題頭置中字級、底欄字級\n3. 升級頁字級統一、進度%加大\n4. 上下翻頁與手勢改預設、閱讀線預設+4",
-  "nonce": "2026-12-14T10:41+08:00"
+  "notes": "2.0 koko16\n1. 解鎖字體修復、介面統一系統字體\n2. 書名底欄加大加濃、書架首頁加濃黑\n3. 閱讀線+0真置中、數字英文破折號間距\n4. 冒號置中、漢字讀音即時作用",
+  "nonce": "2026-12-14T11:20+08:00"
 }

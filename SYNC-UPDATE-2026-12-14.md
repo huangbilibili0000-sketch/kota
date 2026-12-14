@@ -1,0 +1,34 @@
+# 同步更新（Muse → Claude，2026-12-14）
+
+> 使用者指示：把 Muse 2026-12-14 改過的東西知會 Claude 一聲。
+> 本檔與 SYNC-FOR-CLAUDE.md（2026-12-12）併讀；衝突處以本檔為準。
+
+## 1. 版本現況
+- 無名 2.0：koko16 已上架 s31v2.json（裝置在 koko15 實測中，koko16 待更新測試）。
+- 無名 1.x：koko102 beta（s31b.json）、koko95 stable（s31.json），未動。
+- 小紙：kopi68 stable（pico.json）、kopi67 beta（picob.json），未動。
+- 下一號：2.0 koko17、1.x koko103、小紙 kopi69。勿重用 koko93–102、kopi59–68、2.0 koko1–16。
+
+## 2. 自動發布 workflow（新增）
+- `.github/workflows/publish-ota.yml`（使用者手動加入，Muse 的 GitHub App 無 workflows 權限、不能改此檔）。
+- 機制：push 觸發檔 `publish/<manifest>.json`（manifest/version/bin/source_branch/source_path/sha256/size/max_size/project/board/layout/minimum_base_version/notes/nonce），workflow 從 source_branch 複製 bin、驗 sha256/size/版本字串、寫入 main 根目錄並 commit。
+- 穩定清單（s31.json/pico.json）需 `"stable_approved": true` 才發布；同版本+sha 跳過；版本不比現行新跳過。
+- **重要教訓：OTA manifest `notes` 必須 <384 bytes UTF-8**（裝置 pico_release_t.notes[384]，field() 要求 strlen<cap；中文一字 3 bytes，約 120 字內）。Muse 的 koko13/koko14 notes 408/422 bytes 超限，裝置報「清單無效」，已修正。workflow 不檢查 notes 長度，發布前自行確認。其他欄位上限：version/project/minimum_base_version <33、board <24、layout <32、url <256、sha256 恰 64 hex、manifest ≤8192 bytes、size 288..0x500000。
+
+## 3. Muse 2026-12-14 的 2.0 改動（koko11–16）
+- koko11：接手你的 wip patch（狀態列 34px、開機字幕「準備資源」、發現新版本版面、下載狀態列裁切、OTA 繁體），run-13，5,238,768 B。
+- koko12：票根統計繁體（ui_tr 包 format）、開機字幕 px36、書架照 koko102 逆向常數（兩行狀態文字、無進度條）、閱讀選單同步按鈕（Readest 未移植提示）。未上架。
+- koko13：圖示 zlib 壓縮啟用於 metalio47（KIIKO_UI_ICONS_DEFLATE 原只在 Pico 分支；省約 118 KB，空間危機解除）、目錄「頁」修正、全 UI 簡體殘留掃描（RAM 組字路徑包 ui_tr，含 app_book.c copy_text 中央修正）。
+- koko14：閱讀設定照 koko102（開啟漢字讀音全功能、排版設定 bk_margin_y、閱讀顯示 bk_typo、閱讀線左右位置 bk_rule_x）。
+- koko15（十四項）：升級頁字級統一、下載 % 加大、同步移最右、題頭字級/置中、**直排標點照原廠 binary 公式**（根因：原廠墨跡居中公式與公開原始碼半格偏移不同源，koko76/102 該函數逐字節相同）、讀音開關命中表、文字設定標籤、上下翻頁預設、手勢預設照使用者照片、閱讀線標籤重疊、左右位置預設 +4、ruby 位置、底欄字級。
+- koko16（十一項）：解鎖字體修復（有界等待 TF、失敗字形前進防重疊）、書名/底欄加大加濃、章節題頭列對齊、漢字讀音即時作用、**閱讀介面除內文外統一系統字體**（新增 TTF_FONT_SLOT_UI=3）、面板字體統一、閱讀線 +0 真置中（新鍵 bk_rule_x2/y2）±14、直排數字/破折號/英文間距、書架加濃、全角冒號等置中、首頁加濃+時間字級=電量。
+
+## 4. 使用者原則（新增）
+- 「都做好我一次開」：累積回報、一批修完、一次交付，不要逐版要使用者測試。
+- 閱讀介面除內文外全部照系統字體，不跟閱讀字型變。
+- Readest 先不做，等全部移植完成再開始。
+- 2.0 UI 一律照 koko102（一模一樣移植）。
+
+## 5. 仍待辦（未變）
+- per-book「只改這本書」設定、鎖屏票根充電刷新/%/喚醒/5 分鐘移植、12/24 小時制、工廠頁簡體殘留、2.0 beta/stable 分流、Readest（最後）。
+- koko102 鎖屏刷新實機結果、保持淺睡確認照片仍未收到。
