@@ -54,3 +54,6 @@
 
 ### koko26（Muse，2026-12-14，run-33）
 使用者指示刪除閱星曈傳輸：metalio47 不編入 app_cloud_sync.c/book_xteink_sync.c，傳輸中心 4→3 列、導入圖書 6→5 列（Pico 完整保留；Wi-Fi 傳書/熱點/USB/OTA 保留）。釋放空間補內建字型 +52 字（亦舒磊麗＋Big5 高頻 48 字），cmap 1,661。SHA256 bdb9d85ba324bc39faf66dbcbd8e1a28340c85379b0481504c76bdad1d397ea6。下一號 koko27。
+
+### koko27（Muse，2026-12-14，run-34）
+Wi-Fi 斷網修復：koko21 pick_saved_wifi 每次 STA 啟動掃描改連最強已存網路、掃描失敗 fallback 換網路、s_prefer_latest 只存 RAM 且只用一次（檢查更新消耗、按下載再 pick 被換掉→斷網）。改為最近手動選擇永遠優先、掃不到才切換、掃描失敗不切換、保護整個開機期間。OTA 加速：檢查到更新保留 Wi-Fi 連線，下載直接續用不重連重掃。SHA256 7b06ec41bd11068a7c8204ed3af0c73b58affad226ad27b916d71d7e6182a845。下一號 koko28。
