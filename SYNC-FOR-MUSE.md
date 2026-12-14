@@ -159,3 +159,43 @@ Readest、漢字讀音開關、閱讀線左右位置、注音（功能內容不�
 - 1.x 線（koko/kopi）是改 bin；2.0 線是改原始碼再編譯。兩條線的版本號分開算，各自往上加。
 - 改任何東西之前，先看清楚是哪個清單、哪條線、使用者目前裝的是哪一版。
 - 這份文件也放在 kota 倉庫根目錄 `SYNC-FOR-MUSE.md`。
+
+---
+
+## 6. 交接單（2026-12-14 08:40，Claude 工作階段容量用完，請 Muse 接手）
+
+### 使用者目前機器
+- 無名：2.0 koko10 已上網址（`s31v2.json`）；使用者 08:32 的照片是 2.0（koko10 或之前）。
+- 小紙：kopi68 正式／kopi67 內測，沒有變動。
+
+### 進行中：koko11（**已寫好原始碼，尚未編譯、未驗證、未發布**）
+完整修改檔：`kota/src2/wip/v2-koko11-wip.patch`（相對 dc3a50a 的完整 diff，含 koko1–10 全部內容）。
+放在 `wip/` 是故意的：Actions 只編譯 `src2/patches/` 裡版本號最大的那份，wip 不會被自動編譯。
+接手步驟：檢查內容 → 改名 `src2/patches/v2-koko11.patch` 推上去 → Actions 編譯 → 從 `s31v2-builds/run-N/` 取 bin → 離線驗證（映像解析、版本字串 `2.0.0-rc118-koko11` 只出現一次、大小 < 5,242,880，koko10 只剩 4,160 bytes 空間，要特別注意）→ 更新 `s31v2.json` → 交付三個檔案＋繁體 NOTES。
+編譯失敗的話，最可能的地方：`ota_online.c` 新加 `#include "ui_locale.h"`（main 元件已依賴 kiiko_locale，應可用）。
+
+koko11 內含 5 項（都只限 S31，`#if KIIKO_BOARD_METALIO47`）：
+1. 狀態列（時間、電量）照 koko102：字改 34px（原 28），位置不變 y=40；畫字時把補字墨量 `g_hanzi_aa_ink_percent` 暫調 220%（26px 為 280%）。檔案 `main/ui/ui_nav.c` 的 `status_text()`。
+   - 逆向依據：koko102 `0x4003caac` 掛鉤 → `0x400fb2e0`（`li a2,40; li a3,34`）→ `0x400fb2ec`（暫設 gp-0x40c=220/280 後呼叫 ui_text_fixed_vc）。
+2. 開機畫面字幕照 koko102：繁體介面顯示「準備資源」（簡體介面仍是「准备资源」）。檔案 `boards/metalio47/src/main/app_main.c` 的 `draw_startup_frame()`。koko102 其餘開機畫面（Kiikoread 字樣、位置、字級）與 2.0 相同。
+3. 「發現新版本」頁版面照 koko95：更新說明改隨系統字號放大的 22 號、行距 50、最多 3 行、從 y=546 開始；兩行提示改放大、y=724／774。檔案 `main/apps/app_device_settings.c` 的 `upgrade_note_line()`、`draw_upgrade_notes()`、SETTINGS_UPGRADE 頁。
+4. 下載中狀態列被切照 koko101：「聯網 OTA」標題 y=364、狀態行 y=420（避開下載時 (52,468,580,64) 的進度條白底）。同檔 SETTINGS_UPGRADE 頁。
+5. OTA 狀態訊息繁體照 koko94：`boards/metalio47/src/main/ota_online.c` 的 `state()` 寫入 RAM 前先 `ui_tr(message)`（2.0 的 ui_tr 只翻 DROM 字串，RAM 裡的訊息原本永遠是簡體）。
+
+### 使用者這次（08:34）提出、還沒做完的
+- 「前幾版做過的修正、文字修正全部移植過去」：上面 3–5 項是 1.x 線（koko93–102）裡適用於 2.0 的修正。還沒做的：
+  - 鎖屏充電票根刷新（koko92 起的 tick 功能，koko102 修正沿用舊狀態；**koko102 實機結果使用者還沒回報**）。這是 koko 自加功能，2.0 原始碼沒有，要移植得重寫。
+  - 票根電量 %、票根數字字級、喚醒電量修正、5 分鐘刷新（都屬於上面那個功能）。
+  - 閱讀票根「已讀」「累計」的「讀」「計」沒顯示（使用者 koko6 照片），原因未查；這兩字都在內建外框裡，可能是票根走的字型路徑不同。
+  - 1.x 線其他文字修正：koko102 的簡繁表已用於 2.0；請再對照使用者照片逐頁檢查有無簡體殘留。
+- 還沒移植的 koko102 功能（使用者還沒排優先）：Readest、漢字讀音開關、閱讀線左右位置、注音、日期與時間頁的 12／24 小時切換、微信讀書。
+- 空間：koko10 只剩約 4 KB，加功能前要先跟使用者確認刪什麼（候選：藍牙約 500 KB、輸入法表約 335 KB、英文斷字 50 KB、時鐘圖、display-test.png 11 KB）。
+
+### 字型重點（使用者容易誤會，請記住）
+- koko102 介面清楚，是因為使用者在 koko102 的「系統字型」選了 TF 卡的「凝書體(修改版2)」，不是內建字。2.0 選同一個字型就會一樣（包括狀態列）。已在 koko10 NOTES 跟使用者說明。
+- 2.0 內建：原俠正楷外框子集（635 漢字）＋點陣補字 `ui-hanzi.bin`（koko10 起由使用者提供的原俠正楷.ttf 產生，5950 字，24px 底）。產生腳本在 Claude 環境 `/tmp/pifgen/gen2.py`（已失效），做法：stb_truetype 以 24px 渲染，16 階灰，每字 293 bytes，32 字一塊 zlib，格式同 `tools/gen_reader_hanzi_aa.py`。
+- koko7 起：系統字型沒選時，預設載入 TF 卡 `fonts/原俠正楷.ttf`（照 koko102，原本是 `fonts/Hei.ttf`）；koko10 起介面缺字優先用 TF 外框，點陣補字只在沒有 TF 字型時用。
+
+### 其他待辦
+- 交付規則：每次給三個檔案（小紙 bin、無名 bin、兩者 zip）＋繁體 NOTES。
+- 版本號：2.0 線下一號是 koko11（koko9 只是中間編譯沒發布）；1.x 無名下一號 koko103、小紙 kopi69。
