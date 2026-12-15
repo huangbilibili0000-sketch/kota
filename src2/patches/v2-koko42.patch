@@ -47624,7 +47624,7 @@ index 0cdbd17..7738869 100644
  }
 +#endif
 diff --git a/main/book/book_layout.c b/main/book/book_layout.c
-index 768fb19..5a78524 100644
+index 768fb19..78d8fb9 100644
 --- a/main/book/book_layout.c
 +++ b/main/book/book_layout.c
 @@ -46,6 +46,11 @@ static int s_first_line_indent_adjust_px;
@@ -47708,7 +47708,22 @@ index 768fb19..5a78524 100644
  }
  void book_layout_set_images_visible(bool visible) { s_images_visible = visible; }
  void book_layout_set_vertical(bool vertical) { s_vertical = vertical; }
-@@ -692,12 +750,17 @@ static int block_line_px(const blk_t *block, bool heading) {
+@@ -684,7 +742,13 @@ static int line_leading(const blk_t *block, int margin, int64_t used, int room)
+ 
+ static int block_line_px(const blk_t *block, bool heading) {
+     if (block && block->authored_style && block->font_percent && (heading || block->chapter_start)) {
+-        uint64_t scaled = (uint64_t)s_px * block->font_percent / 100;
++        unsigned pct = block->font_percent;
++#if KIIKO_BOARD_METALIO47
++        // koko42：書內 2em 的小節標題（如「隔離與避痘所——…」）最多放大到 1.5 倍，跟章節標題差不多大。
++        // In-book headings authored at 2em grow at most 1.5x, about the size of a chapter heading.
++        if (pct > 150) pct = 150;
++#endif
++        uint64_t scaled = (uint64_t)s_px * pct / 100;
+         return scaled < 16 ? 16 : scaled > 120 ? 120 : (int)scaled;
+     }
+     return s_px + (heading ? 8 : 0);
+@@ -692,12 +756,17 @@ static int block_line_px(const blk_t *block, bool heading) {
  
  // 最后一行只要求字形格及阅读线完整可见，不为行后的空行距占位。
  // The final row reserves its glyph cell and guide, without unused leading after it.
@@ -47727,7 +47742,7 @@ index 768fb19..5a78524 100644
          if(guide>height)height=guide;
      }
      return height;
-@@ -715,7 +778,7 @@ static int line_page_height(int px,int pitch,size_t off,int64_t top,int height_l
+@@ -715,7 +784,7 @@ static int line_page_height(int px,int pitch,size_t off,int64_t top,int height_l
      if(above+below>0) {
          int actual=baseline+below+2;
          if(s_reading_line) {
@@ -47736,7 +47751,7 @@ index 768fb19..5a78524 100644
              if(guide>actual)actual=guide;
          }
          if(actual>0&&actual<height)height=actual;
-@@ -928,6 +991,7 @@ static bool take_line(size_t off, int advance_limit, int hang_margin, size_t* ne
+@@ -928,6 +997,7 @@ static bool take_line(size_t off, int advance_limit, int hang_margin, size_t* ne
      if (first_line && !*heading && !*align) visible_off = visible_start(off, limit);
      if (!s_vertical && !first_line)
          while (visible_off < limit && (s_text[visible_off] == ' ' || s_text[visible_off] == '\t')) ++visible_off;
@@ -47744,7 +47759,7 @@ index 768fb19..5a78524 100644
      if (first_line && !*heading && !*align) {
          if (visible_off < limit && *indent > 0) {
              size_t n = codepoint_size(s_text + visible_off, limit - visible_off);
-@@ -1009,6 +1073,20 @@ static bool take_line(size_t off, int advance_limit, int hang_margin, size_t* ne
+@@ -1009,6 +1079,20 @@ static bool take_line(size_t off, int advance_limit, int hang_margin, size_t* ne
          // are untouched.
          slot_select_for(end);
          int glyph_advance = ttf_text_width_px(*px, glyph);
@@ -47765,7 +47780,7 @@ index 768fb19..5a78524 100644
          int64_t candidate = width + glyph_advance +
                              (end > visible_off && !*heading ? s_tracking_px : 0);
          if (candidate < 0) return false;
-@@ -1039,7 +1117,7 @@ static bool take_line(size_t off, int advance_limit, int hang_margin, size_t* ne
+@@ -1039,7 +1123,7 @@ static bool take_line(size_t off, int advance_limit, int hang_margin, size_t* ne
                  // 竖排传 0：列底没有可悬挂的留白，标点一律回退到下一列。
                  // Vertical setting passes 0: a column has no bottom slack to hang into, so the
                  // mark always rolls back to the next column.
@@ -47774,7 +47789,7 @@ index 768fb19..5a78524 100644
                  if (hang > hang_margin - 4) hang = hang_margin - 4;
                  if (hang < 0) hang = 0;
                  int squeeze = glyph_count > 1 ? (glyph_count - 1) * 3 : 0;
-@@ -1500,7 +1578,7 @@ static bool line_has_ink(const char* line) {
+@@ -1500,7 +1584,7 @@ static bool line_has_ink(const char* line) {
  // spreads its slack between glyphs, mirroring horizontal justification.
  static void draw_vertical_column(uint8_t* fb, EpdRect rect, int left, int pitch, int lead,
                                   int px, int indent, uint8_t align, int run_height,
@@ -47783,7 +47798,7 @@ index 768fb19..5a78524 100644
      const int cell = left + (pitch - px) / 2;
      const int available = rect.height - lead;
      const size_t line_len = strlen(s_line);
-@@ -1530,17 +1608,22 @@ static void draw_vertical_column(uint8_t* fb, EpdRect rect, int left, int pitch,
+@@ -1530,17 +1614,22 @@ static void draw_vertical_column(uint8_t* fb, EpdRect rect, int left, int pitch,
          // to read the column as a horizontal line and the horizontal "under the glyphs" lands here. It
          // used to sit on the column's centre line, straight through the glyphs. The offset slider moves
          // it sideways; it is clamped to the right of the glyph cell so it can never bite into the text.
@@ -47811,7 +47826,7 @@ index 768fb19..5a78524 100644
          if (ink_bottom > rect.y + rect.height) ink_bottom = rect.y + rect.height;
          for (int pos = rect.y; pos < rect.y + rect.height; pos += period) {
              int top = pos, bottom = pos + dash;
-@@ -1554,7 +1637,69 @@ static void draw_vertical_column(uint8_t* fb, EpdRect rect, int left, int pitch,
+@@ -1554,7 +1643,69 @@ static void draw_vertical_column(uint8_t* fb, EpdRect rect, int left, int pitch,
      // Hand the whole column to the font engine: it follows the run table for faces and decides
      // per glyph whether it stands upright, lifts into the corner or turns 90°.
      ttf_draw_set_runs(s_line_run_count ? s_line_runs : NULL, s_line_run_count);
@@ -47881,7 +47896,7 @@ index 768fb19..5a78524 100644
      // 画完把游标还回去：页面其它文字、界面和状态栏都按系统字体走。
      // Hand the cursor back: every other page, the UI and the status bar use the system face.
      ttf_draw_set_runs(NULL, 0);
-@@ -1616,8 +1761,8 @@ static void draw_vertical_page(uint8_t* fb, size_t page, EpdRect rect) {
+@@ -1616,8 +1767,8 @@ static void draw_vertical_page(uint8_t* fb, size_t page, EpdRect rect) {
              if (block && block->reader_heading) align = 0;
              draw_vertical_column(fb, rect, rect.x + rect.width - (int)used - pitch, pitch, lead,
                                   px, indent, align, run_height,
@@ -47892,7 +47907,7 @@ index 768fb19..5a78524 100644
              if (saved_weight) ttf_set_weight(saved_weight);
          }
          used += pitch;
-@@ -1749,10 +1894,10 @@ void book_layout_draw_page(uint8_t* fb, size_t page, EpdRect rect, int px) {
+@@ -1749,10 +1900,10 @@ void book_layout_draw_page(uint8_t* fb, size_t page, EpdRect rect, int px) {
                  (line_block && next >= line_block->offset + line_block->len);
              // 完整正文行对齐到统一右边界；悬挂标点最多使用少量右侧留白。
              // Justify complete body lines; a hanging closer may use a small part of the right margin.
@@ -47905,7 +47920,7 @@ index 768fb19..5a78524 100644
                  if (hang > s_rect.x - 4) hang = s_rect.x - 4;
                  line_extent = line_width > available ? available + hang : available;
              }
-@@ -1761,12 +1906,17 @@ void book_layout_draw_page(uint8_t* fb, size_t page, EpdRect rect, int px) {
+@@ -1761,12 +1912,17 @@ void book_layout_draw_page(uint8_t* fb, size_t page, EpdRect rect, int px) {
              // Follow text preserves indent, trailing and alignment blanks; full-row spans the body.
              // Both count dashes from the page's left edge without changing text layout.
              if (s_reading_line && line_has_ink(s_line)) {
@@ -47926,7 +47941,7 @@ index 768fb19..5a78524 100644
                  for (int dx = 0; dx < rect.width; dx += period) {
                      int left = rect.x + dx, right = rect.x + dx + dash;
                      if (right > rect.x + rect.width) right = rect.x + rect.width;
-@@ -1781,6 +1931,7 @@ void book_layout_draw_page(uint8_t* fb, size_t page, EpdRect rect, int px) {
+@@ -1781,6 +1937,7 @@ void book_layout_draw_page(uint8_t* fb, size_t page, EpdRect rect, int px) {
              // only the slot each glyph comes from changes.
              int saved_weight = begin_heading_weight(line_block);
              ttf_draw_set_runs(s_line_run_count ? s_line_runs : NULL, s_line_run_count);
@@ -47934,7 +47949,7 @@ index 768fb19..5a78524 100644
              if (line_has_inline_icon(s_line))
                  draw_line_with_icons(fb, x, baseline, line_px, off, next);
              else if (fitted)
-@@ -1793,7 +1944,92 @@ void book_layout_draw_page(uint8_t* fb, size_t page, EpdRect rect, int px) {
+@@ -1793,7 +1950,92 @@ void book_layout_draw_page(uint8_t* fb, size_t page, EpdRect rect, int px) {
              // 画完把游标还回去：页面其它文字、界面和状态栏都按系统字体走。
              // Hand the cursor back: every other page, the UI and the status bar use the system
              // face.
@@ -48294,7 +48309,7 @@ index 9807359..5eed8f2 100644
  /// Delete a regular TXT/EPUB book under a mounted root — a book directory, the SD card or internal
  /// storage — then forget its progress and last path. Nested paths are accepted because the shelf
 diff --git a/main/book/book_ticket.c b/main/book/book_ticket.c
-index a208254..6eafa11 100644
+index a208254..983eba2 100644
 --- a/main/book/book_ticket.c
 +++ b/main/book/book_ticket.c
 @@ -28,6 +28,7 @@
@@ -48305,6 +48320,18 @@ index a208254..6eafa11 100644
  
  #include "book/book_ticket_data.inc"
  
+@@ -149,9 +150,9 @@ static void ticket_stat(uint8_t *fb, int y, int height, int px, const char *text
+         ui_text_fixed(fb, 82, y, px, line, EPD_DRAW_ALIGN_LEFT, false);
+         return;
+     }
+-    char *sep = strstr(line, "  ·  ");
++    char *sep = strstr(line, "     ");  // koko42：票根不再用「·」分隔（會畫成浮在上方的黑點）
+     if (sep && height >= 44) {
+-        *sep = 0; char *tail = sep + strlen("  ·  ");
++        *sep = 0; char *tail = sep + strlen("     ");
+         text_fit(line, 18, 520); text_fit(tail, 18, 520);
+         ui_text_fixed(fb, 82, y, 18, line, EPD_DRAW_ALIGN_LEFT, false);
+         ui_text_fixed(fb, 82, y + height / 2, 18, tail, EPD_DRAW_ALIGN_LEFT, false);
 @@ -230,7 +231,7 @@ bool book_ticket_draw(uint8_t *fb, bool reader_background) {
          position_for_ticket(path, st.st_size, reader_background, saved, &progress, chapter);
      char title[256] = {0}, author[128] = {0};
@@ -48337,15 +48364,15 @@ index a208254..6eafa11 100644
          const ticket_day_t today = stats_day(&stats, day);
          book_ticket_format_time(elapsed, sizeof(elapsed), today.milliseconds);
 -        snprintf(line, sizeof(line), "今日阅读 %s  ·  翻页 %u 次", elapsed, (unsigned)today.turns);
-+        snprintf(line, sizeof(line), ui_tr("今日阅读 %s  ·  翻页 %u 次"), elapsed, (unsigned)today.turns);
++        snprintf(line, sizeof(line), ui_tr("今日阅读 %s     翻页 %u 次"), elapsed, (unsigned)today.turns);
      } else {
 -        snprintf(line, sizeof(line), "今日阅读 —  ·  日期未同步");
-+        snprintf(line, sizeof(line), ui_tr("今日阅读 —  ·  日期未同步"));
++        snprintf(line, sizeof(line), ui_tr("今日阅读 —     日期未同步"));
      }
      ticket_stat(fb, 914, 48, 28, line);
      book_ticket_format_time(elapsed, sizeof(elapsed), stats.total_ms);
 -    snprintf(line, sizeof(line), "累计阅读 %s  ·  翻页 %u 次", elapsed, (unsigned)stats.total_turns);
-+    snprintf(line, sizeof(line), ui_tr("累计阅读 %s  ·  翻页 %u 次"), elapsed, (unsigned)stats.total_turns);
++    snprintf(line, sizeof(line), ui_tr("累计阅读 %s     翻页 %u 次"), elapsed, (unsigned)stats.total_turns);
      ticket_stat(fb, 969, 74, 28, line);
      ui_hairline(fb, 1050, 82, 520, UI_GRAY_BLACK);
      ui_text(fb, 82, 1080, 26, "在每一页里，留下时间的凭证", EPD_DRAW_ALIGN_LEFT, false);
