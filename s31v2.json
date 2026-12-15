@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko31",
+  "version": "2.0.0-rc118-koko32",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko31.bin",
-  "sha256": "ed55348081e9fe5c74538243a9e1ffb96dd7fd104723f480bc1636d787cbe3d6",
-  "notes": "2.0 koko31\n刪除 DC 平衡。\n新增「睡眠紀錄」（設定→升級和恢復）：記錄鎖屏睡眠與電壓，查耗電。\n充電時電量改用實際充入電量估算，不再一插電就跳高。",
-  "size": 4956736
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko32.bin",
+  "sha256": "dab61704748b909ddc36c4f0205be49a0efc029efed8b61ab217b81231c05ed1",
+  "notes": "2.0 koko32\n睡眠紀錄頁：字級改成跟系統升級說明一樣大，簡體字修正為繁體。\n（含 koko31：刪 DC 平衡、睡眠紀錄、充電電量估算）",
+  "size": 4957024
 }
