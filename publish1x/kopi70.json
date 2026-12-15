@@ -1,0 +1,12 @@
+{
+  "device": "pico",
+  "manifest": "pico.json",
+  "version": "0.3.3-rc110-kopi70",
+  "version_short": "kopi70",
+  "base_bin": "Pico-update_rc110-kopi68-lockbatt.bin",
+  "out_bin": "Pico-update_rc110-kopi70-lockbatt.bin",
+  "notes": "kopi70\n繁體介面用語修正：記憶卡、電腦傳輸模式、傳輸線、USB 傳輸，USB 頁說明兩行",
+  "stable_approved": true,
+  "sha256": "582e656f7840ae5c8de66cabad3d83c75e56c56194c517e33b4fb4ba29f4eb24",
+  "size": 4178112
+}
