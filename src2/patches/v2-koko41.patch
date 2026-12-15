@@ -48241,7 +48241,7 @@ index 9807359..5eed8f2 100644
  /// Delete a regular TXT/EPUB book under a mounted root — a book directory, the SD card or internal
  /// storage — then forget its progress and last path. Nested paths are accepted because the shelf
 diff --git a/main/book/book_ticket.c b/main/book/book_ticket.c
-index a208254..4b28f14 100644
+index a208254..6eafa11 100644
 --- a/main/book/book_ticket.c
 +++ b/main/book/book_ticket.c
 @@ -28,6 +28,7 @@
@@ -48261,14 +48261,17 @@ index a208254..4b28f14 100644
      const char *ext = strrchr(path, '.');
      if (ext && !strcasecmp(ext, ".epub")) {
          char meta_title[256] = {0},meta_author[128]={0};
-@@ -256,11 +257,11 @@ bool book_ticket_draw(uint8_t *fb, bool reader_background) {
+@@ -255,12 +256,12 @@ bool book_ticket_draw(uint8_t *fb, bool reader_background) {
+     free(gray);
      ui_hairline(fb, 768, 82, 520, UI_GRAY_BLACK);
      char line[200];
-     if (progress_valid && chapter[0])
+-    if (progress_valid && chapter[0])
 -        snprintf(line, sizeof(line), "已读 %u%%  ·  %s", progress.pct, chapter);
-+        snprintf(line, sizeof(line), ui_tr("已读 %u%%  ·  %s"), progress.pct, chapter);
-     else if (progress_valid)
+-    else if (progress_valid)
 -        snprintf(line, sizeof(line), "已读 %u%%", progress.pct);
++    // koko41：只留已讀百分比，不放章節標題（長標題會把整行縮小）。/ Percent only; long chapter titles shrank the row.
++    (void)chapter;
++    if (progress_valid)
 +        snprintf(line, sizeof(line), ui_tr("已读 %u%%"), progress.pct);
      else
 -        snprintf(line, sizeof(line), "已读 —");
