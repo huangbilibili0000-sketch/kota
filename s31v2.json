@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko47",
+  "version": "2.0.0-rc118-koko48",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko47.bin",
-  "sha256": "634f488b9544ed491c2d7abd2bde5da3d74792918a538820014723d6d623b82a",
-  "notes": "2.0 koko47\n書架、檔案的分頁鍵感應範圍放大，不用按兩三次。\n（含 koko46 全部內容）",
-  "size": 5143232
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko48.bin",
+  "sha256": "cfc29b28faf7fc4b0ae29af19ea7fee900cfcbb736ce83cbdf4789a7c5e26b76",
+  "notes": "2.0 koko48\n搜尋字變大；繁體介面 TF 卡改記憶卡、U 盤模式改電腦傳輸模式、USB 讀卡改 USB 傳輸，傳輸頁說明改字。\n（含 koko47 全部內容）",
+  "size": 5144000
 }
