@@ -49033,7 +49033,7 @@ index 2fa6c2b..2bed7a5 100644
  bool app_font_activate_reading(void);
  bool app_font_retry_active(void);
 diff --git a/main/font/ttf_font.c b/main/font/ttf_font.c
-index 3e68f1e..ea695d4 100644
+index 3e68f1e..7f8114c 100644
 --- a/main/font/ttf_font.c
 +++ b/main/font/ttf_font.c
 @@ -266,6 +266,7 @@ typedef struct {
@@ -49546,7 +49546,7 @@ index 3e68f1e..ea695d4 100644
 +}
 +// koko41：橫躺英文、數字在直排欄裡左右置中：以目前字面「H」頂到「p」底的中線對齊欄中線。
 +// Centre rotated Latin/digits across the column: the midline from H's top to p's bottom meets the column axis.
-+static int rotated_center_dx(int pixel_height, int baseline, int cell_px) {
++static int rotated_center_dx(int pixel_height, int baseline, int column_cx) {
 +    const glyph_entry_t* cap = get_glyph('H', pixel_height);
 +    if (!cap) return 0;
 +    const int v_top = baseline - cap->top;
@@ -49554,7 +49554,7 @@ index 3e68f1e..ea695d4 100644
 +    if (!low) return 0;
 +    const int v_bottom = baseline - low->top + low->height;
 +    const int rx_mid = pixel_height - 1 - (v_top + v_bottom) / 2;
-+    return cell_px / 2 - rx_mid;
++    return column_cx - rx_mid;
 +}
 +static bool vertical_latin_letter_cp(uint32_t cp) {
 +    return (cp >= 'A' && cp <= 'Z') || (cp >= 'a' && cp <= 'z');
@@ -49615,7 +49615,7 @@ index 3e68f1e..ea695d4 100644
  int ttf_draw_text_px_vertical(
      uint8_t* framebuffer, int x, int y, int pixel_height, const char* text,
      int tracking_px, uint8_t fg, uint8_t bg
-@@ -3427,6 +3705,14 @@ int ttf_draw_text_px_vertical(
+@@ -3427,6 +3705,16 @@ int ttf_draw_text_px_vertical(
      // the right and a chapter number came off the ideographs' axis.
      const glyph_entry_t* fullwidth = get_glyph(0x4e00, pixel_height);
      const int cell_px = fullwidth != NULL && fullwidth->advance_x > 0 ? fullwidth->advance_x : pixel_height;
@@ -49626,11 +49626,13 @@ index 3e68f1e..ea695d4 100644
 +    // midline, which sits higher than the ideographs (more so at larger sizes).
 +    const glyph_entry_t* ideo = get_glyph(0x4e2d, pixel_height);
 +    const int ideo_mid = ideo != NULL && ideo->height > 0 ? baseline - ideo->top + ideo->height / 2 : cell_px / 2;
++    // 漢字墨迹的左右中線；橫躺英文、數字對齊它。/ Ideograph ink centre across the column.
++    const int ideo_cx = ideo != NULL && ideo->width > 0 ? ideo->left + ideo->width / 2 : cell_px / 2;
 +#endif
      int cell = 0;
      const char* cursor = text;
      uint32_t previous_cp = 0;
-@@ -3440,17 +3726,36 @@ int ttf_draw_text_px_vertical(
+@@ -3440,17 +3728,36 @@ int ttf_draw_text_px_vertical(
      int run_dx = 0;
      bool in_centered_run = false;
      while (*cursor != '\0') {
@@ -49642,7 +49644,7 @@ index 3e68f1e..ea695d4 100644
          bool rotate = false;
 +#if KIIKO_BOARD_METALIO47
 +        // 先量置中量再取本字字形（取 H/p 可能擠掉快取裡的本字）。/ Measure before fetching this glyph.
-+        const int rot_dx = (cp > 0x20 && cp < 0x250) ? rotated_center_dx(pixel_height, baseline, cell_px) : 0;
++        const int rot_dx = (cp > 0x20 && cp < 0x250) ? rotated_center_dx(pixel_height, baseline, ideo_cx) : 0;
 +#endif
          const glyph_entry_t* glyph = vertical_glyph_for(cp, pixel_height, &draw_cp, &rotate);
 -        if (glyph == NULL) continue;
@@ -49669,8 +49671,16 @@ index 3e68f1e..ea695d4 100644
          previous_cp = cp;
          const bool centered = !rotate && vertical_centered_cp(draw_cp) && glyph->width > 0;
          if (centered && !in_centered_run) {
-@@ -3473,21 +3778,80 @@ int ttf_draw_text_px_vertical(
+@@ -3470,24 +3777,88 @@ int ttf_draw_text_px_vertical(
+                 if (next->left < ink_left) ink_left = next->left;
+                 if (next->left + next->width > ink_right) ink_right = next->left + next->width;
+             }
++#if KIIKO_BOARD_METALIO47
++            // koko41：正立數字串對齊漢字墨迹中線（不是字格中線）。/ Upright digit runs centre on the ideograph ink axis.
++            run_dx = ideo_cx - (ink_right - ink_left) / 2 - ink_left;
++#else
              run_dx = (cell_px - (ink_right - ink_left)) / 2 - ink_left;
++#endif
          } else if (!centered) in_centered_run = false;
          if (cp != ' ' && cp != '\t') {
 -            if (rotate) {
@@ -49756,7 +49766,7 @@ index 3e68f1e..ea695d4 100644
          if (*cursor != '\0') cell += tracking_px;
      }
      return cell;
-@@ -3505,10 +3869,19 @@ int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking
+@@ -3505,10 +3876,19 @@ int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking
      pixel_height = clamp_px(pixel_height);
      int total = 0;
      const char* cursor = text;
@@ -49779,7 +49789,7 @@ index 3e68f1e..ea695d4 100644
          if (*cursor != '\0') total += tracking_px;
      }
      return total;
-@@ -3561,11 +3934,13 @@ void ttf_draw_text_px_fitted(
+@@ -3561,11 +3941,13 @@ void ttf_draw_text_px_fitted(
      int adjusted = 0, cursor_x = x;
      cursor = text;
      while (*cursor) {
@@ -49795,7 +49805,7 @@ index 3e68f1e..ea695d4 100644
          if (*cursor) {
              const char* peek = cursor;
              uint32_t next = decode_utf8(&peek);
-@@ -3609,7 +3984,7 @@ void ttf_draw_text_px_bw(
+@@ -3609,7 +3991,7 @@ void ttf_draw_text_px_bw(
          run_apply((size_t)(cursor - text));
          uint32_t cp = decode_utf8(&cursor);
          const glyph_entry_t* glyph = get_glyph(cp, pixel_height);
@@ -49804,7 +49814,7 @@ index 3e68f1e..ea695d4 100644
  
          if (glyph->bitmap != NULL) {
              for (int gy = 0; gy < glyph->height; gy++) {
-@@ -3656,8 +4031,14 @@ esp_err_t ttf_font_resume_io(void) {
+@@ -3656,8 +4038,14 @@ esp_err_t ttf_font_resume_io(void) {
          if (fd < 0 || fstat(fd, &now) || now.st_size != face->f_io_stat.st_size ||
              now.st_mtime != face->f_io_stat.st_mtime || lseek(fd, face->f_io_position, SEEK_SET) < 0) {
              if (fd >= 0) close(fd);
