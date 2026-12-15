@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko38",
+  "version": "2.0.0-rc118-koko39",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko38.bin",
-  "sha256": "f4b56def1cd39241a2f127d6665f62b670098246bf100e325287e1ac48866277",
-  "notes": "2.0 koko38\n切換豎排變快。\n直排單一數字上移 8px、多位數整串上移 5px。\n鍵盤字淡一點。\n（含 koko37 全部內容）",
-  "size": 5047024
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko39.bin",
+  "sha256": "af7085ed9a3da2f9786db00eda0e92797d11e268f923cda4453c8409ef8ea31c",
+  "notes": "2.0 koko39\n間隔號「．」直排、橫排都改全形置中。\n直排括號後英文下移 14px。\n直排單一數字再上移 5px。\n（含 koko38 全部內容）",
+  "size": 5048048
 }
