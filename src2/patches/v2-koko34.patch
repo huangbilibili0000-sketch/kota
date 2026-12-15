@@ -42087,10 +42087,10 @@ index e5ec012..4aa20b2 100644
      const int current_ma=current_ok?(int16_t)((unsigned)r[0]|(unsigned)r[1]<<8):0;
      int level=0;bool display_charging=false;
 diff --git a/components/read_pico_pmu/metalio_soc_filter.c b/components/read_pico_pmu/metalio_soc_filter.c
-index b186550..68dbec3 100644
+index b186550..0ffeba0 100644
 --- a/components/read_pico_pmu/metalio_soc_filter.c
 +++ b/components/read_pico_pmu/metalio_soc_filter.c
-@@ -20,7 +20,19 @@ float metalio_soc_voltage_percent(uint16_t mv,bool charging) {
+@@ -20,13 +20,27 @@ float metalio_soc_voltage_percent(uint16_t mv,bool charging) {
  void metalio_soc_filter_reset(metalio_soc_filter_t *f,int64_t now) {
      if(!f)return;
      bool full=f->full_confirmed;
@@ -42111,7 +42111,16 @@ index b186550..68dbec3 100644
  }
  bool metalio_soc_filter_update(metalio_soc_filter_t *f,bool valid,uint16_t mv,int16_t ma,
                                 int64_t now,int *level,bool *charging) {
-@@ -51,17 +63,39 @@ bool metalio_soc_filter_update(metalio_soc_filter_t *f,bool valid,uint16_t mv,in
+     if(!f||!level||!charging)return false;
+     *charging=false;
+-    if(now<f->ready_at)return false;
++    // koko34：喚醒後已有顯示值就不等 3 秒，充電符號解鎖馬上出現；開機第一次仍等。
++    // koko34: with a retained level, skip the 3 s settle so the charging icon shows at unlock.
++    if(now<f->ready_at&&f->displayed<0)return false;
+     if(!valid||mv<2500||mv>5000){f->full_since=0;return false;}
+     if(f->last_sample&&now-f->last_sample>2*SECOND_US)f->full_since=0;
+     f->last_sample=now;
+@@ -51,17 +65,39 @@ bool metalio_soc_filter_update(metalio_soc_filter_t *f,bool valid,uint16_t mv,in
          if(now-f->full_since>=STEP_US)f->full_confirmed=true;
      }else f->full_since=0;
      if(mv<4280)f->full_confirmed=false;
