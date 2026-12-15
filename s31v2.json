@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko36",
+  "version": "2.0.0-rc118-koko37",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko36.bin",
-  "sha256": "ce70678a74068321b0b7e061b8ef53b8ac1dadeb6a922f6860af9bca1188f2c9",
-  "notes": "2.0 koko36\n介面字不再加粗（回到 koko102 濃度），內建字邊緣調淡。\n跳轉提示字＝書名大小。\n直排 50 的 0 上移、橫躺 6400 下移。",
-  "size": 5046784
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko37.bin",
+  "sha256": "fb89d8365d92aff2ef76d102f8c56b385e0af85c2f1dbb828e81cbba7a402b32",
+  "notes": "2.0 koko37\n直排正立數字（如 50）之間加 12px，不再黏在一起。\n（含 koko36 全部內容）",
+  "size": 5047008
 }
