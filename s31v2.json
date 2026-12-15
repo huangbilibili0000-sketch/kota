@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko37",
+  "version": "2.0.0-rc118-koko38",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko37.bin",
-  "sha256": "fb89d8365d92aff2ef76d102f8c56b385e0af85c2f1dbb828e81cbba7a402b32",
-  "notes": "2.0 koko37\n直排正立數字（如 50）之間加 12px，不再黏在一起。\n（含 koko36 全部內容）",
-  "size": 5047008
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko38.bin",
+  "sha256": "f4b56def1cd39241a2f127d6665f62b670098246bf100e325287e1ac48866277",
+  "notes": "2.0 koko38\n切換豎排變快。\n直排單一數字上移 8px、多位數整串上移 5px。\n鍵盤字淡一點。\n（含 koko37 全部內容）",
+  "size": 5047024
 }
