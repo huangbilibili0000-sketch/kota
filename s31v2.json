@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko40",
+  "version": "2.0.0-rc118-koko41",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko40.bin",
-  "sha256": "703dee1825d615da803c967824f18190a7b99671bee96a0d49ab8a723abb962a",
-  "notes": "2.0 koko40\n跳轉提示的字跟書名一樣大（之前沒跟系統字號放大）。\n直排英文字母全部下移 14px（如「抗G力」）。\n（含 koko39 全部內容）",
-  "size": 5048000
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko41.bin",
+  "sha256": "851e7d1371fb68c3be073ee5ada0cd1bc9b884b19421868e5483d341ee3ef27e",
+  "notes": "2.0 koko41\n直排英文、數字對齊中文中線置中。\n閱讀票根只留已讀百分比。\n睡眠記錄：自動關機前也存一筆。\n（含 koko40 全部內容）",
+  "size": 5048480
 }
