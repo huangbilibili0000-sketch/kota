@@ -37,3 +37,16 @@ TF 卡→記憶卡、U 盤模式→電腦傳輸模式、資料線→傳輸線、
 ## 待實機確認
 - 小紙 kopi69：傳輸頁用語、兩行說明不重疊、USB 傳輸啟動/結束/重新掛載。
 - 無名 koko103：開機「準/資」文字、傳輸頁用語。
+
+## 修正版（2026-12-16）
+- koko103/kopi69/kopi70 實機校驗失敗（小紙 kopi69 更新失敗，版本保持不變）：
+  新表放 DROM 尾端使 DROM 變長，IROM 檔案偏移與載入位址 64KB 對齊不一致，
+  ESP 映像校驗不過。勿用這三版。
+- 修正版已發布並確認 manifest 上線：無名 koko104、小紙內測 kopi71、小紙正式 kopi72。
+  新表改放 IROM 尾端，DROM 大小不變；驗證新增 segment 對齊檢查，144 項全過。
+  SHA-256：koko104 0d4d63819642d328d5ba7c20f0b7675f262f14bf5ba653174254faab275a8bb7
+  kopi71 0996b856672ee54500068294e06593c0a05623b053007d84cb345d7a09f21894
+  kopi72 e19ca85ab44d6e9b3f99be6623154ab3e587996c6752cb5411f1bffdc65bbfb5
+- 下一號：無名 1.x koko105、小紙 kopi73。
+- 教訓：binary patch 不可改變 mmap segment（DROM）大小去推移後面 segment 的
+  檔案偏移；追加資料放 IROM 尾端。
