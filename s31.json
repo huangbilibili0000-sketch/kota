@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.3.3-rc118-koko103",
+  "version": "0.3.3-rc118-koko104",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko103-lockbatt.bin",
-  "sha256": "42793e1e83cd07341d7c174fb357e97dbb4aac72c473501aa364aba4caa78261",
-  "notes": "koko103\n繁體介面用語修正：記憶卡、電腦傳輸模式、傳輸線、USB 傳輸，USB 頁說明兩行",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_rc118-koko104-lockbatt.bin",
+  "sha256": "0d4d63819642d328d5ba7c20f0b7675f262f14bf5ba653174254faab275a8bb7",
+  "notes": "koko104\n繁體介面用語修正（修正版，koko103 校驗失敗勿用）：記憶卡、電腦傳輸模式、USB 傳輸",
   "size": 5175264
 }
