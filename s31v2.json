@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko30",
+  "version": "2.0.0-rc118-koko31",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko30.bin",
-  "sha256": "ac6032d2fae6ce9162a8b3e9a2e765dc7f08f367757364c58bb564ef9e7c3ad8",
-  "notes": "2.0 koko30\n閱讀器字型選單：字型名稱統一同字級，太長自動換第二行。\nDC 平衡頁：說明文字改成跟同步字型彈窗一樣大，按鈕下移。\n（含 koko29 全部內容）",
-  "size": 4955776
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko31.bin",
+  "sha256": "ed55348081e9fe5c74538243a9e1ffb96dd7fd104723f480bc1636d787cbe3d6",
+  "notes": "2.0 koko31\n刪除 DC 平衡。\n新增「睡眠紀錄」（設定→升級和恢復）：記錄鎖屏睡眠與電壓，查耗電。\n充電時電量改用實際充入電量估算，不再一插電就跳高。",
+  "size": 4956736
 }
