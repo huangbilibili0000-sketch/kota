@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-1.x 繁體介面用語修正（2026-12-15）
-無名 koko95 -> koko103（正式版 s31.json）
-小紙 kopi68 -> kopi69（內測版 picob.json）/ kopi70（正式版 pico.json）
+1.x 繁體介面用語修正（2026-12-15，2026-12-16 修正版）
+無名 koko95 -> koko104（正式版 s31.json）
+小紙 kopi68 -> kopi71（內測版 picob.json）/ kopi72（正式版 pico.json）
+（koko103/kopi69/kopi70 已發布但實機校驗失敗，勿用：
+  新表放 DROM 尾端使 DROM 變長，後面 IROM 的檔案偏移與載入位址
+  64KB 對齊不一致，ESP 映像校驗不過。修正版新表改放 IROM 尾端，
+  DROM 大小不變。）
 
 作法：
-- 繁體轉換表（phrase table）複製一份到 DROM 尾端追加區：
-  原 89 條中 5 條從未在介面字串出現的詞組改作新對應，
+- 繁體轉換表（phrase table）複製一份到 IROM 尾端追加區：
+  原 89 條中 8 條從未在介面字串出現的詞組改作新對應，
   另追加 6 條，共 95 條；程式改指向新表、條數 89->95。
 - 轉換閘門 byte>223 改 byte>31，讓 TF / U / USB / 空格開頭的詞組也能對應
   （「 TF 卡」連空格一起吃掉，避免「正在準備 記憶卡」；
@@ -93,8 +97,10 @@ def read_cstr(data, off):
     return data[off:end].decode("utf-8")
 
 
-class DromAppender:
-    """在 DROM segment 尾端追加字串與新轉換表，回傳 VA。"""
+class SegmentAppender:
+    """在 segment 尾端追加字串與新轉換表，回傳 VA。
+    只可用於 IROM：DROM 變長會推移後面 IROM 的檔案偏移，
+    破壞 mmap segment 的 64KB 對齊（koko103/kopi69 校驗失敗原因）。"""
 
     def __init__(self, drom_load, drom_data):
         self.load = drom_load
@@ -314,8 +320,11 @@ def patch_s31(base_path, out_path, new_version):
     def drom_off(va):
         return va - 0x402D0020
 
-    # --- DROM 追加：字串 + 新表 + 準/資 ---
-    app = DromAppender(0x402D0020, drom)
+    # --- IROM 追加 hook，之後接字串 + 新表 + 準/資 ---
+    hook_va = 0x40000020 + len(irom)
+    hook = rv_hook(hook_va, 0x4003575E)
+    irom += hook
+    app = SegmentAppender(0x40000020, irom)
     # 原表在 DROM 內 offset：file 0x17a37c - 0x20
     entries = build_new_table(0x402D0020, drom, 0x17A37C - 0x20, app)
     zhun_va = app.add_string("準")
@@ -333,11 +342,6 @@ def patch_s31(base_path, out_path, new_version):
     ver = ("0.3.3-rc118-" + new_version).encode()
     assert drom[0x10:0x10 + 18] == b"0.3.3-rc118-koko95"
     drom[0x10:0x30] = ver + b"\x00" * (32 - len(ver))
-
-    # --- IROM 追加 hook ---
-    hook_va = 0x40000020 + len(irom)
-    hook = rv_hook(hook_va, 0x4003575E)
-    irom += hook
 
     # --- 程式 patch ---
     # 閘門 223 -> 31
@@ -614,11 +618,6 @@ def patch_pico(base_path, out_path, new_version, manifest_name):
     def irom_off(va):
         return va - 0x42000020
 
-    # --- DROM 追加 ---
-    app = DromAppender(0x3C200020, drom)
-    entries = build_new_table(0x3C200020, drom, 0x178AE4 - 0x20, app)
-    table_va = app.add_table(entries)
-
     # 版號
     ver = ("0.3.3-rc110-" + new_version).encode()
     assert drom[0x10:0x10 + 18] == b"0.3.3-rc110-kopi68"
@@ -645,6 +644,11 @@ def patch_pico(base_path, out_path, new_version, manifest_name):
     struct.pack_into("<I", pad, 4, 0x3C221E21)    # 檔案存放位置
     hook = xt_hook(hook_va, lit_ui_text, lit_next)
     irom += pad + hook
+
+    # --- IROM 追加：字串 + 新表（DROM 大小不可變，見 SegmentAppender）---
+    app = SegmentAppender(0x42000020, irom)
+    entries = build_new_table(0x3C200020, drom, 0x178AE4 - 0x20, app)
+    table_va = app.add_table(entries)
 
     # --- 程式 patch ---
     # 閘門 movi a8,223 -> 31
@@ -704,12 +708,12 @@ def main():
     s31_base = FW.parent / "user/files/Metalio-S31-update_rc118-koko95-lockbatt.bin"
     pico_base = FW / "work-2.0koko29/Pico-update_rc110-kopi68-lockbatt.bin"
     jobs = [
-        ("s31", s31_base, HERE / "Metalio-S31-update_rc118-koko103-lockbatt.bin",
-         dict(new_version="koko103")),
-        ("pico-beta", pico_base, HERE / "Pico-update_rc110-kopi69-lockbatt.bin",
-         dict(new_version="kopi69", manifest_name="picob.json")),
-        ("pico-stable", pico_base, HERE / "Pico-update_rc110-kopi70-lockbatt.bin",
-         dict(new_version="kopi70", manifest_name="pico.json")),
+        ("s31", s31_base, HERE / "Metalio-S31-update_rc118-koko104-lockbatt.bin",
+         dict(new_version="koko104")),
+        ("pico-beta", pico_base, HERE / "Pico-update_rc110-kopi71-lockbatt.bin",
+         dict(new_version="kopi71", manifest_name="picob.json")),
+        ("pico-stable", pico_base, HERE / "Pico-update_rc110-kopi72-lockbatt.bin",
+         dict(new_version="kopi72", manifest_name="pico.json")),
     ]
     for name, base, out_path, kw in jobs:
         if name == "s31":
