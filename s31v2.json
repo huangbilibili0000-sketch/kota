@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko39",
+  "version": "2.0.0-rc118-koko40",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko39.bin",
-  "sha256": "af7085ed9a3da2f9786db00eda0e92797d11e268f923cda4453c8409ef8ea31c",
-  "notes": "2.0 koko39\n間隔號「．」直排、橫排都改全形置中。\n直排括號後英文下移 14px。\n直排單一數字再上移 5px。\n（含 koko38 全部內容）",
-  "size": 5048048
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko40.bin",
+  "sha256": "703dee1825d615da803c967824f18190a7b99671bee96a0d49ab8a723abb962a",
+  "notes": "2.0 koko40\n跳轉提示的字跟書名一樣大（之前沒跟系統字號放大）。\n直排英文字母全部下移 14px（如「抗G力」）。\n（含 koko39 全部內容）",
+  "size": 5048000
 }
