@@ -48846,7 +48846,7 @@ index a62cc26..aa6c08e 100644
  enum EpdDrawError update_display_image_gray(EpdiyHighlevelState* hl);
  enum EpdDrawError update_display_with(
 diff --git a/main/font/app_font_context.c b/main/font/app_font_context.c
-index 9e97c3e..283104a 100644
+index 9e97c3e..88a3250 100644
 --- a/main/font/app_font_context.c
 +++ b/main/font/app_font_context.c
 @@ -15,6 +15,7 @@
@@ -48895,7 +48895,7 @@ index 9e97c3e..283104a 100644
  bool app_font_activate_system(void) {
      s_reading = false;
 +#if KIIKO_BOARD_METALIO47
-+    ttf_set_stroke_adjust_fine(6);  // 介面文字加濃，照 koko102 濃度
++    ttf_set_stroke_adjust_fine(0);  // koko36：介面照字型原始濃度（koko102 不加濃）
 +#else
      ttf_set_stroke_adjust(0);
 +#endif
@@ -48974,7 +48974,7 @@ index 9e97c3e..283104a 100644
      ui_text_set_system_font(false);
      ui_text_set_system_scale(false);
      ui_nav_status_font_context(true, changed);
-@@ -176,10 +250,18 @@ void app_font_end_lock(const app_lock_font_t *saved) {
+@@ -176,7 +250,15 @@ void app_font_end_lock(const app_lock_font_t *saved) {
      // activate的false也表示“暂缓/未改变”，不能据此卸载仍待恢复的字体。
      // False also means deferred/unchanged; it must not discard a face still awaiting IO restoration.
      if (!app_sleep_media_pending() &&
@@ -48990,11 +48990,7 @@ index 9e97c3e..283104a 100644
 +    }
  #else
  #endif
--    ttf_set_stroke_adjust_fine(s_reading ? app_settings_book_weight_fine() : 0);
-+    ttf_set_stroke_adjust_fine(s_reading ? app_settings_book_weight_fine() : (KIIKO_BOARD_METALIO47 ? 6 : 0));
-     ttf_set_antialias(!s_reading || app_settings_book_antialias());
-     const char *chosen = app_settings_system_font_path();
-     ui_text_set_system_font(!s_reading && !pico_boot_recovery() && chosen[0] &&
+     ttf_set_stroke_adjust_fine(s_reading ? app_settings_book_weight_fine() : 0);
 diff --git a/main/font/app_font_context.h b/main/font/app_font_context.h
 index 2fa6c2b..2bed7a5 100644
 --- a/main/font/app_font_context.h
@@ -49010,7 +49006,7 @@ index 2fa6c2b..2bed7a5 100644
  bool app_font_activate_reading(void);
  bool app_font_retry_active(void);
 diff --git a/main/font/ttf_font.c b/main/font/ttf_font.c
-index 3e68f1e..72ddce2 100644
+index 3e68f1e..4c5ce95 100644
 --- a/main/font/ttf_font.c
 +++ b/main/font/ttf_font.c
 @@ -266,6 +266,7 @@ typedef struct {
@@ -49261,9 +49257,9 @@ index 3e68f1e..72ddce2 100644
 +    if (ui->f_ready && !ui->f_io_suspended && !strcmp(ui->f_path, path)) return ESP_OK;
 +    int keep = slot_lend(TTF_FONT_SLOT_UI);
 +    ui->f_used = true;
-+    ui->f_stroke = 6;  // 介面文字固定加濃，不跟閱讀字重
++    ui->f_stroke = 0;  // koko36：介面不再加濃，照 koko102／原廠的字型原始濃度（koko16 曾設 +6）
 +    esp_err_t err = open_path_here(path);
-+    ui->f_stroke = 6;
++    ui->f_stroke = 0;
 +    s_cur_index = keep;
 +    s_cur = &s_slots[keep];
 +    return err;
@@ -49738,7 +49734,7 @@ index 294fd99..fdd163d 100644
  
  /// 绘制期的字体切换点：从 offset 起改用 slot，直到下一个切换点。
 diff --git a/main/font/ui_font.c b/main/font/ui_font.c
-index f4d83c1..cb544a2 100644
+index f4d83c1..a0c4664 100644
 --- a/main/font/ui_font.c
 +++ b/main/font/ui_font.c
 @@ -12,6 +12,9 @@
@@ -49761,7 +49757,20 @@ index f4d83c1..cb544a2 100644
  } ui_glyph_t;
  
  extern const uint8_t builtin_ttf_start[] asm("_binary_builtin_ttf_start");
-@@ -81,11 +87,52 @@ static uint32_t next_cp(const char **p) {
+@@ -62,7 +68,12 @@ static bool ready(void) {
+     int offset = stbtt_GetFontOffsetForIndex(builtin_ttf_start, 0);
+     s_ready = offset >= 0 && stbtt_InitFont(&s_font, builtin_ttf_start, offset);
+     for (int i = 0; i < 256; ++i)
++#if KIIKO_BOARD_METALIO47
++        // koko36：內建字邊緣原本 gamma 0.4 太黑（TF 字未就緒、改用內建時介面整片變黑），放寬到 0.6。
++        s_cover[i] = (uint8_t)lroundf(255.f * powf((float)i / 255.f, 0.6f));
++#else
+         s_cover[i] = (uint8_t)lroundf(255.f * powf((float)i / 255.f, 0.4f));
++#endif
+     return s_ready;
+ }
+ 
+@@ -81,11 +92,52 @@ static uint32_t next_cp(const char **p) {
      return cp;
  }
  
@@ -49815,7 +49824,7 @@ index f4d83c1..cb544a2 100644
      }
      return true;
  }
-@@ -96,8 +143,11 @@ static float scale_for(int px) { return stbtt_ScaleForPixelHeight(&s_font, (floa
+@@ -96,8 +148,11 @@ static float scale_for(int px) { return stbtt_ScaleForPixelHeight(&s_font, (floa
  int ui_font_title_px(int preferred_px, const char *text) {
      if (text && ready()) while (*text) {
          uint32_t cp = next_cp(&text);
@@ -49829,7 +49838,7 @@ index f4d83c1..cb544a2 100644
      }
      return clamp_px(preferred_px);
  }
-@@ -108,6 +158,7 @@ int ui_font_ascender_px(int px) {
+@@ -108,6 +163,7 @@ int ui_font_ascender_px(int px) {
      stbtt_GetFontVMetrics(&s_font, &asc, &desc, &gap);
      return (int)lroundf(asc * scale_for(px));
  }
@@ -49837,7 +49846,7 @@ index f4d83c1..cb544a2 100644
  void ui_font_measure_line_px(int px, const char *text, int *above, int *below) {
      int top = 0, bottom = 0;
      if (text && ready()) {
-@@ -115,6 +166,13 @@ void ui_font_measure_line_px(int px, const char *text, int *above, int *below) {
+@@ -115,6 +171,13 @@ void ui_font_measure_line_px(int px, const char *text, int *above, int *below) {
          while (*text) {
              int x0, y0, x1, y1;
              uint32_t cp = next_cp(&text); uint8_t extra[UI_HANZI_RECORD];
@@ -49851,7 +49860,7 @@ index f4d83c1..cb544a2 100644
              if (!stbtt_FindGlyphIndex(&s_font, (int)cp) && ui_hanzi_get(cp, extra)) {
                  y0 = (int)floorf((int8_t)extra[1] * (float)clamp_px(px) / UI_HANZI_BASE_PX);
                  y1 = y0 + (extra[3] * clamp_px(px) + UI_HANZI_BASE_PX - 1) / UI_HANZI_BASE_PX;
-@@ -135,6 +193,11 @@ static void evict(ui_glyph_t *g) {
+@@ -135,6 +198,11 @@ static void evict(ui_glyph_t *g) {
      s_bytes -= g->bytes;
      memset(g, 0, sizeof(*g));
  }
@@ -49863,7 +49872,7 @@ index f4d83c1..cb544a2 100644
  
  static ui_glyph_t *glyph(uint32_t cp, int px) {
      if (!ready()) return NULL;
-@@ -142,6 +205,14 @@ static ui_glyph_t *glyph(uint32_t cp, int px) {
+@@ -142,6 +210,14 @@ static ui_glyph_t *glyph(uint32_t cp, int px) {
      px = clamp_px(px);
      for (int i = 0; i < UI_GLYPH_SLOTS; ++i)
          if (s_glyphs[i].used && s_glyphs[i].cp == cp && s_glyphs[i].px == px) {
@@ -49878,7 +49887,7 @@ index f4d83c1..cb544a2 100644
              s_glyphs[i].age = ++s_age;
              return &s_glyphs[i];
          }
-@@ -150,6 +221,25 @@ static ui_glyph_t *glyph(uint32_t cp, int px) {
+@@ -150,6 +226,25 @@ static ui_glyph_t *glyph(uint32_t cp, int px) {
          if (!s_glyphs[i].used || s_glyphs[i].age < s_glyphs[slot].age) slot = i;
      ui_glyph_t *g = &s_glyphs[slot];
      evict(g);
@@ -49904,7 +49913,7 @@ index f4d83c1..cb544a2 100644
      float scale = scale_for(px);
      int advance, left;
      stbtt_GetCodepointHMetrics(&s_font, (int)cp, &advance, &left);
-@@ -167,7 +257,13 @@ static ui_glyph_t *glyph(uint32_t cp, int px) {
+@@ -167,7 +262,13 @@ static ui_glyph_t *glyph(uint32_t cp, int px) {
      }
      *g = (ui_glyph_t){.cp = cp, .px = px, .age = ++s_age, .used = true,
          .x0 = x0, .y0 = y0, .width = x1 - x0, .height = y1 - y0,
@@ -49918,7 +49927,7 @@ index f4d83c1..cb544a2 100644
      if (g->width <= 0 || g->height <= 0) return g;
      g->bytes = (size_t)g->width * g->height;
      while (s_bytes + g->bytes > UI_GLYPH_LIMIT) {
-@@ -180,7 +276,13 @@ static ui_glyph_t *glyph(uint32_t cp, int px) {
+@@ -180,7 +281,13 @@ static ui_glyph_t *glyph(uint32_t cp, int px) {
      g->bitmap = heap_caps_malloc(g->bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
      if (g->bitmap) {
          if (supplemental) for (int y = 0; y < g->height; ++y) for (int x = 0; x < g->width; ++x) {
@@ -49933,7 +49942,7 @@ index f4d83c1..cb544a2 100644
          }
          else stbtt_MakeCodepointBitmap(&s_font, g->bitmap, g->width, g->height, g->width,
                                        scale, scale, (int)cp);
-@@ -199,6 +301,8 @@ int ui_font_text_width_px(int px, const char *text) {
+@@ -199,6 +306,8 @@ int ui_font_text_width_px(int px, const char *text) {
      return width;
  }
  
@@ -49942,7 +49951,7 @@ index f4d83c1..cb544a2 100644
  static void draw_text_px(uint8_t *fb, int x, int baseline, int px,
                            const char *text, enum EpdFontFlags align,
                            uint8_t fg, uint8_t bg, unsigned threshold) {
-@@ -213,6 +317,12 @@ static void draw_text_px(uint8_t *fb, int x, int baseline, int px,
+@@ -213,6 +322,12 @@ static void draw_text_px(uint8_t *fb, int x, int baseline, int px,
              for (int xx = 0; xx < g->width; ++xx) {
                  uint8_t alpha = g->bitmap[y * g->width + xx];
                  if (!alpha) continue;
