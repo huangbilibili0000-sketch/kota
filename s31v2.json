@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko46",
+  "version": "2.0.0-rc118-koko47",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko46.bin",
-  "sha256": "cf34258eb2b2687c274d4a07e74269ac99d9407770de11a15bf7b2e4fb112bf9",
-  "notes": "2.0 koko46\n充電圖示也看充電晶片狀態（解鎖後設定頁閃電不出現）。\n大圖解碼結果存 TF 卡，第二次開頁就快。\n（含 koko45 全部內容）",
-  "size": 5143216
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko47.bin",
+  "sha256": "634f488b9544ed491c2d7abd2bde5da3d74792918a538820014723d6d623b82a",
+  "notes": "2.0 koko47\n書架、檔案的分頁鍵感應範圍放大，不用按兩三次。\n（含 koko46 全部內容）",
+  "size": 5143232
 }
