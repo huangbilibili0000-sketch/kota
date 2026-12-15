@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko44",
+  "version": "2.0.0-rc118-koko45",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko44.bin",
-  "sha256": "880d4c585661054e8522ce9c0df2e43fd8f2282f59d48e0478065b94e4cff70b",
-  "notes": "2.0 koko44\n書內小節標題加粗。\n簡轉繁：中文旁半形標點轉全形。\n睡眠記錄：鎖屏中重開機會記代碼與最後階段。\n（含 koko43 全部內容）",
-  "size": 5141904
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko45.bin",
+  "sha256": "0ac28d19ae63453f2c0830e800f24ec7cf76b75f7b7b383a273c077bcfd7f942",
+  "notes": "2.0 koko45\n修鎖屏要按兩次：淺睡不再關螢幕電源（醒來時電源突波會重開機）。\n章節題頭加粗。\n（含 koko44 全部內容）",
+  "size": 5141920
 }
