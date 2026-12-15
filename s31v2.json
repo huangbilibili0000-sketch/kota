@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko32",
+  "version": "2.0.0-rc118-koko33",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko32.bin",
-  "sha256": "dab61704748b909ddc36c4f0205be49a0efc029efed8b61ab217b81231c05ed1",
-  "notes": "2.0 koko32\n睡眠紀錄頁：字級改成跟系統升級說明一樣大，簡體字修正為繁體。\n（含 koko31：刪 DC 平衡、睡眠紀錄、充電電量估算）",
-  "size": 4957024
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko33.bin",
+  "sha256": "63063f3fd3c259467e80e14eaa2d3e4a013bb73c1bd094be3478b121a8baaa32",
+  "notes": "2.0 koko33\n充電電量估算改用無名實際電池容量 2000 mAh（電量計讀到的 3000 是未設定的預設值）。\n（含 koko31/32：睡眠紀錄、刪 DC 平衡）",
+  "size": 4957008
 }
