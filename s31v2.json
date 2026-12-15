@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko42",
+  "version": "2.0.0-rc118-koko43",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko42.bin",
-  "sha256": "01a5108119f3ed29bd806af21354ed71847b8ad78c9aa8299c6679b9f700d930",
-  "notes": "2.0 koko42\n票根去掉兩個黑點。\n書內 2 倍大的小節標題最多放大 1.5 倍。\n睡眠記錄：記錄鎖屏中重開機原因、按鍵沒接到次數。\n（含 koko41 全部內容）",
-  "size": 5049328
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko43.bin",
+  "sha256": "0a6808ed457accb076b1d30640fa4bbfaf814bbd8d100ea7e83ba9affacb1da5",
+  "notes": "2.0 koko43\n新增簡轉繁開關（排版設定最下排）。\n排版設定改卡片；書內小節標題跟章節題頭一樣大。\n關閉背景連網自動校時。\n（含 koko42 全部內容）",
+  "size": 5139984
 }
