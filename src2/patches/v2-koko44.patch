@@ -41228,7 +41228,7 @@ index 0a2048f..9a57ec2 100644
  }
  esp_err_t pico_online_commit(void) {
 diff --git a/boards/metalio47/src/main/sleep.c b/boards/metalio47/src/main/sleep.c
-index 3c8b1f3..5b2d5b3 100644
+index 3c8b1f3..f4174a2 100644
 --- a/boards/metalio47/src/main/sleep.c
 +++ b/boards/metalio47/src/main/sleep.c
 @@ -39,7 +39,6 @@
@@ -41239,7 +41239,7 @@ index 3c8b1f3..5b2d5b3 100644
  #include "book_lock_bookmark.h"
  #include "book_ticket.h"
  #include "display.h"
-@@ -72,6 +71,103 @@ static bool lock_take_key_wakeup(void) {
+@@ -72,6 +71,116 @@ static bool lock_take_key_wakeup(void) {
      return app_settings_wake_presses() == 1 ? read_pico_pmu_take_key_wakeup_single() :
          read_pico_pmu_take_key_wakeup();
  }
@@ -41249,6 +41249,11 @@ index 3c8b1f3..5b2d5b3 100644
 +// voltage; saved to NVS on unlock. Read-only gauge access; never alters sleep behaviour.
 +#include "nvs.h"
 +enum { SLOG_HINT, SLOG_IO, SLOG_USB, SLOG_OTHER, SLOG_REASONS };
++// koko44：鎖屏流程走到哪一步記在不初始化的 RAM（軟體重開、當機、看門狗後仍保留），
++// 鎖屏中重新開機時可以知道死在哪一段。/ Breadcrumb in .noinit RAM to locate a reboot while locked.
++#include "esp_attr.h"
++__NOINIT_ATTR static uint32_t s_stage_magic, s_stage;
++#define SLOG_STAGE(n) do { s_stage_magic = 0x53544745u; s_stage = (n); } while (0)
 +static struct {
 +    bool on; int reason;
 +    int64_t start, last, asleep_mark;
@@ -41270,19 +41275,37 @@ index 3c8b1f3..5b2d5b3 100644
 +    if (dt > 0) s_slog.blk_us[s_slog.reason] += (uint64_t)dt;
 +    s_slog.last = now; s_slog.asleep_mark = (int64_t)s_slog.asleep_us;
 +}
++static void slog_adopt_pending(void) {
++    nvs_handle_t h;
++    // koko42：上次鎖屏沒正常結束（重新開機）→ 轉成「最近一次」，附上這次開機的重開原因。
++    // A lock that never ended (rebooted) becomes the latest record, tagged with this boot's reset reason.
++    if (!s_slog.on && nvs_open("mt_slog", NVS_READWRITE, &h) == ESP_OK) {
++        app_sleep_log_t pending; size_t psize = sizeof(pending);
++        if (nvs_get_blob(h, "inlock", &pending, &psize) == ESP_OK && psize == sizeof(pending) &&
++            pending.magic == APP_SLEEP_LOG_MAGIC) {
++            pending.reserved = (uint16_t)(2 | ((unsigned)esp_reset_reason() & 0xff) << 8);
++            pending.last_err = s_stage_magic == 0x53544745u ? (int32_t)s_stage : -1;  // koko44：最後階段
++            (void)nvs_set_blob(h, "last", &pending, sizeof(pending));
++        }
++        (void)nvs_erase_key(h, "inlock");
++        (void)nvs_commit(h); nvs_close(h);
++    }
++}
 +static void slog_begin(void) {
++    slog_adopt_pending();  // koko44：先收下上次沒結束的鎖屏，免得被這次蓋掉
 +    memset(&s_slog, 0, sizeof(s_slog));
 +    s_slog.start = s_slog.last = esp_timer_get_time();
 +    time_t now = time(NULL);
 +    s_slog.epoch = now >= 1704067200 && now <= 4102444799LL ? (uint32_t)now : 0;
 +    slog_battery(&s_slog.mv0, &s_slog.ma0);
 +    s_slog.reason = SLOG_OTHER; s_slog.on = true;
++    SLOG_STAGE(1);
 +    s_slog.light_on = metalio_frontlight_enabled();
 +    // koko42：鎖屏開始先記一筆「進行中」；正常解鎖或關機會刪掉，開機還在就表示鎖屏中重新開機了。
 +    // Mark the lock in progress; unlock/power-off erase it, so a leftover means a reboot while locked.
 +    app_sleep_log_t pending = {0};
 +    pending.magic = APP_SLEEP_LOG_MAGIC; pending.started = s_slog.epoch;
-+    pending.mv_lock = s_slog.mv0; pending.ma_lock = s_slog.ma0; pending.reserved = 2;
++    pending.mv_lock = s_slog.mv0; pending.ma_lock = s_slog.ma0; pending.reserved = 2; pending.light_on = s_slog.light_on ? 1 : 0;
 +    nvs_handle_t h;
 +    if (nvs_open("mt_slog", NVS_READWRITE, &h) == ESP_OK) {
 +        (void)nvs_set_blob(h, "inlock", &pending, sizeof(pending));
@@ -41292,6 +41315,7 @@ index 3c8b1f3..5b2d5b3 100644
 +static void slog_end_ex(bool powered_off) {
 +    if (!s_slog.on) return;
 +    slog_tick(); s_slog.on = false;
++    SLOG_STAGE(0);
 +    app_sleep_log_t rec = {0};
 +    rec.magic = APP_SLEEP_LOG_MAGIC; rec.started = s_slog.epoch;
 +    rec.total_s = (uint32_t)((esp_timer_get_time() - s_slog.start) / 1000000);
@@ -41321,18 +41345,7 @@ index 3c8b1f3..5b2d5b3 100644
 +bool app_sleep_log_get(bool longest, app_sleep_log_t *out) {
 +    if (!out) return false;
 +    nvs_handle_t h; size_t size = sizeof(*out); bool ok = false;
-+    // koko42：上次鎖屏沒正常結束（重新開機）→ 轉成「最近一次」，附上這次開機的重開原因。
-+    // A lock that never ended (rebooted) becomes the latest record, tagged with this boot's reset reason.
-+    if (!s_slog.on && nvs_open("mt_slog", NVS_READWRITE, &h) == ESP_OK) {
-+        app_sleep_log_t pending; size_t psize = sizeof(pending);
-+        if (nvs_get_blob(h, "inlock", &pending, &psize) == ESP_OK && psize == sizeof(pending) &&
-+            pending.magic == APP_SLEEP_LOG_MAGIC) {
-+            pending.reserved = (uint16_t)(2 | ((unsigned)esp_reset_reason() & 0xff) << 8);
-+            (void)nvs_set_blob(h, "last", &pending, sizeof(pending));
-+        }
-+        (void)nvs_erase_key(h, "inlock");
-+        (void)nvs_commit(h); nvs_close(h);
-+    }
++    slog_adopt_pending();
 +    if (nvs_open("mt_slog", NVS_READONLY, &h) == ESP_OK) {
 +        ok = nvs_get_blob(h, longest ? "long" : "last", out, &size) == ESP_OK &&
 +             size == sizeof(*out) && out->magic == APP_SLEEP_LOG_MAGIC;
@@ -41343,7 +41356,7 @@ index 3c8b1f3..5b2d5b3 100644
  static bool s_lock_io_pending;
  static bool s_lock_io_no_media;
  static bool s_lock_sd_parked;
-@@ -246,7 +342,7 @@ static void lock_resume_service(void) {
+@@ -246,7 +355,7 @@ static void lock_resume_service(void) {
          if(style==3)return;
          epd_hl_set_all_white(hl);
          app_lock_font_t saved;app_font_begin_lock(&saved);
@@ -41352,7 +41365,7 @@ index 3c8b1f3..5b2d5b3 100644
          app_font_end_lock(&saved);
          if(!drawn)return;
      }
-@@ -256,7 +352,6 @@ static void lock_resume_service(void) {
+@@ -256,7 +365,6 @@ static void lock_resume_service(void) {
          enum EpdDrawError result=lock_present_art(hl,app_settings_lock_style());
          guard_draw_result(hl,result);epd_poweroff();
          if(result!=EPD_DRAW_SUCCESS)return;
@@ -41360,17 +41373,18 @@ index 3c8b1f3..5b2d5b3 100644
          if(app_settings_lock_style()==1)ui_wallpaper_cache_commit(fb);
          if(lock_screen_save(fb))(void)pico_boot_mark_frame_cached();
      }
-@@ -373,7 +468,9 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
+@@ -373,7 +481,10 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
      int64_t light_retry_at = start + APP_LOCK_RETAIN_TF_US;
      ESP_LOGI(TAG,"S31 lock wait: off_delay_ms=%lld usb=%u pickup=%u checkpoint=%u",
          (long long)(off_delay/1000),(unsigned)usb_was_blocked,(unsigned)pickup,(unsigned)s_lock_deep_ready);
 +    slog_tick();
      for(;;) {
 +        slog_tick();
++        if (s_slog.on) SLOG_STAGE(10);
          if(lock_take_key_wakeup()) { wake=APP_WAKE_KEY; break; }
          bool usb=metalio_usb_blocks_sleep();
          if (usb && !usb_was_blocked) metalio_usb_serial_reconnect();
-@@ -386,6 +483,8 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
+@@ -386,6 +497,8 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
          lock_resume_io_service();
          lock_resume_service();
          lock_hint_service();
@@ -41379,7 +41393,7 @@ index 3c8b1f3..5b2d5b3 100644
          if (!s_lock_hint.pending_at && !s_lock_hint.until && s_lock_sleep_touch && !pickup && !usb) {
              if(off_at && esp_timer_get_time()>=off_retry_at && s_lock_deep_ready) {
                  if(s_lock_frame_cached && !lock_pin_enabled() && !frame_marked && !frame_mark_attempted) {
-@@ -408,6 +507,10 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
+@@ -408,6 +521,10 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
                      frame_marked=pico_boot_mark_frame_cached()==ESP_OK;
                  }
                  esp_err_t err=lock_light_sleep_once(acc,s_lock_sleep_touch,&key,wake_by,off_deadline);
@@ -41390,7 +41404,7 @@ index 3c8b1f3..5b2d5b3 100644
                  if(key) { wake=APP_WAKE_KEY; break; }
                  if(off_deadline && err==ESP_ERR_TIMEOUT && esp_timer_get_time()>=off_retry_at)
                      off_retry_at=esp_timer_get_time()+INT64_C(30000000);
-@@ -501,6 +604,7 @@ static esp_err_t lock_power_off_parked(void) {
+@@ -501,6 +618,7 @@ static esp_err_t lock_power_off_parked(void) {
      }
      if(rtc!=ESP_OK) ESP_LOGW(TAG,"S31 parked off RTC: %s; keep existing time",esp_err_to_name(rtc));
      if(metalio_usb_blocks_sleep() || metalio_confirm_power_key())return ESP_ERR_INVALID_STATE;
@@ -41398,12 +41412,50 @@ index 3c8b1f3..5b2d5b3 100644
      metalio_frontlight(0,50);
      metalio_poweroff();
      vTaskDelay(pdMS_TO_TICKS(1000));
-@@ -566,18 +670,26 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+@@ -518,6 +636,7 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+     // 浅睡准备与恢复全程会使用 I2C/电源轨；先挂起充电监控，避免其插入这些事务。
+     // Light-sleep preparation and restoration use I2C and rails; suspend the charger monitor first
+     // so it cannot interleave with those transactions.
++    SLOG_STAGE(20);
+     metalio_charger_suspend();
+     bool touch_asleep=false,lcd_stopped=false,keys_ready=false,rails_cut=false,pins_prepared=false;
+     uint16_t saved_rails=0;
+@@ -529,6 +648,7 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+         err = book_suspend_io();
+         if (err == ESP_OK) err = ttf_font_suspend_io();
+     }
++    SLOG_STAGE(21);
+     if(err==ESP_OK) {
+         err=cst836u_set_mode(touch,CST836U_MODE_DEEPSLEEP);
+         touch_asleep=err==ESP_OK;
+@@ -537,6 +657,7 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+         err = read_pico_sd_sync();
+         s_lock_sd_parked = err == ESP_OK;
+     }
++    SLOG_STAGE(22);
+     if(err==ESP_OK) {
+         metalio_haptic_stop();
+         metalio_frontlight(0,50);
+@@ -555,9 +676,11 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+     if(err==ESP_OK) { keys_ready=lock_prepare_key_wake(); if(!keys_ready) err=ESP_ERR_INVALID_STATE; }
+     if(err==ESP_OK) err=esp_sleep_enable_timer_wakeup(lock_light_sleep_slice_us(wake_by));
+     if(err==ESP_OK && metalio_usb_blocks_sleep()) err=ESP_ERR_INVALID_STATE;
++    SLOG_STAGE(23);
+     if(err==ESP_OK) {
+         rails_cut=true; err=metalio_sleep_cut_rails(&saved_rails);
+     }
++    SLOG_STAGE(24);
+     if(err==ESP_OK) {
+         err=metalio_hold_for_light_sleep();
+     }
+@@ -566,18 +689,28 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
          unsigned maintenance=0;
          for(;;) {
              if(wake_by && esp_timer_get_time()>=wake_by) break;
 +            const int64_t slept_at=esp_timer_get_time();
++            SLOG_STAGE(25);
              err=metalio_light_sleep_start(&power_confirmed);
++            SLOG_STAGE(26);
 +            if(s_slog.on) s_slog.asleep_us+=(uint64_t)(esp_timer_get_time()-slept_at);
              if(err!=ESP_OK) break;
              uint32_t causes=esp_sleep_get_wakeup_causes();
@@ -41427,7 +41479,39 @@ index 3c8b1f3..5b2d5b3 100644
              err=esp_sleep_enable_timer_wakeup(lock_light_sleep_slice_us(wake_by));
              if(err!=ESP_OK) break;
          }
-@@ -624,7 +736,10 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+@@ -596,13 +729,16 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+             if(power_confirmed)key_irq=true;
+         }
+     }
++    SLOG_STAGE(27);
+     if(pins_prepared) metalio_release_light_sleep_pins();
+     (void)esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
++    SLOG_STAGE(28);
+     if(rails_cut) {
+         esp_err_t restore=metalio_sleep_restore_rails(saved_rails);
+         if(err==ESP_OK) err=restore;
+         metalio_frontlight(0,50);
+     }
++    SLOG_STAGE(29);
+     if(keys_ready) {
+         lock_restore_key_wake();
+         // 只补记已确认且在恢复期间松开的真实按键；共享IRQ本身不提供解锁授权。
+@@ -610,11 +746,14 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+         if(power_confirmed) read_pico_pmu_latch_power_wakeup();
+     }
+     const int64_t restore_at=esp_timer_get_time();
++    SLOG_STAGE(30);
+     if(lcd_stopped) read_pico_epd_restore_lcd();
++    SLOG_STAGE(31);
+     if(touch_asleep) {
+         esp_err_t restore=cst836u_wake(touch);
+         if(err==ESP_OK) err=restore;
+     }
++    SLOG_STAGE(32);
+     metalio_haptic_resume();
+     // If SD was never parked, reopen any handles paused before a failed sleep admission.
+     if (!s_lock_sd_parked) (void)lock_resume_media_io(0);
+@@ -624,11 +763,16 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
      // GPIO wakes the CPU; consume key events according to the selected single or double press mode.
      if(key_irq){
          if(lock_take_key_wakeup())*key_wake=true;
@@ -41439,7 +41523,13 @@ index 3c8b1f3..5b2d5b3 100644
      }
      // 外设与按键恢复完成后再恢复充电监控，避免其插入恢复期的 I2C 事务。
      // Resume the charger monitor only after peripheral/key restoration so it cannot interleave.
-@@ -894,29 +1009,28 @@ void enter_lock_and_sleep(
++    SLOG_STAGE(33);
+     metalio_charger_resume();
++    SLOG_STAGE(34);
+     // 恢复失败仍保持锁屏；仅真正的电源键可交给PIN/解锁逻辑。
+     // Restore failure retains the lock; only a real power wake reaches PIN/unlock handling.
+     ESP_LOGI(TAG,"S31 light restore: result=%s power_wake=%u",esp_err_to_name(err),*key_wake);
+@@ -894,29 +1038,28 @@ void enter_lock_and_sleep(
      const int64_t radio_at = esp_timer_get_time();
      uint8_t* framebuffer = epd_hl_get_framebuffer(hl);
      // 仅清目标内存，旧页面在拼贴准备期间仍留在屏幕；不提前清白物理面板。
@@ -41474,7 +41564,7 @@ index 3c8b1f3..5b2d5b3 100644
      if (!lock_drawn) {
          ui_lock_fallback_draw(framebuffer);
      }
-@@ -945,7 +1059,6 @@ void enter_lock_and_sleep(
+@@ -945,7 +1088,6 @@ void enter_lock_and_sleep(
      // 中文：只缓存成功显示的完整锁屏，必须在密码层覆盖前提交。
      // English: Commit only successfully presented lock art, before the PIN overlay.
      if (lock_drawn && result == EPD_DRAW_SUCCESS) {
@@ -41482,7 +41572,7 @@ index 3c8b1f3..5b2d5b3 100644
          if (lock_style == 1) ui_wallpaper_cache_commit(framebuffer);
          s_lock_frame_cached=lock_screen_save(framebuffer);
      }
-@@ -956,6 +1069,7 @@ void enter_lock_and_sleep(
+@@ -956,6 +1098,7 @@ void enter_lock_and_sleep(
      ESP_LOGI(TAG, "lock LIGHT");
      epd_poweroff();
      s_lock_sleep_touch=touch;
@@ -41490,9 +41580,11 @@ index 3c8b1f3..5b2d5b3 100644
      lock_hint_begin(hl);
      if(lock_pin_enabled()) {
          time_t now=time(NULL);
-@@ -964,11 +1078,14 @@ void enter_lock_and_sleep(
+@@ -963,12 +1106,16 @@ void enter_lock_and_sleep(
+         lock_screen_authenticate(hl,touch,acc,false);
      }
      else lock_wait_for_unlock(acc);
++    SLOG_STAGE(40);
      lock_hint_end();
 +    slog_end();
      s_lock_sleep_touch=NULL;
@@ -41507,7 +41599,7 @@ index 3c8b1f3..5b2d5b3 100644
      if (system_lock) app_font_end_lock(&lock_font);
      read_pico_transfer_resume_after_sleep();
      ble_pt_resume_after_sleep();
-@@ -1017,7 +1134,6 @@ void app_lock_boot_gate(EpdiyHighlevelState *hl, cst836u_handle_t touch, sc7a20h
+@@ -1017,7 +1164,6 @@ void app_lock_boot_gate(EpdiyHighlevelState *hl, cst836u_handle_t touch, sc7a20h
      if (!lock_screen_restore(fb)) {
          if(app_settings_lock_style()==3)memset(fb,255,(size_t)epd_width()*epd_height()/2);
          bool drawn = app_settings_lock_style() == 0 ? book_ticket_draw(fb, false) :
@@ -45218,7 +45310,7 @@ index ce5cb29..f91e32a 100644
      if(restore){s_area=control_feedback_area(s_pressed);return APP_REDRAW_AREA;}return APP_REDRAW_NONE;
  }
 diff --git a/main/apps/app_device_settings.c b/main/apps/app_device_settings.c
-index 989e48e..dc0d496 100644
+index 989e48e..f87fba0 100644
 --- a/main/apps/app_device_settings.c
 +++ b/main/apps/app_device_settings.c
 @@ -74,7 +74,12 @@
@@ -45638,7 +45730,7 @@ index 989e48e..dc0d496 100644
          settings_navigation(fb);return;
      }
  
-@@ -1295,6 +1475,82 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1295,6 +1475,85 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
          ui_draw_button(fb,sd_recovery_button(),app_sd_recovery_busy()?"正在恢复…":"开始恢复",false);
          settings_navigation(fb);return;
      }
@@ -45706,8 +45798,11 @@ index 989e48e..dc0d496 100644
 +                static const char *const rst[] = {"不明","断电后开机","外部重置","软件重启","程序崩溃",
 +                    "中断看门狗","任务看门狗","看门狗","深睡唤醒","电压不足","SDIO"};
 +                unsigned why = r.reserved >> 8;
-+                snprintf(t,sizeof(t),"结束：锁屏中重新开机（%s）",ui_tr(why < sizeof(rst)/sizeof(rst[0]) ? rst[why] : "不明"));
++                snprintf(t,sizeof(t),"结束：锁屏中重新开机（%s，代码 %u）",ui_tr(why < sizeof(rst)/sizeof(rst[0]) ? rst[why] : "不明"),why);
 +                wrap_line(fb,&y,SZ,t);
++                // koko44：重开前最后走到的锁屏阶段（-1＝没留下，例如断电）。
++                if (r.last_err >= 0) { snprintf(t,sizeof(t),"最后停在阶段 %d，锁屏时前光%s",(int)r.last_err,r.light_on?"开":"关"); wrap_line(fb,&y,SZ,t); }
++                else wrap_line(fb,&y,SZ,"最后阶段：没留下（可能是断电）");
 +            }
 +            if (have_long && have_last && last.started!=r.started) {
 +                y+=14;
@@ -45721,7 +45816,7 @@ index 989e48e..dc0d496 100644
  #endif
      if (s_page == SETTINGS_LOCK_PIN) {
          back_header(fb, "锁屏密码");
-@@ -1318,6 +1574,8 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1318,6 +1577,8 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
  #endif
          settings_navigation(fb); return;
      }
@@ -45730,7 +45825,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_PROFILE) {
          back_header(fb, "个人资料");
          ui_text(fb, 42, 214, 21, "自定义名称与头像", EPD_DRAW_ALIGN_LEFT, false);
-@@ -1382,21 +1640,27 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1382,21 +1643,27 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
          settings_navigation(fb);
          return;
      }
@@ -45764,7 +45859,7 @@ index 989e48e..dc0d496 100644
          ui_hairline(fb, 259, 36, 612, UI_GRAY_LIGHT);
          static const char *const labels[] = {"年", "月", "日期", "时", "分"};
          int values[] = {s_year, s_month, s_day, s_hour, s_minute};
-@@ -1472,7 +1736,7 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1472,7 +1739,7 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
              EpdRect box=system_font_item_rect(slot);
              settings_card(fb,box,20,active?0xe0:UI_GRAY_WHITE,0x70);
              char label[TTF_FONT_NAME_MAX];
@@ -45773,7 +45868,7 @@ index 989e48e..dc0d496 100644
              settings_fit_text(label,26,box.width-100);
  #if KIIKO_BOARD_METALIO47
              ui_text_box(fb,(EpdRect){60,box.y+8,box.width-100,box.height-16},26,label,EPD_DRAW_ALIGN_LEFT,false);
-@@ -1538,6 +1802,8 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1538,6 +1805,8 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
          settings_navigation(fb);
          return;
      }
@@ -45782,7 +45877,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_SYSTEM_CONTRAST) {
          back_header(fb, "系统对比度");
          section(fb, 248, "调整系统界面的灰阶层次与清晰度");
-@@ -1555,13 +1821,22 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1555,13 +1824,22 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
          settings_navigation(fb);
          return;
      }
@@ -45805,7 +45900,7 @@ index 989e48e..dc0d496 100644
              EpdRect box = {36, 300 + i * 154, 612, 132};
              bool active = app_settings_lock_style() == values[i];
              settings_card(fb, box, 22, active ? 0xd0 : UI_GRAY_WHITE, 0x70);
-@@ -1638,16 +1913,38 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1638,16 +1916,38 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
          char shown[64] = "未设置";
          if (now >= 1704067200) {
              struct tm tm; time_t local = now + 8 * 3600;
@@ -45847,7 +45942,7 @@ index 989e48e..dc0d496 100644
          settings_navigation(fb);
          return;
      }
-@@ -1744,20 +2041,42 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1744,20 +2044,42 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
          ui_text(fb, 60, 264, 29, esp_app_get_description()->version, EPD_DRAW_ALIGN_LEFT, false);
          if (s_upgrade_confirm) {
              settings_card(fb, (EpdRect){36, 356, 612, s_upgrade_online ? 574 : 344}, 22, UI_GRAY_WHITE, 0x70);
@@ -45890,7 +45985,7 @@ index 989e48e..dc0d496 100644
              char detail[96];
  #if KIIKO_BOARD_METALIO47
              snprintf(detail, sizeof(detail), "%s", s_update.message[0] ? s_update.message : "连接 WiFi，优先检查 GitHub 新版本");
-@@ -1765,7 +2084,7 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1765,7 +2087,7 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
              snprintf(detail, sizeof(detail), "%s", s_update.message[0] ? s_update.message : "连接 WiFi，检查官网发布的新版本");
  #endif
              fit_value(detail, 540);
@@ -45899,7 +45994,7 @@ index 989e48e..dc0d496 100644
              if (s_update.state == PICO_UPDATE_AVAILABLE)
                  ui_text(fb, 60, 477, 24, s_update.release.version, EPD_DRAW_ALIGN_LEFT, false);
              if (s_update.state == PICO_UPDATE_DOWNLOADING) draw_upgrade_progress(fb);
-@@ -1787,7 +2106,10 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1787,7 +2109,10 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
          settings_navigation(fb);
          return;
      }
@@ -45910,7 +46005,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_CONFIG) {
          back_header(fb, "保存与恢复配置");
          section(fb, 248, "换机或刷机后，快速恢复个性化设置");
-@@ -1920,8 +2242,10 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1920,8 +2245,10 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
          settings_navigation(fb);
          return;
      }
@@ -45922,7 +46017,7 @@ index 989e48e..dc0d496 100644
          settings_card(fb,(EpdRect){36,profile_y,612,profile_h},24,UI_GRAY_WHITE,0x70);
          int avatar_y=profile_y+(profile_h-82)/2;
          bool avatar_ok=s_avatar_ready;
-@@ -1942,41 +2266,60 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1942,41 +2269,60 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
          ui_text_vc(fb,588,profile_y+53,20,"编辑",EPD_DRAW_ALIGN_RIGHT,false);
          ui_draw_icon(fb,625,profile_y+profile_h/2,26,UI_ICON_CHEVRON_RIGHT,UI_GRAY_BLACK);
      }
@@ -45993,7 +46088,7 @@ index 989e48e..dc0d496 100644
          app_settings_fast_charge()?"开启":"关闭"};
      const int personal_icons[]={4,20,5,16,10,19};
  #else
-@@ -1987,18 +2330,18 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+@@ -1987,18 +2333,18 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
      const int personal_icons[]={4,20,5,16,10};
  #endif
      setting_group(fb,SETTINGS_PERSONAL_Y-49,"个性化功能",SETTINGS_PERSONAL_Y,
@@ -46017,7 +46112,7 @@ index 989e48e..dc0d496 100644
      // 主列表也要有一行提示位：确认、修复结果都写在这里，不然点了没有任何回音。
      // The main list needs a notice line too: confirmation and the repair result land here, or a tap
      // would have no answer at all.
-@@ -2129,7 +2472,7 @@ static void settings_drag_warm(app_ctx_t *ctx,int *offset,int limit) {
+@@ -2129,7 +2475,7 @@ static void settings_drag_warm(app_ctx_t *ctx,int *offset,int limit) {
      settings_drag_t *drag=&s_list_drag;
      if(drag->bits||drag->active||drag->tracking||drag->disabled||
         !settings_plain_list()||limit<=0||ctx->consumed||ctx->request_app||s_scroll_present_pending||
@@ -46026,7 +46121,7 @@ index 989e48e..dc0d496 100644
      const int width=epd_width(),height=epd_height();
      if(!ctx->hl||!ctx->fb||!ctx->hl->back_fb||width<=0||height<=0||
         (size_t)width*height!=(size_t)UI_LOCK_WIDTH*UI_LOCK_HEIGHT||
-@@ -2388,6 +2731,9 @@ static void settings_drag_quick(app_ctx_t *ctx) {
+@@ -2388,6 +2734,9 @@ static void settings_drag_quick(app_ctx_t *ctx) {
  }
  #endif
  
@@ -46036,7 +46131,7 @@ index 989e48e..dc0d496 100644
  static void settings_prepare_profile(void) {
      const char *path=app_settings_avatar_path();
      if(pico_boot_recovery()||!path[0]){ui_avatar_request("",60);s_avatar_ready=s_avatar_pending=false;s_avatar_path[0]=0;return;}
-@@ -2397,6 +2743,7 @@ static void settings_prepare_profile(void) {
+@@ -2397,6 +2746,7 @@ static void settings_prepare_profile(void) {
      ui_avatar_state_t state=ui_avatar_poll(path,82,s_avatar_pixels);
      s_avatar_ready=state==UI_AVATAR_READY;s_avatar_pending=state==UI_AVATAR_PENDING;
  }
@@ -46044,7 +46139,7 @@ index 989e48e..dc0d496 100644
  static void on_enter(app_ctx_t *ctx) {
  #if KIIKO_BOARD_METALIO47
      settings_drag_reset();
-@@ -2406,10 +2753,13 @@ static void on_enter(app_ctx_t *ctx) {
+@@ -2406,10 +2756,13 @@ static void on_enter(app_ctx_t *ctx) {
      s_notice[0] = 0;
      s_ble_feedback[0] = 0;
      s_page = SETTINGS_MAIN;
@@ -46059,7 +46154,7 @@ index 989e48e..dc0d496 100644
      s_scroll_drag_consumed = s_scroll_present_pending = false;
      s_wallpaper_selected = -1;
      s_bookmark_picker=false;bookmark_preview_release();
-@@ -2417,15 +2767,18 @@ static void on_enter(app_ctx_t *ctx) {
+@@ -2417,15 +2770,18 @@ static void on_enter(app_ctx_t *ctx) {
      s_sync_pending = false;
      s_font_sync_confirm = false; s_font_sync_path[0] = 0;
      s_config_confirm = false;
@@ -46079,7 +46174,7 @@ index 989e48e..dc0d496 100644
  #endif
  }
  
-@@ -2459,13 +2812,32 @@ static bool ble_receive_feedback(void) {
+@@ -2459,13 +2815,32 @@ static bool ble_receive_feedback(void) {
      return changed;
  }
  
@@ -46115,7 +46210,7 @@ index 989e48e..dc0d496 100644
          ble_pt_cancel_recent();
          error=ble_pt_stop(2000);
          if(error==ESP_OK) {
-@@ -2491,6 +2863,8 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
+@@ -2491,6 +2866,8 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
          return APP_REDRAW_PAGE;
      }
  #endif
@@ -46124,7 +46219,7 @@ index 989e48e..dc0d496 100644
      // 离开同步页就收射频；同步页自己做状态轮询，不落到下面的列表逻辑。
      // Drop the radio when the sync page is left, and let that page own its own polling.
      if (s_page != SETTINGS_DEVICE_SYNC && kiiko_sync_active()) devsync_leave();
-@@ -2509,12 +2883,15 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
+@@ -2509,12 +2886,15 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
          }
          return APP_REDRAW_DONE;
      }
@@ -46141,7 +46236,7 @@ index 989e48e..dc0d496 100644
  #if KIIKO_BOARD_METALIO47
              settings_drag_reset();
  #endif
-@@ -2530,11 +2907,10 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
+@@ -2530,11 +2910,10 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
              return APP_REDRAW_DONE;
          }
      }
@@ -46155,7 +46250,7 @@ index 989e48e..dc0d496 100644
  #else
      if (s_collage_prepare_pending && s_page == SETTINGS_LOCK_STYLE) {
          s_collage_prepare_pending = false;
-@@ -2555,6 +2931,8 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
+@@ -2555,6 +2934,8 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
      }
  #endif
  
@@ -46164,7 +46259,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_TEXT_EDIT) {
          if (ctx->consumed) return APP_REDRAW_NONE;
          bool held = !ctx->released && ctx->touch && ctx->touch->touched && ctx->touch->count == 1;
-@@ -2563,6 +2941,7 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
+@@ -2563,6 +2944,7 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
          return ui_keyboard_idle_tick(ctx->touch && ctx->touch->touched, ctx->now_ms) == UI_KEYBOARD_CHANGED
              ? profile_editor_paint(ctx, false) : APP_REDRAW_NONE;
      }
@@ -46172,7 +46267,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_BLUETOOTH && ble_receive_feedback()) return APP_REDRAW_PAGE;
      // 蓝牙启动失败的原因转成提示。放在这里而不是 render()：render 必须是纯绘制，
      // 而 take_* 会清空状态。
-@@ -2683,6 +3062,8 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
+@@ -2683,6 +3065,8 @@ static app_redraw_t on_tick(app_ctx_t *ctx) {
      return APP_REDRAW_PAGE;
  }
  
@@ -46181,7 +46276,7 @@ index 989e48e..dc0d496 100644
  static EpdRect s_input_area;
  static bool s_input_layout, s_input_settle;
  static app_redraw_t profile_editor_paint(app_ctx_t *ctx, bool field) {
-@@ -2726,6 +3107,7 @@ save_text:
+@@ -2726,6 +3110,7 @@ save_text:
      s_page = s_editor_signature ? SETTINGS_MAIN : SETTINGS_PROFILE;
      return APP_REDRAW_PAGE;
  }
@@ -46189,7 +46284,7 @@ index 989e48e..dc0d496 100644
  
  // 越过阈值按段推进，一次手势只更新一次，松手不再播放惯性。
  // Advance one discrete step after crossing the threshold, with one update per gesture and no release inertia.
-@@ -2764,18 +3146,28 @@ static app_redraw_t scroll_gesture(const ui_gesture_event_t *ev, int *offset, in
+@@ -2764,18 +3149,28 @@ static app_redraw_t scroll_gesture(const ui_gesture_event_t *ev, int *offset, in
  }
  
  static app_redraw_t reset_gesture(app_ctx_t *ctx,const ui_gesture_event_t *ev) {
@@ -46225,7 +46320,7 @@ index 989e48e..dc0d496 100644
      return APP_REDRAW_NONE;
  }
  
-@@ -2799,6 +3191,13 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -2799,6 +3194,13 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
  #if KIIKO_BOARD_METALIO47
      if(app_sd_recovery_busy())return APP_REDRAW_NONE;
      if(s_page==SETTINGS_SD_RECOVERY)return sd_recovery_gesture(ctx,ev);
@@ -46239,7 +46334,7 @@ index 989e48e..dc0d496 100644
  #endif
      if (s_page==SETTINGS_SYSTEM_FONT && s_font_sync_confirm) {
          if (ev->type!=UI_GESTURE_TAP) return APP_REDRAW_NONE;
-@@ -2912,14 +3311,26 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -2912,14 +3314,26 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
          return APP_REDRAW_NONE;
      }
      if(s_page==SETTINGS_FACTORY_RESET)return reset_gesture(ctx,ev);
@@ -46267,7 +46362,7 @@ index 989e48e..dc0d496 100644
              int bottom = s_page == SETTINGS_BLUETOOTH ? ble_layout().content_bottom + s_ble_scroll : ble_scan_layout().content_bottom;
              limit = bottom - settings_content_end() + 12;
              offset = &s_ble_scroll;
-@@ -2938,6 +3349,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -2938,6 +3352,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
          if (handled) return redraw;
      }
  
@@ -46276,7 +46371,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_AVATAR && (ev->type == UI_GESTURE_SWIPE_U || ev->type == UI_GESTURE_SWIPE_D)) {
          int pages = (s_wallpaper_count + 6) / 7;
          int old = s_wallpaper_page;
-@@ -2947,6 +3360,7 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -2947,6 +3363,7 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
          s_scroll_present_pending = true;
          return APP_REDRAW_AREA;
      }
@@ -46284,7 +46379,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_WALLPAPER_PREVIEW && !s_wallpaper_confirm &&
          (ev->type == UI_GESTURE_SWIPE_U || ev->type == UI_GESTURE_SWIPE_D)) {
          int next = s_wallpaper_selected + (ev->type == UI_GESTURE_SWIPE_U ? 1 : -1);
-@@ -2986,8 +3400,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -2986,8 +3403,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
      }
      if(s_page==SETTINGS_LANGUAGE&&ev->type==UI_GESTURE_TAP){
          if(ev->y0<190){s_page=SETTINGS_MAIN;s_notice[0]=0;return APP_REDRAW_PAGE;}
@@ -46295,7 +46390,7 @@ index 989e48e..dc0d496 100644
              s_notice[0]=0;return APP_REDRAW_FULL;
          }
      }
-@@ -3022,6 +3436,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3022,6 +3439,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
      }
  #else
  #endif
@@ -46304,7 +46399,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_PROFILE) {
          if(y<190)return shelf_style_finish(ctx);
          if (y >= 266 && y < 350) { profile_editor_open(false); return APP_REDRAW_PAGE; }
-@@ -3041,6 +3457,7 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3041,6 +3460,7 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
          }
          return APP_REDRAW_NONE;
      }
@@ -46312,7 +46407,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_WALLPAPER_PREVIEW) {
          if (y < 190) { bookmark_preview_release(); s_page = SETTINGS_WALLPAPER; return APP_REDRAW_PAGE; }
          if (s_wallpaper_preview_ok && y >= 194 && y < 1032) {
-@@ -3053,6 +3470,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3053,6 +3473,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
          s_page = SETTINGS_LOCK_STYLE;
          return APP_REDRAW_PAGE;
      }
@@ -46321,7 +46416,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_SHELF_STYLE) {
          if(y<190)return shelf_style_finish(ctx);
          for (int i = 0; i < SHELF_STYLE_CHOICES; ++i) {
-@@ -3064,10 +3483,16 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3064,10 +3486,16 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
          }
          return APP_REDRAW_NONE;
      }
@@ -46339,7 +46434,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_LOCK_PIN) return APP_REDRAW_NONE;
      if (s_page == SETTINGS_AUTO_LOCK) {
          const uint8_t values[] = {1, 5, 10, 0};
-@@ -3119,6 +3544,14 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3119,6 +3547,14 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
                  snprintf(s_notice,sizeof(s_notice),"保存失败，请重试");return APP_REDRAW_PAGE;
              }
              app_font_activate_system();s_notice[0]=0;
@@ -46354,7 +46449,7 @@ index 989e48e..dc0d496 100644
              s_font_sync_confirm=strcmp(app_settings_font_path(),s_font_sync_path)!=0;
              return APP_REDRAW_PAGE;
          }
-@@ -3142,12 +3575,15 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3142,12 +3578,15 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
          }
          return APP_REDRAW_NONE;
      }
@@ -46370,7 +46465,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_LOCK_STYLE) {
          if (y >= 300 && y < 432) {
  #if KIIKO_BOARD_METALIO47
-@@ -3162,15 +3598,16 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3162,15 +3601,16 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
              app_settings_set_lock_style(0);
              return APP_REDRAW_PAGE;
          }
@@ -46390,7 +46485,7 @@ index 989e48e..dc0d496 100644
  #if KIIKO_BOARD_METALIO47
              return settings_open_lock_images(ctx,NULL,true);
  #else
-@@ -3204,6 +3641,10 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3204,6 +3644,10 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
  #endif
      }
      if (s_page == SETTINGS_TIME) {
@@ -46401,7 +46496,7 @@ index 989e48e..dc0d496 100644
          if (y >= 407 && y < 477) {
              s_notice[0] = 0; s_sync_pending = true;
              snprintf(s_notice, sizeof(s_notice), "正在获取网络时间…");
-@@ -3212,6 +3653,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3212,6 +3656,8 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
          if (y >= 518 && y < 588) { time_open(); return APP_REDRAW_PAGE; }
          return APP_REDRAW_NONE;
      }
@@ -46410,7 +46505,7 @@ index 989e48e..dc0d496 100644
      if (s_page == SETTINGS_DEVICE_SYNC) {
          if (ev->type != UI_GESTURE_TAP) return APP_REDRAW_NONE;
          kiiko_sync_status_t st;
-@@ -3233,6 +3676,7 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3233,6 +3679,7 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
          }
          return APP_REDRAW_NONE;
      }
@@ -46418,7 +46513,7 @@ index 989e48e..dc0d496 100644
  #if KIIKO_BOARD_METALIO47
      if (s_page == SETTINGS_POWER_SLEEP) {
          for (int i = 0; i < 3; ++i) {
-@@ -3412,10 +3856,16 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3412,10 +3859,16 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
      }
      if (y<160 || y>=UI_NAV_TOP || ev->x0<36 || ev->x0>=648) return APP_REDRAW_NONE;
      y+=s_main_scroll;
@@ -46435,7 +46530,7 @@ index 989e48e..dc0d496 100644
          if(row==0) {
              extern const app_desc_t app_transfer;app_transfer_request_wifi_setup();ctx->request_app=&app_transfer;return APP_REDRAW_NONE;
          }
-@@ -3423,15 +3873,29 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3423,15 +3876,29 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
              s_page=SETTINGS_BLUETOOTH;s_ble_scroll=s_ble_learning=0;s_ble_notice[0]=s_ble_feedback[0]=0;
              ble_pt_raw_t unused;while(ble_pt_pop_raw(&unused)){}return APP_REDRAW_PAGE;
          }
@@ -46465,7 +46560,7 @@ index 989e48e..dc0d496 100644
          else if(row==4)s_page=SETTINGS_AUTO_LOCK;
          else if(row==5)app_settings_set_wake_presses(app_settings_wake_presses()==2?1:2);
  #if KIIKO_BOARD_METALIO47
-@@ -3446,9 +3910,18 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3446,9 +3913,18 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
      }
      if(y>=SETTINGS_PERSONAL_Y && y<SETTINGS_PERSONAL_Y+SETTINGS_PERSONAL_ROWS*SETTINGS_ROW_H) {
          row=(y-SETTINGS_PERSONAL_Y)/SETTINGS_ROW_H;
@@ -46484,7 +46579,7 @@ index 989e48e..dc0d496 100644
          else if(row==3){s_page=SETTINGS_LOCK_PIN;s_notice[0]=0;}
  #if KIIKO_BOARD_METALIO47
          // 先保存设置再改充电电流；写 NVS 失败时按实际生效的旧值应用并重绘，避免行与硬件不一致。
-@@ -3458,19 +3931,26 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3458,19 +3934,26 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
              app_settings_set_fast_charge(next);
              (void)metalio_charger_set_fast_charge(app_settings_fast_charge());
          }
@@ -46513,7 +46608,7 @@ index 989e48e..dc0d496 100644
          else if(row==2){
              // 屏幕在刷新中途断电会停在半帧，常规差分刷新永远盖不掉那道条纹；点一下就整屏盲刷
              // 一遍，然后自己把当前页面（含底栏）推回面板。
-@@ -3481,6 +3961,7 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+@@ -3481,6 +3964,7 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
              snprintf(s_notice,sizeof(s_notice),"屏幕修复中…");
              return APP_REDRAW_PAGE;
          }
@@ -46521,7 +46616,7 @@ index 989e48e..dc0d496 100644
  #if KIIKO_BOARD_METALIO47
          else {s_boot_pending=false;s_boot_notice[0]=0;s_page=SETTINGS_BOOT;}
  #else
-@@ -3498,7 +3979,7 @@ static app_redraw_t on_key(app_ctx_t *ctx, int key) {
+@@ -3498,7 +3982,7 @@ static app_redraw_t on_key(app_ctx_t *ctx, int key) {
  #if KIIKO_BOARD_METALIO47
      if(app_sd_recovery_busy())return APP_REDRAW_NONE;
  #endif
@@ -46530,7 +46625,7 @@ index 989e48e..dc0d496 100644
  #if KIIKO_BOARD_METALIO47
      if (s_page==SETTINGS_BOOT) { s_boot_pending=false; app_cancel_download(); }
  #else
-@@ -3518,27 +3999,36 @@ static app_redraw_t on_key(app_ctx_t *ctx, int key) {
+@@ -3518,27 +4002,36 @@ static app_redraw_t on_key(app_ctx_t *ctx, int key) {
          if (key != 1) { s_page = SETTINGS_BLUETOOTH; s_ble_scroll = 0; return APP_REDRAW_PAGE; }
      }
      if (key == 1) { ui_nav_request(ctx, 0); return APP_REDRAW_NONE; }
@@ -46568,7 +46663,7 @@ index 989e48e..dc0d496 100644
  #if KIIKO_BOARD_METALIO47
      s_boot_pending=false; app_cancel_download();
  #else
-@@ -3546,8 +4036,11 @@ static void settings_exit(app_ctx_t *ctx) {
+@@ -3546,8 +4039,11 @@ static void settings_exit(app_ctx_t *ctx) {
      bookmark_preview_release();s_bookmark_picker=false;
      s_font_sync_confirm=false;s_font_sync_path[0]=0;
      pin_setup_close();
@@ -46580,7 +46675,7 @@ index 989e48e..dc0d496 100644
      s_upgrade_job = UPGRADE_JOB_NONE;
      (void)ctx; ui_keyboard_end(); pico_online_cancel_join(); ble_pt_scan_stop(); s_ble_learning = 0;
  }
-@@ -3555,14 +4048,17 @@ static void on_before_lock(app_ctx_t *ctx) {
+@@ -3555,14 +4051,17 @@ static void on_before_lock(app_ctx_t *ctx) {
  #if KIIKO_BOARD_METALIO47
      settings_drag_reset();
  #endif
@@ -46599,7 +46694,7 @@ index 989e48e..dc0d496 100644
      s_upgrade_job = UPGRADE_JOB_NONE;
      (void)ctx; pico_online_cancel_join(); ble_pt_scan_stop(); s_ble_learning = 0;
      (void)ble_pt_stop(2000);
-@@ -3573,7 +4069,7 @@ static void settings_media_lost(app_ctx_t *ctx) {
+@@ -3573,7 +4072,7 @@ static void settings_media_lost(app_ctx_t *ctx) {
      settings_drag_reset();
  #endif
      bookmark_preview_release();
@@ -46608,7 +46703,7 @@ index 989e48e..dc0d496 100644
  }
  static void settings_media_ready(app_ctx_t *ctx) {
  #if KIIKO_BOARD_METALIO47
-@@ -3646,6 +4142,8 @@ static bool settings_present(app_ctx_t *ctx, app_redraw_t redraw) {
+@@ -3646,6 +4145,8 @@ static bool settings_present(app_ctx_t *ctx, app_redraw_t redraw) {
          guard_draw_result(ctx->hl, update_display_area_diff_with(ctx->hl, &E0470_WAVEFORM, MODE_GL16, (EpdRect){0,0,UI_LOCK_WIDTH,UI_NAV_REFRESH_END}));
          return true;
      }
@@ -46617,7 +46712,7 @@ index 989e48e..dc0d496 100644
      if (redraw == APP_REDRAW_AREA && s_page == SETTINGS_TEXT_EDIT) {
          if (s_input_settle) {
              guard_draw_result(ctx->hl, update_display_area_full_with(ctx->hl, &E0470_WAVEFORM, MODE_GL16, s_input_area));
-@@ -3657,6 +4155,7 @@ static bool settings_present(app_ctx_t *ctx, app_redraw_t redraw) {
+@@ -3657,6 +4158,7 @@ static bool settings_present(app_ctx_t *ctx, app_redraw_t redraw) {
              s_input_layout ? MODE_GL16 : MODE_DU, s_input_area));
          return true;
      }
