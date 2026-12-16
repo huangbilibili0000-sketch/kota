@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi2",
+  "version": "2.0.0-rc110-kopi3",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi2.bin",
-  "sha256": "0d9d8e4eb06264c21f0993639ae4601d07b61e470863cd1a8897283d453dbecb",
-  "notes": "小紙 2.0 kopi2 內測版\n繁體介面獨立、鍵盤注音＋英文、漢字讀音、WiFi／熱點同步閱讀紀錄、升級頁標示內測版／正式版。",
-  "size": 3684448
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi3.bin",
+  "sha256": "ebde7c81f5191d6d9bbf4bb96c667cc735047c5fbd068956b42eb57688b665e6",
+  "notes": "小紙 2.0 kopi3 內測版\n內建字體照無名重做、全機字級照 kopi68、票根封面修正、微信讀書與其他功能刪除、電量逐格增減。",
+  "size": 4100384
 }
