@@ -34,7 +34,7 @@ index 69732d3..48fc858 100644
    "partitions": "partitions.csv",
    "settings_namespace": "read_pico",
 diff --git a/boards/pico/src/main/app/app_loop.c b/boards/pico/src/main/app/app_loop.c
-index b9c7d8e..de507be 100644
+index b9c7d8e..f3f39c4 100644
 --- a/boards/pico/src/main/app/app_loop.c
 +++ b/boards/pico/src/main/app/app_loop.c
 @@ -74,9 +74,7 @@
@@ -47,7 +47,7 @@ index b9c7d8e..de507be 100644
  #include "ttf_font.h"
  #include "app_font_context.h"
  #include "ui_kit.h"
-@@ -380,9 +378,10 @@ void app_present(app_ctx_t* ctx,const app_desc_t* app,app_redraw_t redraw) {
+@@ -380,9 +378,12 @@ void app_present(app_ctx_t* ctx,const app_desc_t* app,app_redraw_t redraw) {
      const bool white_switch=root_switch||child_white;
      const bool shelf_switch=root_switch &&
          (app_index_of(s_presented_root)==1 || app_index_of(app)==1);
@@ -56,12 +56,14 @@ index b9c7d8e..de507be 100644
 -        white_phases = app_settings_main_fast_refresh() ? PICO_MAIN_FAST_WHITE_PHASES : shelf_switch ? 8u : 6u;
 +    // kopi6 拿掉切頁擦白相位止閃，但殘影變重且低殘影形同沒作用；
 +    // kopi8：低殘影開時恢復擦白相位（書架 8、其他 6），關時維持不閃差分。
-+    unsigned white_phases = app_settings_reader_full_pages() == 5 && white_switch
-+        ? (shelf_switch ? 8u : 6u) : 0u;
++    // kopi9 殘影對照無名：無名切頁一律帶擦白相位，小紙關低殘影時零擦白是殘影主因；
++    // 常駐 3 相輕擦白，低殘影開 6/8 相。
++    unsigned white_phases = !white_switch ? 0u
++        : app_settings_reader_full_pages() == 5 ? (shelf_switch ? 8u : 6u) : 3u;
      unsigned previous = display_main_quality_set(white_phases);
      app_present_impl(ctx,app,redraw);
      display_main_quality_set(previous);
-@@ -476,7 +475,7 @@ static void menu_feedback(app_ctx_t* ctx, const app_desc_t* current,
+@@ -476,7 +477,7 @@ static void menu_feedback(app_ctx_t* ctx, const app_desc_t* current,
  // Leave the old page, enter the new one, then present a full page.
  static bool main_page_ready(app_ctx_t* ctx, const app_desc_t* app) {
      int index = app_index_of(app);
@@ -70,7 +72,7 @@ index b9c7d8e..de507be 100644
             app->main_page_visible && app->main_page_visible(ctx);
  }
  
-@@ -487,8 +486,8 @@ static app_redraw_t main_key_action(app_ctx_t *ctx,const app_desc_t *current,int
+@@ -487,8 +488,8 @@ static app_redraw_t main_key_action(app_ctx_t *ctx,const app_desc_t *current,int
      app_redraw_t redraw=APP_REDRAW_NONE;
      if(current->on_main_key && current->on_main_key(ctx,key,&redraw))return redraw;
      int tab=app_index_of(current);
@@ -81,7 +83,7 @@ index b9c7d8e..de507be 100644
      return APP_REDRAW_NONE;
  }
  
-@@ -593,8 +592,7 @@ static void recover_media(app_ctx_t *ctx, const read_pico_sd_info_t *info) {
+@@ -593,8 +594,7 @@ static void recover_media(app_ctx_t *ctx, const read_pico_sd_info_t *info) {
      read_pico_transfer_get_status(&transfer);
      if (transfer.state == READ_PICO_TRANSFER_UPLOADING) return;
      bool covers_ready = book_cover_jobs_quiesce(0);
@@ -91,7 +93,7 @@ index b9c7d8e..de507be 100644
      esp_err_t err = read_pico_sd_start_recovery();
      if (err == ESP_ERR_NOT_FINISHED) return;
      static const unsigned delays[] = {1000,3000,10000,30000};
-@@ -627,7 +625,7 @@ static bool poll_media(app_ctx_t* ctx, const app_desc_t* current,
+@@ -627,7 +627,7 @@ static bool poll_media(app_ctx_t* ctx, const app_desc_t* current,
      if (ready) { s_media_recovery_attempts = 0; s_media_recovery_after_ms = 0; }
      if (gained || lost) {
          app_book_shelf_prefetch_reset();
@@ -48108,9 +48110,18 @@ index 96dab56..1eea2f6 100644
      else
          snprintf(line, sizeof(line), "已读 —");
 diff --git a/boards/pico/src/main/display.c b/boards/pico/src/main/display.c
-index fa62498..6d956fc 100644
+index fa62498..0c9fea9 100644
 --- a/boards/pico/src/main/display.c
 +++ b/boards/pico/src/main/display.c
+@@ -56,7 +56,7 @@ static bool s_bulk_io;
+ static unsigned s_main_quality;
+ unsigned display_main_quality_set(unsigned white_phases){
+     unsigned prior=s_main_quality;
+-    s_main_quality = white_phases == 6 || white_phases == 8 || white_phases == PICO_MAIN_FAST_WHITE_PHASES
++    s_main_quality = white_phases == 3 || white_phases == 6 || white_phases == 8 || white_phases == PICO_MAIN_FAST_WHITE_PHASES
+         ? white_phases : 0;
+     return prior;
+ }
 @@ -121,6 +121,10 @@ static void use_scan_for(const EpdWaveform* waveform, enum EpdDrawMode mode) {
  // 自上次整屏 GC16 以来的整页差分次数。局部反馈不计数，否则菜单按压几次就会触发黑白全刷。
  // Whole-page differentials since the last full GC16. Local feedback is excluded so a few taps cannot trigger flashing.
@@ -48242,6 +48253,19 @@ index fa62498..6d956fc 100644
  enum EpdDrawError update_display_image_gray(EpdiyHighlevelState* hl) {
      LATENCY_DISPLAY_BEGIN();
      bool held = pico_online_display_begin();
+diff --git a/boards/pico/src/main/display_main_waveform.c b/boards/pico/src/main/display_main_waveform.c
+index 46cf04e..3450edd 100644
+--- a/boards/pico/src/main/display_main_waveform.c
++++ b/boards/pico/src/main/display_main_waveform.c
+@@ -82,7 +82,7 @@ const EpdWaveform* display_main_clean_waveform_with_phases(
+     const EpdWaveform* source, enum EpdDrawMode draw_mode, unsigned white_phases
+ ) {
+ #if KIIKO_PICO_MAIN_CLEAN
+-    if (white_phases == 6 || white_phases == 8)
++    if (white_phases == 3 || white_phases == 6 || white_phases == 8)
+         return main_white_waveform(source, draw_mode, white_phases, false);
+ #endif
+     (void)draw_mode;
 diff --git a/boards/pico/src/main/font/ttf_font.c b/boards/pico/src/main/font/ttf_font.c
 index acc80d5..89b3a9f 100644
 --- a/boards/pico/src/main/font/ttf_font.c
