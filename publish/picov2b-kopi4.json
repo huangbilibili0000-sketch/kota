@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi4",
+  "bin": "Pico-update_2.0.0-rc110-kopi4.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-6/pico/kiikoread-pico-2.0.0-rc110-kopi4.bin",
+  "sha256": "94c010ca59db81fa1b62aee0e725e8bf242c6d5b16a30232077509d51a4d350f",
+  "size": 4114240,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi4 內測版\n升級頁下載不重疊逐格進度、首頁書架字級照68、USB傳輸換行無框、閱讀書名底部放大標點置中、目錄繁體跳轉進內文、鍵盤放大加濃、WiFi頁重排、缺字不濃黑、票根只留書名已讀。",
+  "nonce": "472360da546a95fae41f642c0d269552"
+}
