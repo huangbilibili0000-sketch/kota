@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi11",
+  "bin": "Pico-update_2.0.0-rc110-kopi11.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-20/pico/kiikoread-pico-2.0.0-rc110-kopi11.bin",
+  "sha256": "10a8053751b52f73b6739349d180d9898ba4bac31c8f316493abe0fc12cf1ac1",
+  "size": 4177168,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi11 內測版\n狀態列時間與電量放大1.1倍、鎖屏票根灰邊殘影清除。",
+  "nonce": "bd200bbd978d46e6af328aa547124e3f"
+}
