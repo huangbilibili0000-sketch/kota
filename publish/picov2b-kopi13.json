@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi13",
+  "bin": "Pico-update_2.0.0-rc110-kopi13.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-23/pico/kiikoread-pico-2.0.0-rc110-kopi13.bin",
+  "sha256": "cb40cab2ef97fcc9f74cf96131df8582177b701975fa19fd02513f359fea1c50",
+  "size": 4186544,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi13 內測版\nOTA加速、書架管理右字黑放大、破折號下段上移、票根票外透明、快速翻頁優先、滑桿面板白底。",
+  "nonce": "14f4fae937c36c343f4fe90dbfea0dc2"
+}
