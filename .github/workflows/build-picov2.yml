@@ -27,7 +27,8 @@ jobs:
           git remote add origin https://github.com/wegooo-cell/read-pico-reader
           git fetch -q --depth 1 origin "$base"
           git checkout -q FETCH_HEAD
-          patch=$(ls ../kota/picov2/patches/*.patch 2>/dev/null | sort -V | tail -1 || true)
+          # picov2/PATCH.txt 指定要建的 patch；沒有就取最新一號。
+          if [ -s ../kota/picov2/PATCH.txt ]; then patch=../kota/picov2/patches/$(tr -d ' \r\n' < ../kota/picov2/PATCH.txt); else patch=$(ls ../kota/picov2/patches/*.patch 2>/dev/null | sort -V | tail -1 || true); fi
           if [ -z "$patch" ]; then echo "no picov2 patch yet"; exit 1; fi  # 只有推 patch 才會觸發
           echo "PATCH=$(basename "$patch")" >> "$GITHUB_ENV"
           git apply --binary "$patch"
@@ -41,6 +42,20 @@ jobs:
             --idf-pico "$IDF_PATH" --python "$(command -v python)" \
             --output build/boards
           ls -la build/boards/packages
+      - name: Build Pico stable channel (same version, picov2.json)
+        shell: bash
+        working-directory: src
+        run: |
+          . "$IDF_PATH/export.sh"
+          # 同序號兩渠道：內測（上一步，picov2b.json）＋正式（picov2.json），正式版檔名加 -stable。
+          python tools/build_firmware.py --board pico --picov2-channel stable \
+            --idf-pico "$IDF_PATH" --python "$(command -v python)" \
+            --output build/boards-stable
+          mkdir -p build/boards/packages/pico-stable
+          for f in build/boards-stable/packages/pico/kiikoread-pico-*.bin; do
+            b=$(basename "$f" .bin); cp "$f" "build/boards/packages/pico-stable/${b}-stable.bin"
+          done
+          ls -la build/boards/packages/pico-stable
       - name: Size report
         shell: bash
         working-directory: src
