@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.3.3-rc110-kopi68",
+  "version": "2.0.0-rc110-kopi2",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_rc110-kopi68-lockbatt.bin",
-  "sha256": "dbbdbce9e8329df1059c0851eefbc925538ee7c6ec22cffc89970171771039be",
-  "notes": "小紙 2.0 內測版 OTA 點（佔位：目前指向 kopi68，2.0 首版發布時取代）",
-  "size": 4176704
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi2.bin",
+  "sha256": "0d9d8e4eb06264c21f0993639ae4601d07b61e470863cd1a8897283d453dbecb",
+  "notes": "小紙 2.0 kopi2 內測版\n繁體介面獨立、鍵盤注音＋英文、漢字讀音、WiFi／熱點同步閱讀紀錄、升級頁標示內測版／正式版。",
+  "size": 3684448
 }
