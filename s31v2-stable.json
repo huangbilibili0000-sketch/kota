@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko48",
+  "version": "2.0.0-rc118-koko50",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko48-stable.bin",
-  "sha256": "cee77000e5b28677593bd4f066925fc5b77c82371b2a34626d73192ed2bb3a04",
-  "notes": "2.0 koko48 正式版\n搜尋字變大；繁體介面 TF 卡改記憶卡、U 盤模式改電腦傳輸模式、USB 讀卡改 USB 傳輸，傳輸頁說明改字。",
-  "size": 5144000
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko50-stable.bin",
+  "sha256": "924b17aa684e2744a1386dced9046316d3716584aa6cd3a780e9be238169cc3b",
+  "notes": "2.0 koko50 正式版\n系統升級頁版本號後標示正式版／內測版；繁體介面提示字補成繁體與記憶卡。\n（含 koko48 全部內容）",
+  "size": 5145648
 }
