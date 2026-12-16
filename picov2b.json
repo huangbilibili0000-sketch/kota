@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi12",
+  "version": "2.0.0-rc110-kopi13",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi12.bin",
-  "sha256": "7712c545661dc6ed451556ddc83d864939123b605355c0fa7c9f40c9bc2ccd10",
-  "notes": "小紙 2.0 kopi12 內測版\n排序升降序觸控對齊、書架管理右字黑放大書名縮小、豎排破折號下移14px、鎖屏底圖純白只閃一趟。",
-  "size": 4176720
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi13.bin",
+  "sha256": "cb40cab2ef97fcc9f74cf96131df8582177b701975fa19fd02513f359fea1c50",
+  "notes": "小紙 2.0 kopi13 內測版\nOTA加速、書架管理右字黑放大、破折號下段上移、票根票外透明、快速翻頁優先、滑桿面板白底。",
+  "size": 4186544
 }
