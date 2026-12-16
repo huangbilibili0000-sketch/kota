@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi12",
+  "bin": "Pico-update_2.0.0-rc110-kopi12.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-21/pico/kiikoread-pico-2.0.0-rc110-kopi12.bin",
+  "sha256": "7712c545661dc6ed451556ddc83d864939123b605355c0fa7c9f40c9bc2ccd10",
+  "size": 4176720,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi12 內測版\n排序升降序觸控對齊、書架管理右字黑放大書名縮小、豎排破折號下移14px、鎖屏底圖純白只閃一趟。",
+  "nonce": "eb569bbaa0572fba5a5f0862019d1ff2"
+}
