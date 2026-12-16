@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi6",
+  "version": "2.0.0-rc110-kopi7",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi6.bin",
-  "sha256": "eac51b09d80ce2c157cb513780845d915557d74d6ba054d35939b76d66749dbc",
-  "notes": "小紙 2.0 kopi6 內測版\n傳輸/USB頁字級照無名、豎排標點數字英文置中、數字位置可調、副標題同大、間隔號全形、冒號破折號修正、書架缺字補輪廓、切頁不閃殘影改善、底欄觸控對齊。",
-  "size": 4146080
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi7.bin",
+  "sha256": "a80f61fcd878a1e7329d491e2fccb947f1df1654f4b9506a16c51284e3c46401",
+  "notes": "小紙 2.0 kopi7 內測版\n升級頁截字與百分比像素修正、書架分頁觸控擴大、標題副標題濃黑、破折號置中、轉直數字下移、閱讀設定照無名七卡、新增簡轉繁、閱讀低殘影加強。",
+  "size": 4169248
 }
