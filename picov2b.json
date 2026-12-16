@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi4",
+  "version": "2.0.0-rc110-kopi5",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi4.bin",
-  "sha256": "94c010ca59db81fa1b62aee0e725e8bf242c6d5b16a30232077509d51a4d350f",
-  "notes": "小紙 2.0 kopi4 內測版\n升級頁下載不重疊逐格進度、首頁書架字級照68、USB傳輸換行無框、閱讀書名底部放大標點置中、目錄繁體跳轉進內文、鍵盤放大加濃、WiFi頁重排、缺字不濃黑、票根只留書名已讀。",
-  "size": 4114240
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi5.bin",
+  "sha256": "057ce179aac507992b1a2ff08f14788f22c203768817fd2913b4b82cdefbac6f",
+  "notes": "小紙 2.0 kopi5 內測版\n票根字級照無名、升級頁確認頁字放大照無名、OTA加速、作者黑字已讀濃黑、長書名換行、USB傳輸照無名繁體、傳輸頁同步框放大、鍵盤放大清晰、豎排標點置中、閱讀書名同大、問號截字修正。",
+  "size": 4117440
 }
