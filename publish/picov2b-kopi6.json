@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi6",
+  "bin": "Pico-update_2.0.0-rc110-kopi6.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-12/pico/kiikoread-pico-2.0.0-rc110-kopi6.bin",
+  "sha256": "eac51b09d80ce2c157cb513780845d915557d74d6ba054d35939b76d66749dbc",
+  "size": 4146080,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi6 內測版\n傳輸/USB頁字級照無名、豎排標點數字英文置中、數字位置可調、副標題同大、間隔號全形、冒號破折號修正、書架缺字補輪廓、切頁不閃殘影改善、底欄觸控對齊。",
+  "nonce": "ce0e86366da36df2df0cb31090663274"
+}
