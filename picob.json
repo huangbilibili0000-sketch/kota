@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.3.3-rc110-kopi71",
+  "version": "0.3.3-rc110-kopi68",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_rc110-kopi71-lockbatt.bin",
-  "sha256": "0996b856672ee54500068294e06593c0a05623b053007d84cb345d7a09f21894",
-  "notes": "kopi71 內測版\n繁體介面用語修正（修正版，kopi69 校驗失敗勿用）：記憶卡、電腦傳輸模式、USB 傳輸",
-  "size": 4178112
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_rc110-kopi68-lockbatt.bin",
+  "sha256": "dbbdbce9e8329df1059c0851eefbc925538ee7c6ec22cffc89970171771039be",
+  "notes": "kopi68",
+  "size": 4176704
 }
