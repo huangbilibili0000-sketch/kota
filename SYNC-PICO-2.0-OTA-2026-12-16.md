@@ -16,9 +16,11 @@
 - 因為兩邊是同一顆 bin，韌體裡的 OTA 網址只能寫一個。請和使用者確認韌體寫哪一個（例如：寫 `picov2b.json`、使用者確認後把 `picov2.json` 也指向同版；或韌體依序查兩個網址取較新者）。
 - `publish-ota.yml` 已改成 `picov2.json` 也算正式清單：trigger 檔要有 `"stable_approved": true` 才會發布；`picov2b.json` 不需要。
 
-## 3. 版號建議
-- 格式 `2.0.0-rc110-kopiN`，符合 `publish-ota.yml` 的 parse_version，也比 0.3.3 佔位版新。
-- 起始號：比照無名 2.0 從 `kopi1` 重新起算（檔名 `Pico-update_2.0.0-rc110-kopi1.bin`，前綴 2.0.0 已和 1.x 區隔）；或使用者若想延續就從 kopi74 起（kopi69–73 不重用）。**請和使用者定一個**。
+## 3. 版號（使用者 2026-12-16 08:57 定案）
+- 比照無名 2.0 新命名：第一版 `2.0.0-rc110-kopi1`，之後 kopi2、kopi3…
+- 檔名：`Pico-update_2.0.0-rc110-kopi1.bin`
+- patch：`picov2/patches/v2-kopi1.patch`
+- 內測與正式用同一個號（見第 2 點）。
 - 裝置端的版號比較在你們的 2.0 原始碼裡，要確認第五段 `-kopiN` 能比大小（無名 2.0 已改過可參考）。
 
 ## 4. 建置（已建好）
