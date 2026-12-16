@@ -4,7 +4,7 @@ name: publish-ota
 # 搬到 main 根目錄並更新 OTA 清單。Muse 的 GitHub 連接只能上傳文字檔，
 # bin 是二進位，所以搬運與發布交給這個流程在伺服器端完成。
 # 發布前會核對 sha256、size、版本字串只出現一次、大小上限；
-# 正式清單（s31.json / pico.json / picov2.json）需要觸發檔含 stable_approved: true。
+# 正式清單（s31.json / pico.json）需要觸發檔含 stable_approved: true。
 
 on:
   push:
@@ -43,7 +43,7 @@ jobs:
               manifest_name = trig['manifest']
               version = trig['version']
               print(f'== {trig_path}: {manifest_name} -> {version} ==')
-              if manifest_name in ('s31.json', 'pico.json', 'picov2.json') and not trig.get('stable_approved'):
+              if manifest_name in ('s31.json', 'pico.json') and not trig.get('stable_approved'):
                   print(f'SKIP: {manifest_name} is a stable manifest without stable_approved')
                   continue
               cur = None
