@@ -27,7 +27,8 @@ jobs:
           git remote add origin https://github.com/wegooo-cell/read-pico-reader
           git fetch -q --depth 1 origin "$base"
           git checkout -q FETCH_HEAD
-          patch=$(ls ../kota/src2/patches/*.patch | sort -V | tail -1)
+          # src2/PATCH.txt 指定要建的 patch（正式版與內測版同序號時用）；沒有就取最新一號。
+          if [ -s ../kota/src2/PATCH.txt ]; then patch=../kota/src2/patches/$(tr -d ' \r\n' < ../kota/src2/PATCH.txt); else patch=$(ls ../kota/src2/patches/*.patch | sort -V | tail -1); fi
           echo "PATCH=$(basename "$patch")" >> "$GITHUB_ENV"
           git apply --binary "$patch"
           git status --short | head -50
