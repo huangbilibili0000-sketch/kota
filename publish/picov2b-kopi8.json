@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi8",
+  "bin": "Pico-update_2.0.0-rc110-kopi8.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-15/pico/kiikoread-pico-2.0.0-rc110-kopi8.bin",
+  "sha256": "7e5f9be755754526eb3bbc21b9e0465aeca0e71972f18ff0a5a5da43567af9fb",
+  "size": 4170720,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi8 內測版\n首頁字體放大1.2倍、簡轉繁與首次翻頁加速、大書上限放寬、標題頁內文對齊、標題右移、低殘影擦白恢復與68開關相容、鎖屏票根殘影修正。",
+  "nonce": "e10e1826f025a63c594e16c313752733"
+}
