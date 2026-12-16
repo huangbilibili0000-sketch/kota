@@ -63425,10 +63425,10 @@ index 0000000..e7dbc7d
 +66,157,52,232,84,215,128,176,57,3,201,129,129,68,185,229,72,170,35,255,15,
 +};
 diff --git a/main/book/book_source.c b/main/book/book_source.c
-index 9f39bc0..446a7e3 100644
+index 9f39bc0..2c1d86a 100644
 --- a/main/book/book_source.c
 +++ b/main/book/book_source.c
-@@ -5,7 +5,22 @@
+@@ -5,7 +5,23 @@
   * 冻结：TXT 保留源字节偏移，EPUB 采用累计 spine HTML 字节；兼容纯文本加载；只允许写来源校验的派生章节摘要，不改原书或进度。
   * Frozen: TXT retains source offsets; EPUB uses cumulative spine HTML bytes; retain plain-text loading; only source-validated derived chapter summaries may be written, never books or progress.
   */
@@ -63440,6 +63440,7 @@ index 9f39bc0..446a7e3 100644
 +#endif
  #include "book_source_internal.h"
 +#if defined(ESP_PLATFORM) && !KIIKO_BOARD_METALIO47
++#include <string.h>
 +#include "book_s2t.h"
 +#include "../settings.h"
 +static esp_err_t s2t_title(esp_err_t err, char *buf, size_t cap) {
@@ -63451,7 +63452,7 @@ index 9f39bc0..446a7e3 100644
  #include "book_epub.h"
  #include "book_index_cache.h"
  #include "esp_heap_caps.h"
-@@ -97,8 +112,15 @@ size_t book_navigation_chapter(size_t position) {
+@@ -97,8 +113,15 @@ size_t book_navigation_chapter(size_t position) {
                      s_book.nav_count?book_txt_nav_chapter(&s_book,position):position<s_book.count?position:SIZE_MAX;
  }
  esp_err_t book_navigation_title(size_t position, char *buf, size_t cap) {
@@ -63469,7 +63470,7 @@ index 9f39bc0..446a7e3 100644
  }
  const char *book_navigation_anchor(size_t position) {
      return s_epub ? book_epub_navigation_anchor(s_epub, position) : NULL;
-@@ -137,12 +159,17 @@ esp_err_t book_navigation_volume_title(size_t index,char *buf,size_t cap) {
+@@ -137,12 +160,17 @@ esp_err_t book_navigation_volume_title(size_t index,char *buf,size_t cap) {
      book_volume_t v;
      if(!buf || !cap || !book_navigation_volume(index,&v))return ESP_ERR_INVALID_ARG;
      if(v.title!=SIZE_MAX)return book_navigation_title(v.title,buf,cap);
