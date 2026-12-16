@@ -47919,7 +47919,7 @@ index fa62498..05e2998 100644
      LATENCY_DISPLAY_BEGIN();
      bool held = pico_online_display_begin();
 diff --git a/boards/pico/src/main/font/ttf_font.c b/boards/pico/src/main/font/ttf_font.c
-index acc80d5..92080cd 100644
+index acc80d5..6f7ad9f 100644
 --- a/boards/pico/src/main/font/ttf_font.c
 +++ b/boards/pico/src/main/font/ttf_font.c
 @@ -120,6 +120,7 @@ typedef struct glyph_entry {
@@ -48125,7 +48125,7 @@ index acc80d5..92080cd 100644
          }
      }
  }
-@@ -3005,76 +3090,137 @@ int ttf_draw_text_px_vertical(
+@@ -3005,46 +3090,59 @@ int ttf_draw_text_px_vertical(
      ttf_cover_lut_init();
      pixel_height = clamp_px(pixel_height);
      warm_runs(pixel_height, text);
@@ -48159,11 +48159,10 @@ index acc80d5..92080cd 100644
 +    int metrics_slot = -1;
      int run_dx = 0;
      bool in_centered_run = false;
--    while (*cursor != '\0') {
--        run_apply((size_t)(cursor - text));
 +    int rotated_dx = 0;
 +    bool in_rotated_run = false;
-+    while (*cursor != ' ') {
+     while (*cursor != '\0') {
+-        run_apply((size_t)(cursor - text));
 +        const size_t cap_off = (size_t)(cursor - text);
 +        run_apply(cap_off);
 +        if (s_cur_index != metrics_slot) {
@@ -48207,12 +48206,7 @@ index acc80d5..92080cd 100644
              in_centered_run = true;
              int ink_left = glyph->left;
              int ink_right = glyph->left + glyph->width;
-             const char* scan = cursor;
--            while (*scan != '\0') {
-+            while (*scan != ' ') {
-                 uint32_t next_cp = decode_utf8(&scan);
-                 const glyph_entry_t* next = get_glyph(next_cp, pixel_height);
-                 if (next == NULL || next->width <= 0 || !vertical_centered_cp(next_cp)) break;
+@@ -3056,24 +3154,72 @@ int ttf_draw_text_px_vertical(
                  if (next->left < ink_left) ink_left = next->left;
                  if (next->left + next->width > ink_right) ink_right = next->left + next->width;
              }
@@ -48229,7 +48223,7 @@ index acc80d5..92080cd 100644
 +            int v_min = baseline - glyph->top;
 +            int v_max = v_min + glyph->height;
 +            const char* scan = cursor;
-+            while (*scan != ' ') {
++            while (*scan != '\0') {
 +                const char* peek = scan;
 +                uint32_t next_cp = decode_utf8(&peek);
 +                if (!(vertical_latin_letter_cp(next_cp) || (next_cp >= '0' && next_cp <= '9') ||
@@ -48292,12 +48286,10 @@ index acc80d5..92080cd 100644
              }
          }
 -        cell += glyph->advance_x;
--        if (*cursor != '\0') cell += tracking_px;
 +        cell += advance;
-+        if (*cursor != ' ') cell += tracking_px;
+         if (*cursor != '\0') cell += tracking_px;
      }
      return cell;
- }
 @@ -3089,12 +3235,22 @@ static bool cjk_spacing_point(uint32_t cp) {
  int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking_px) {
      if (text == NULL) return 0;
@@ -59928,7 +59920,7 @@ index 803eeea..21f46ab 100644
  #include <stdio.h>
  #include <string.h>
 diff --git a/main/font/ttf_font.c b/main/font/ttf_font.c
-index 3e68f1e..98d7fce 100644
+index 3e68f1e..43f24c9 100644
 --- a/main/font/ttf_font.c
 +++ b/main/font/ttf_font.c
 @@ -2374,6 +2374,29 @@ int ttf_ascender_px(int pixel_height) {
@@ -60062,7 +60054,7 @@ index 3e68f1e..98d7fce 100644
          case 0x201c: return 0x300c; // “ -> 「
          case 0x201d: return 0x300d; // ” -> 」
          case 0x2018: return 0x300e; // ‘ -> 『
-@@ -3419,76 +3489,137 @@ int ttf_draw_text_px_vertical(
+@@ -3419,46 +3489,59 @@ int ttf_draw_text_px_vertical(
      ttf_cover_lut_init();
      pixel_height = clamp_px(pixel_height);
      warm_runs(pixel_height, text);
@@ -60096,11 +60088,10 @@ index 3e68f1e..98d7fce 100644
 +    int metrics_slot = -1;
      int run_dx = 0;
      bool in_centered_run = false;
--    while (*cursor != '\0') {
--        run_apply((size_t)(cursor - text));
 +    int rotated_dx = 0;
 +    bool in_rotated_run = false;
-+    while (*cursor != ' ') {
+     while (*cursor != '\0') {
+-        run_apply((size_t)(cursor - text));
 +        const size_t cap_off = (size_t)(cursor - text);
 +        run_apply(cap_off);
 +        if (s_cur_index != metrics_slot) {
@@ -60144,12 +60135,7 @@ index 3e68f1e..98d7fce 100644
              in_centered_run = true;
              int ink_left = glyph->left;
              int ink_right = glyph->left + glyph->width;
-             const char* scan = cursor;
--            while (*scan != '\0') {
-+            while (*scan != ' ') {
-                 uint32_t next_cp = decode_utf8(&scan);
-                 const glyph_entry_t* next = get_glyph(next_cp, pixel_height);
-                 if (next == NULL || next->width <= 0 || !vertical_centered_cp(next_cp)) break;
+@@ -3470,24 +3553,72 @@ int ttf_draw_text_px_vertical(
                  if (next->left < ink_left) ink_left = next->left;
                  if (next->left + next->width > ink_right) ink_right = next->left + next->width;
              }
@@ -60166,7 +60152,7 @@ index 3e68f1e..98d7fce 100644
 +            int v_min = baseline - glyph->top;
 +            int v_max = v_min + glyph->height;
 +            const char* scan = cursor;
-+            while (*scan != ' ') {
++            while (*scan != '\0') {
 +                const char* peek = scan;
 +                uint32_t next_cp = decode_utf8(&peek);
 +                if (!(vertical_latin_letter_cp(next_cp) || (next_cp >= '0' && next_cp <= '9') ||
@@ -60229,12 +60215,10 @@ index 3e68f1e..98d7fce 100644
              }
          }
 -        cell += glyph->advance_x;
--        if (*cursor != '\0') cell += tracking_px;
 +        cell += advance;
-+        if (*cursor != ' ') cell += tracking_px;
+         if (*cursor != '\0') cell += tracking_px;
      }
      return cell;
- }
 @@ -3503,12 +3634,22 @@ static bool cjk_spacing_point(uint32_t cp) {
  int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking_px) {
      if (text == NULL) return 0;
