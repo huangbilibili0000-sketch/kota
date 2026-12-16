@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi5",
+  "bin": "Pico-update_2.0.0-rc110-kopi5.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-7/pico/kiikoread-pico-2.0.0-rc110-kopi5.bin",
+  "sha256": "057ce179aac507992b1a2ff08f14788f22c203768817fd2913b4b82cdefbac6f",
+  "size": 4117440,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi5 內測版\n票根字級照無名、升級頁確認頁字放大照無名、OTA加速、作者黑字已讀濃黑、長書名換行、USB傳輸照無名繁體、傳輸頁同步框放大、鍵盤放大清晰、豎排標點置中、閱讀書名同大、問號截字修正。",
+  "nonce": "0823235055a534d2922146b304625cbe"
+}
