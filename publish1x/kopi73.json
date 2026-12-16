@@ -1,0 +1,11 @@
+{
+  "device": "pico",
+  "manifest": "picob.json",
+  "version": "0.3.3-rc110-kopi73",
+  "version_short": "kopi73",
+  "base_bin": "Pico-update_rc110-kopi68-lockbatt.bin",
+  "out_bin": "Pico-update_rc110-kopi73-lockbatt.bin",
+  "notes": "kopi73 內測版\n回復版：內容同 kopi68，未套用語修正（kopi71 用語未生效，先回到穩定內容）",
+  "sha256": "534088e0620d737a7d46a4770be855bebd48c085e8abf95bd5e69d48bc9483fe",
+  "size": 4176704
+}

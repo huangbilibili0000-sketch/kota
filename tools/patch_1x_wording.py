@@ -686,6 +686,30 @@ def patch_pico(base_path, out_path, new_version, manifest_name):
                  "hook_len": len(hook)}
 
 
+def revert_pico(base_path, out_path, new_version, manifest_name):
+    """回復版：內容與 base 相同，只改版號與 manifest URL，不套用語修正。
+    kopi73 內測版即此（kopi71 用語未生效，使用者要求回到未改版本；
+    版號須高於 kopi71 才能 OTA 更新回去）。"""
+    d = Path(base_path).read_bytes()
+    hdr, segs = parse_image(d)
+    drom = seg_by_load(segs, 0x3C200020)
+    assert len(drom) == 0x1E3DE0
+    ver = ("0.3.3-rc110-" + new_version).encode()
+    assert drom[0x10:0x10 + 18] == b"0.3.3-rc110-kopi68"
+    drom[0x10:0x10 + len(ver)] = ver
+    drom[0x10 + len(ver)] = 0
+    url_old = b"https://huangbilibili0000-sketch.github.io/kota/pico.json"
+    idx = bytes(drom).index(url_old)
+    url_new = ("https://huangbilibili0000-sketch.github.io/kota/" +
+               manifest_name).encode()
+    assert len(url_new) <= len(url_old) + 2
+    drom[idx:idx + len(url_new)] = url_new
+    drom[idx + len(url_new)] = 0
+    out = build_image(hdr, segs)
+    Path(out_path).write_bytes(out)
+    return out, {"revert": True}
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
@@ -699,6 +723,11 @@ def main():
         if args.device == "s31":
             out, info = patch_s31(args.base, args.out,
                                   new_version=args.version)
+        elif args.version == "kopi73":
+            # kopi73 = 回復版（見 revert_pico），workflow 無法傳 mode，以版號辨識
+            out, info = revert_pico(args.base, args.out,
+                                    new_version=args.version,
+                                    manifest_name=args.manifest_name)
         else:
             out, info = patch_pico(args.base, args.out,
                                    new_version=args.version,
