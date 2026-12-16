@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi10",
+  "bin": "Pico-update_2.0.0-rc110-kopi10.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-19/pico/kiikoread-pico-2.0.0-rc110-kopi10.bin",
+  "sha256": "444502f870e937847897cb89d7d093868789b516dd442fec399c48f46f2d507e",
+  "size": 4177136,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi10 內測版\n滑動即翻、資訊欄與存檔延後、低殘影每10頁清理、設定標題間隔縮小、首頁封面完整波形清殘影、設定頁灰階帶。",
+  "nonce": "415a7e7b2580786870cc47429e1cfcff"
+}
