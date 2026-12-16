@@ -2779,7 +2779,7 @@ index c0640c5..bbd0cdb 100644
      .render=render,.present=present,.on_tick=on_tick,.on_gesture=on_gesture,.on_key=on_key,.area_hint=area_hint,
  };
 diff --git a/boards/pico/src/main/apps/app_device_settings.c b/boards/pico/src/main/apps/app_device_settings.c
-index 89a05f8..0a7e01e 100644
+index 89a05f8..75ae03b 100644
 --- a/boards/pico/src/main/apps/app_device_settings.c
 +++ b/boards/pico/src/main/apps/app_device_settings.c
 @@ -53,18 +53,17 @@
@@ -2993,7 +2993,7 @@ index 89a05f8..0a7e01e 100644
 +#define SETTINGS_PERSONAL_ROWS 2
  #define SETTINGS_MAINTENANCE_ROWS 5
 -#define SETTINGS_WIRELESS_Y (180 + settings_profile_height() + 77)
-+#define SETTINGS_WIRELESS_Y 337
++#define SETTINGS_WIRELESS_Y 268 // kopi9 標題到第一組間隔同組間距離（框到下一組標題 29px）
  #define SETTINGS_DISPLAY_Y (SETTINGS_WIRELESS_Y + SETTINGS_WIRELESS_ROWS * SETTINGS_ROW_H + 78)
  #define SETTINGS_PERSONAL_Y (SETTINGS_DISPLAY_Y + SETTINGS_DISPLAY_ROWS * SETTINGS_ROW_H + 78)
  #define SETTINGS_MAINTENANCE_Y (SETTINGS_PERSONAL_Y + SETTINGS_PERSONAL_ROWS * SETTINGS_ROW_H + 78)
