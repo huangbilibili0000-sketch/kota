@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi10",
+  "version": "2.0.0-rc110-kopi11",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi10.bin",
-  "sha256": "444502f870e937847897cb89d7d093868789b516dd442fec399c48f46f2d507e",
-  "notes": "小紙 2.0 kopi10 內測版\n滑動即翻、資訊欄與存檔延後、低殘影每10頁清理、設定標題間隔縮小、首頁封面完整波形清殘影、設定頁灰階帶。",
-  "size": 4177136
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi11.bin",
+  "sha256": "10a8053751b52f73b6739349d180d9898ba4bac31c8f316493abe0fc12cf1ac1",
+  "notes": "小紙 2.0 kopi11 內測版\n狀態列時間與電量放大1.1倍、鎖屏票根灰邊殘影清除。",
+  "size": 4177168
 }
