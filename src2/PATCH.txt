@@ -1,1 +1,1 @@
-v2-koko50.patch
+v2-koko50-stable.patch
