@@ -61707,13 +61707,15 @@ index ae191e4..f4a2e27 100644
 +    if (index >= 0 && index < UI_NAV_TAB_COUNT) ctx->request_app = app_at(index);
  }
 diff --git a/main/ui/ui_nav_layout.h b/main/ui/ui_nav_layout.h
-index fbc9b6b..4afb2e4 100644
+index fbc9b6b..96a7568 100644
 --- a/main/ui/ui_nav_layout.h
 +++ b/main/ui/ui_nav_layout.h
-@@ -4,6 +4,13 @@
+@@ -4,9 +4,20 @@
   */
  #pragma once
  #define UI_NAV_TOP 1096
+-// 只扩大触控热区，不移动图标或改变内容/底栏的刷新边界。
+-// Expand touch admission only; icons and content/navigation refresh boundaries stay fixed.
 +// kopi68 小紙五欄（首頁/書架/檔案/傳輸/設定）；無名維持四欄。
 +// kopi68 Pico has five tabs; Metalio keeps four.
 +#if KIIKO_BOARD_METALIO47
@@ -61721,9 +61723,16 @@ index fbc9b6b..4afb2e4 100644
 +#else
 +#define UI_NAV_TAB_COUNT 5
 +#endif
- // 只扩大触控热区，不移动图标或改变内容/底栏的刷新边界。
- // Expand touch admission only; icons and content/navigation refresh boundaries stay fixed.
++// kopi6 小紙：底欄命中區不向上擴，點紅框上方不誤觸底欄；無名維持擴 16。
++// Pico nav hit area starts exactly at the drawn bar; Metalio keeps the 16px expansion.
++#if KIIKO_BOARD_METALIO47
  #define UI_NAV_TOUCH_TOP (UI_NAV_TOP - 16)
++#else
++#define UI_NAV_TOUCH_TOP UI_NAV_TOP
++#endif
+ #define UI_NAV_MARKER_TOP (UI_NAV_TOP + 1)
+ #define UI_NAV_MARKER_BOTTOM (UI_NAV_TOP + 6)
+ // 内容向内收至32列边界；横条单独短刷或并入快刷，外扩范围均止于图标首笔之前。
 diff --git a/main/ui/ui_reader_layout.h b/main/ui/ui_reader_layout.h
 index c2f22b1..9419c1c 100644
 --- a/main/ui/ui_reader_layout.h
