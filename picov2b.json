@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi7",
+  "version": "2.0.0-rc110-kopi8",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi7.bin",
-  "sha256": "a80f61fcd878a1e7329d491e2fccb947f1df1654f4b9506a16c51284e3c46401",
-  "notes": "小紙 2.0 kopi7 內測版\n升級頁截字與百分比像素修正、書架分頁觸控擴大、標題副標題濃黑、破折號置中、轉直數字下移、閱讀設定照無名七卡、新增簡轉繁、閱讀低殘影加強。",
-  "size": 4169248
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi8.bin",
+  "sha256": "7e5f9be755754526eb3bbc21b9e0465aeca0e71972f18ff0a5a5da43567af9fb",
+  "notes": "小紙 2.0 kopi8 內測版\n首頁字體放大1.2倍、簡轉繁與首次翻頁加速、大書上限放寬、標題頁內文對齊、標題右移、低殘影擦白恢復與68開關相容、鎖屏票根殘影修正。",
+  "size": 4170720
 }
