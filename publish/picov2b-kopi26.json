@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi26",
+  "bin": "Pico-update_2.0.0-rc110-kopi26.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-37/pico/kiikoread-pico-2.0.0-rc110-kopi26.bin",
+  "sha256": "23503461921690ac914d71c45bd585ae387d0c1ddc94018260e7e58e0aa18980",
+  "size": 3443040,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi26 內測版\n補字外移記憶卡：請先把 ui-hanzi.bin 放到記憶卡 fonts/ 再更新。",
+  "nonce": "91371ac6993716156a0d8b9a30c3902a"
+}
