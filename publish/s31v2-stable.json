@@ -1,0 +1,17 @@
+{
+  "manifest": "s31v2-stable.json",
+  "version": "2.0.0-rc118-koko55",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko55-stable.bin",
+  "source_branch": "s31v2-builds",
+  "source_path": "run-76/metalio47/kiikoread-metalio47-2.0.0-rc118-koko55.bin",
+  "sha256": "3e94f05e73f8e016207c357eff1276761f54ade0077dd21565902a41fa336d8f",
+  "size": 5153936,
+  "max_size": 5242880,
+  "project": "Kiikoread_Metalio_S31",
+  "board": "Metalio-EINK4-Plus-S31",
+  "layout": "metalio-s31-dual-5m-v1",
+  "minimum_base_version": "0.3.3-rc98",
+  "notes": "2.0 koko55 正式版\n閱讀同步鈕與透明票根、本機檢測、鎖屏只閃一趟、鎖屏充電 % 自己更新。\n（含 koko50 全部內容）",
+  "stable_approved": true,
+  "nonce": "2026-12-17T13:10+08:00"
+}
