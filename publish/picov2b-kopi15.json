@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi15",
+  "bin": "Pico-update_2.0.0-rc110-kopi15.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-26/pico/kiikoread-pico-2.0.0-rc110-kopi15.bin",
+  "sha256": "7466a78d31af3f0a74ec6b04afce8285cbcf7652d23259e286463a4bf9467a86",
+  "size": 4191072,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi15 內測版\n閱讀票根（透明／書封）兩種，閱讀介面跟系統字體。",
+  "nonce": "7ddcd557e066ec9f34a76960d2a37747"
+}
