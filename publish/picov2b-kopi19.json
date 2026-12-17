@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi19",
+  "bin": "Pico-update_2.0.0-rc110-kopi19.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-30/pico/kiikoread-pico-2.0.0-rc110-kopi19.bin",
+  "sha256": "e128a26b1adb99bb6d1f4b2689c0fe00308d0f8ff5b4d466f49193ffe4f8f3d5",
+  "size": 4130080,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi19 內測版\n提示結束殘影修復、充電耗電逐格、睡眠記錄充電檢測。",
+  "nonce": "fbfccad74f60bc961488798ec4fc9479"
+}
