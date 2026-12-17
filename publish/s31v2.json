@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko29",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko29.bin",
+  "version": "2.0.0-rc118-koko51",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko51.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-38/metalio47/kiikoread-metalio47-2.0.0-rc118-koko29.bin",
-  "sha256": "51bf3a0647f4a9c6dd448497e0ab2063668d9d34d7e525fff7d065d48d2b5daa",
-  "size": 4954784,
+  "source_path": "run-70/metalio47/kiikoread-metalio47-2.0.0-rc118-koko51.bin",
+  "sha256": "a5c5a7285787dadbb460a6af2233083e8309ce1ef8a973fdb6be562acddffa8f",
+  "size": 5149648,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko29\n1. 刪死碼騰空間、JIS日文字補齊\n2. 不連中國伺服器、對時改台灣\n3. 書架跳頁/維護功能",
-  "nonce": "2026-12-14T17:00+08:00"
+  "notes": "2.0 koko51 內測版\n閱讀同步鈕：按同步連小紙熱點跳同頁，找不到開自己熱點等小紙同步。\n新增閱讀票根（透明）：票外保留鎖屏前當前頁。\n（含 koko50 全部內容）",
+  "nonce": "2026-12-17T10:15+08:00"
 }
