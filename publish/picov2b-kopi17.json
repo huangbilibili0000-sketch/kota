@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi17",
+  "bin": "Pico-update_2.0.0-rc110-kopi17.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-28/pico/kiikoread-pico-2.0.0-rc110-kopi17.bin",
+  "sha256": "9a87f8963201c6b961fb654b8a9586a2192fac6134678bfb5d0090e387b165c6",
+  "size": 4127968,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi17 內測版\n閱讀同步鈕、透明票根灰色粗邊四角連接、閱讀介面墨色加深。",
+  "nonce": "ccd7a3911ed939517fb2f4cb0c482be5"
+}
