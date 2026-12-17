@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi31",
+  "version": "2.0.0-rc110-kopi32",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi31.bin",
-  "sha256": "853fbb107f3d48c66d0707c9a6fdecfee6aa166fbfa3f93326ec5feea89335d4",
-  "notes": "小紙 2.0 kopi31 內測版\n低殘影深修：清理計數跨書保留、首翻清理、快速擦白改進；OTA 線上更新用語。",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi32.bin",
+  "sha256": "d15ca6650a94e81bb12cf0e567da62f891c630ea78c4296d804f606b8a264314",
+  "notes": "小紙 2.0 kopi32 內測版\n入書自動清理殘影：低殘影開時續讀入書整屏校準，不用手動刷新。",
   "size": 3445456
 }
