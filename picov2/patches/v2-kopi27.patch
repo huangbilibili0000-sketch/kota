@@ -22846,7 +22846,7 @@ index d851c31..e24f84c 100644
  
  // 只驱白：所有目标为白的像素从任意状态再补白，其他目标完全保持，不动未变化的正文/文字。
 diff --git a/boards/pico/src/main/font/ttf_font.c b/boards/pico/src/main/font/ttf_font.c
-index acc80d5..3ed66f6 100644
+index acc80d5..1812c9a 100644
 --- a/boards/pico/src/main/font/ttf_font.c
 +++ b/boards/pico/src/main/font/ttf_font.c
 @@ -21,6 +21,7 @@
@@ -22876,7 +22876,7 @@ index acc80d5..3ed66f6 100644
 +#define TTF_CHROME_SLOT (TTF_FONT_SLOTS - 2)
 +#define TTF_SUPPLEMENT_SLOT (TTF_FONT_SLOTS - 1)
 +static bool supplement_ensure(void);
-+static struct glyph_entry *supplement_glyph(uint32_t cp, int pixel_height);
++static const struct glyph_entry *supplement_glyph(uint32_t cp, int pixel_height);
  static ttf_slot_t* s_cur = &s_slots[TTF_FONT_SLOT_SYSTEM];
  static int s_cur_index = TTF_FONT_SLOT_SYSTEM;
  
@@ -22931,7 +22931,8 @@ index acc80d5..3ed66f6 100644
 +// kopi17：閱讀介面（介面字槽）專用更深的覆蓋率曲線，見 ttf_cover_lut_init。
 +static uint8_t s_cover_chrome[256];
  static void ttf_cover_lut_init(void);
- static glyph_entry_t* rasterize_glyph(uint32_t codepoint, int pixel_height) {
+-static glyph_entry_t* rasterize_glyph(uint32_t codepoint, int pixel_height) {
++static const glyph_entry_t* rasterize_glyph(uint32_t codepoint, int pixel_height) {
      int gid = stbtt_FindGlyphIndex(&font_info, (int)codepoint);
      const stbtt_fontinfo *raster_font=&font_info;
      bool borrowed=false,supplemental=false;
@@ -22939,7 +22940,7 @@ index acc80d5..3ed66f6 100644
 +    if (!gid && s_cur_index != TTF_SUPPLEMENT_SLOT) {
 +        // kopi27：缺字先借記憶卡全字集輪廓補字，按目標字級光柵化，
 +        // 品質與正常輪廓字一致；無檔才降級內建子集／24px 位圖補字／方塊。
-+        glyph_entry_t *supp = supplement_glyph(codepoint, pixel_height);
++        const glyph_entry_t *supp = supplement_glyph(codepoint, pixel_height);
 +        if (supp) return supp;
 +    }
      if (!gid) {
@@ -22955,6 +22956,15 @@ index acc80d5..3ed66f6 100644
      entry->advance_x = supplemental ? (int16_t)reader_missing_advance(codepoint,pixel_height) : (int16_t)lroundf(advance * scale);
      entry->bitmap_bytes = bitmap_bytes;
  
+@@ -1985,7 +2016,7 @@ static const glyph_entry_t* get_glyph(uint32_t codepoint, int pixel_height) {
+     if (!font_ready) return NULL;
+     pixel_height = clamp_px(pixel_height);
+     if (bench_on) bench.glyphs++;
+-    glyph_entry_t* entry = cache_lookup(codepoint, pixel_height);
++    const glyph_entry_t* entry = cache_lookup(codepoint, pixel_height);
+     if (entry != NULL) {
+         if (bench_on) bench.hits++;
+         return entry;
 @@ -2162,6 +2193,19 @@ void ttf_set_stroke_adjust_fine(int steps) {
      s_stroke_adjust=steps;cache_clear_all();
  }
@@ -23156,14 +23166,14 @@ index acc80d5..3ed66f6 100644
 +
 +// 借補字槽光柵化一個缺字，回傳補字槽快取條目（位圖在 PSRAM，
 +// 呼叫端繪製期間有效）；補字也沒有此字回 NULL 走既有降級。
-+static glyph_entry_t *supplement_glyph(uint32_t cp, int pixel_height) {
++static const glyph_entry_t *supplement_glyph(uint32_t cp, int pixel_height) {
 +    if (!supplement_ensure()) return NULL;
 +    if (!stbtt_FindGlyphIndex(&s_slots[TTF_SUPPLEMENT_SLOT].f_font_info, (int)cp))
 +        return NULL;
 +    int keep = slot_lend(TTF_SUPPLEMENT_SLOT);
 +    // 字重跟呼叫端走，快取鍵含字重，不與其他字重混用。
 +    s_slots[TTF_SUPPLEMENT_SLOT].f_weight = s_slots[keep].f_weight;
-+    glyph_entry_t *entry = get_glyph(cp, pixel_height);
++    const glyph_entry_t *entry = get_glyph(cp, pixel_height);
 +    slot_restore(keep);
 +    return entry;
 +}
