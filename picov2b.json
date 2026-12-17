@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi26",
+  "version": "2.0.0-rc110-kopi27",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi26.bin",
-  "sha256": "23503461921690ac914d71c45bd585ae387d0c1ddc94018260e7e58e0aa18980",
-  "notes": "小紙 2.0 kopi26 內測版\n補字外移記憶卡：請先把 ui-hanzi.bin 放到記憶卡 fonts/ 再更新。",
-  "size": 3443040
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi27.bin",
+  "sha256": "699b60ab40b4bf8b3ad8fdf698cb9680a21eb179d386118410fca326b92cdecc",
+  "notes": "小紙 2.0 kopi27 內測版\n輪廓補字：請先把 ui-hanzi.ttf 放到記憶卡 fonts/ 再更新，缺字不再像素。",
+  "size": 3445024
 }
