@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko62",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko62.bin",
+  "version": "2.0.0-rc118-koko63",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko63.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-83/metalio47/kiikoread-metalio47-2.0.0-rc118-koko62.bin",
-  "sha256": "bd24ca32265df2ecc18ff4c277e40527ad45bb3a9ecd8d6fe5d0314b74171df3",
-  "size": 4467568,
+  "source_path": "run-84/metalio47/kiikoread-metalio47-2.0.0-rc118-koko63.bin",
+  "sha256": "1158f0ef05dd15ced8de010a83c34959dffe8b576be88941e94689e648ceefa4",
+  "size": 4468592,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko62 內測版\n閱讀設定四卡副字間隔號換「・」全形置中。\n設定刪除記憶卡恢復入口。\n（含 koko61 全部內容）",
-  "nonce": "2026-12-18T07:05+08:00"
+  "notes": "2.0 koko63 內測版\n閱讀線副字點置中（範字補入內建字體）。\n提示與工具列淡入淡出無黑條。\n（含 koko62 全部內容）",
+  "nonce": "2026-12-18T07:37+08:00"
 }
