@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi24",
+  "bin": "Pico-update_2.0.0-rc110-kopi24.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-35/pico/kiikoread-pico-2.0.0-rc110-kopi24.bin",
+  "sha256": "35ec2f709b2cd083445505070f5168c6fd4894922da669fa9c322d02b78987bb",
+  "size": 4130448,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi24 內測版\n修復鎖屏票根壞掉（下半統計消失），票根完整顯示。",
+  "nonce": "21c666e35b2168169bfca9aa08000382"
+}
