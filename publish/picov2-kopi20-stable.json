@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi20",
+  "bin": "Pico-update_2.0.0-rc110-kopi20-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-31/pico-stable/kiikoread-pico-2.0.0-rc110-kopi20-stable.bin",
+  "sha256": "048f7872c721f8fd65178e4819ccc1c57a8528ed3eab8b0d40f30fec2de899cd",
+  "size": 4130256,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi20 正式版\n本機檢測改名、充電閃電保留、百分比逐格步進。",
+  "stable_approved": true,
+  "nonce": "e73715d02bb562c24b134b20448edfab"
+}
