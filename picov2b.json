@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi29",
+  "version": "2.0.0-rc110-kopi30",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi29.bin",
-  "sha256": "a399e45c3e256ea7bd7b5c3d4ceaa35313da712b12be04f3d862393aded3c44f",
-  "notes": "小紙 2.0 kopi29 內測版\n封面淡入：解鎖後書封不再黑框，像解鎖一樣淡入。",
-  "size": 3445120
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi30.bin",
+  "sha256": "bd7a0537010c91d8b6b2d8313cb279d87e1b80df4ed945b1325fc7d62c438508",
+  "notes": "小紙 2.0 kopi30 內測版\n低殘影恢復：清理與擦白強度恢復，鎖屏封面淡入保留。",
+  "size": 3445088
 }
