@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko57",
+  "version": "2.0.0-rc118-koko58",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko57.bin",
-  "sha256": "ddeb06336d0fdef4074c1b6b6a4c63ab59db060f44328312ec21eae6a3b76228",
-  "notes": "2.0 koko57 內測版\n系統更新頁改台灣說法：OTA 線上更新、取消線上更新。\n書架管理右字純黑放大、書名縮小；書架與首頁作者/未讀濃黑放大。\n（含 koko56 全部內容）",
-  "size": 4465200
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko58.bin",
+  "sha256": "3f359a05a1cebb0897cd16be80b035e71b4c528411e583dcba1b1681af2eafef",
+  "notes": "2.0 koko58 內測版\n更新加記錄：本機檢測顯示上次更新停在哪；下載卡死自動重連。\n長書名換下一行不縮小。\n（含 koko57 全部內容）",
+  "size": 4468624
 }
