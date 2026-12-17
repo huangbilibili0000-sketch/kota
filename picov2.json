@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.3.3-rc110-kopi68",
+  "version": "2.0.0-rc110-kopi20",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_rc110-kopi68-lockbatt.bin",
-  "sha256": "dbbdbce9e8329df1059c0851eefbc925538ee7c6ec22cffc89970171771039be",
-  "notes": "小紙 2.0 正式版 OTA 點（佔位：目前指向 kopi68，2.0 首版發布時取代）",
-  "size": 4176704
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi20-stable.bin",
+  "sha256": "048f7872c721f8fd65178e4819ccc1c57a8528ed3eab8b0d40f30fec2de899cd",
+  "notes": "小紙 2.0 kopi20 正式版\n本機檢測改名、充電閃電保留、百分比逐格步進。",
+  "size": 4130256
 }
