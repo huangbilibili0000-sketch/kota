@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi23",
+  "version": "2.0.0-rc110-kopi24",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi23.bin",
-  "sha256": "1ed3e35a752f07fe079b3b788b4c9b4d8caeec71fb3b740fb6117e8a6890b0d9",
-  "notes": "小紙 2.0 kopi23 內測版\n發現新版本字級跟當前版本一樣大，鎖屏閃爍縮短。",
-  "size": 4130080
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi24.bin",
+  "sha256": "35ec2f709b2cd083445505070f5168c6fd4894922da669fa9c322d02b78987bb",
+  "notes": "小紙 2.0 kopi24 內測版\n修復鎖屏票根壞掉（下半統計消失），票根完整顯示。",
+  "size": 4130448
 }
