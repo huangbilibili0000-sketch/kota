@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko53",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko53.bin",
+  "version": "2.0.0-rc118-koko54",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko54.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-73/metalio47/kiikoread-metalio47-2.0.0-rc118-koko53.bin",
-  "sha256": "d035902eb916bcc216735e38c810ba528eec557656e51fb912dc65e8bc0fa4f9",
-  "size": 5153200,
+  "source_path": "run-74/metalio47/kiikoread-metalio47-2.0.0-rc118-koko54.bin",
+  "sha256": "540dd7310e9a487fc6bff323a0bb6ba5ff4968944bb9f9c4af9d8d90c90545ab",
+  "size": 5153376,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko53 內測版\n睡眠記錄改名「本機檢測」，該頁可往下滑，尾行完整可見不被導覽切掉。\n（含 koko52 全部內容）",
-  "nonce": "2026-12-17T11:12+08:00"
+  "notes": "2.0 koko54 內測版\n鎖屏閃減半：書封/透明票根改單趟全刷，不再預擦白與盲刷。\n（含 koko53 全部內容）",
+  "nonce": "2026-12-17T11:35+08:00"
 }
