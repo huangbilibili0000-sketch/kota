@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi16",
+  "bin": "Pico-update_2.0.0-rc110-kopi16.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-27/pico/kiikoread-pico-2.0.0-rc110-kopi16.bin",
+  "sha256": "890e721cf52ca5d8fb4f82b0f22d985c8cef3eae1ef2cf4a683080ce71186e23",
+  "size": 4125008,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi16 內測版\n同步同頁、憑證包釋放空間、透明票根邊線加粗、WiFi自動換網修正。",
+  "nonce": "180343f5153a6dcb6b1c06eed5f0c943"
+}
