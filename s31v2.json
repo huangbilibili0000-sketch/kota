@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko52",
+  "version": "2.0.0-rc118-koko53",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko52.bin",
-  "sha256": "0fcfab7143b4ddc2e6c8e6a071b9eee30441b6ba6fa2c34047a6b2e00198b6d0",
-  "notes": "2.0 koko52 內測版\n修同步後重開字體/封面無效、鎖屏喚醒崩潰（階段30）、解鎖重讀記憶卡等待。\n同步與喚醒記錄顯示在設定→睡眠記錄下方。\n（含 koko51 全部內容）",
-  "size": 5152880
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko53.bin",
+  "sha256": "d035902eb916bcc216735e38c810ba528eec557656e51fb912dc65e8bc0fa4f9",
+  "notes": "2.0 koko53 內測版\n睡眠記錄改名「本機檢測」，該頁可往下滑，尾行完整可見不被導覽切掉。\n（含 koko52 全部內容）",
+  "size": 5153200
 }
