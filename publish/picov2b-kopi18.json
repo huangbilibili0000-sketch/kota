@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi18",
+  "bin": "Pico-update_2.0.0-rc110-kopi18.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-29/pico/kiikoread-pico-2.0.0-rc110-kopi18.bin",
+  "sha256": "590b9955dcf76df4d0c57599eadcea86dd9d16f7e17724e04d953a4ebc18672a",
+  "size": 4128656,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi18 內測版\n同步連不上修復、提示字跟書名一樣大、票根細線陰影、電量逐格。",
+  "nonce": "317fac5ad44e24355be73c91b301461a"
+}
