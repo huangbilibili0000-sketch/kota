@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi24",
+  "version": "2.0.0-rc110-kopi25",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi24.bin",
-  "sha256": "35ec2f709b2cd083445505070f5168c6fd4894922da669fa9c322d02b78987bb",
-  "notes": "小紙 2.0 kopi24 內測版\n修復鎖屏票根壞掉（下半統計消失），票根完整顯示。",
-  "size": 4130448
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi25.bin",
+  "sha256": "6d0e3e140a5eaee804e626bb930f526644964fe88fb5c0985188a87d619010fa",
+  "notes": "小紙 2.0 kopi25 內測版\n每10頁清理翻頁加速，票根修復一併包含。",
+  "size": 4130720
 }
