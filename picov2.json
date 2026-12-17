@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi20",
+  "version": "2.0.0-rc110-kopi33",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi20-stable.bin",
-  "sha256": "048f7872c721f8fd65178e4819ccc1c57a8528ed3eab8b0d40f30fec2de899cd",
-  "notes": "小紙 2.0 kopi20 正式版\n本機檢測改名、充電閃電保留、百分比逐格步進。",
-  "size": 4130256
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi33-stable.bin",
+  "sha256": "9394ea7bad0873fd7486b2c20b579f5734a3ee06baf187bb25a3a90f5895afdd",
+  "notes": "小紙 2.0 kopi33 正式版\n鎖屏封面淡入、低殘影恢復、輪廓補字、系統更新用語。",
+  "size": 3446320
 }
