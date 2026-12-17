@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi33",
+  "bin": "Pico-update_2.0.0-rc110-kopi33.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-45/pico/kiikoread-pico-2.0.0-rc110-kopi33.bin",
+  "sha256": "2abad9c18c6cf1bf466b191d157297b07a8aaf828857bce4680f680b6c634d91",
+  "size": 3446320,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi33 內測版\n系統更新頁用語：系統更新、記憶卡更新、更新包。",
+  "nonce": "1381f617b7347794fa8e6a282b298fe0"
+}
