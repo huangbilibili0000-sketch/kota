@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko58",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko58.bin",
+  "version": "2.0.0-rc118-koko59",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko59.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-79/metalio47/kiikoread-metalio47-2.0.0-rc118-koko58.bin",
-  "sha256": "3f359a05a1cebb0897cd16be80b035e71b4c528411e583dcba1b1681af2eafef",
-  "size": 4468624,
+  "source_path": "run-80/metalio47/kiikoread-metalio47-2.0.0-rc118-koko59.bin",
+  "sha256": "4619bd222d858bd28334cc60ec13adb662c185a5ebe3f6abe0acd7551e994fbd",
+  "size": 4468800,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko58 內測版\n更新加記錄：本機檢測顯示上次更新停在哪；下載卡死自動重連。\n長書名換下一行不縮小。\n（含 koko57 全部內容）",
-  "nonce": "2026-12-17T17:31+08:00"
+  "notes": "2.0 koko59 內測版\n下載進度 % 更黑加粗。\n閱讀設定副字同大小，排版設定標籤不截字。\n（含 koko58 全部內容）",
+  "nonce": "2026-12-17T17:56+08:00"
 }
