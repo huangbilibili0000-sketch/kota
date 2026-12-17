@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi25",
+  "version": "2.0.0-rc110-kopi26",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi25.bin",
-  "sha256": "6d0e3e140a5eaee804e626bb930f526644964fe88fb5c0985188a87d619010fa",
-  "notes": "小紙 2.0 kopi25 內測版\n每10頁清理翻頁加速，票根修復一併包含。",
-  "size": 4130720
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi26.bin",
+  "sha256": "23503461921690ac914d71c45bd585ae387d0c1ddc94018260e7e58e0aa18980",
+  "notes": "小紙 2.0 kopi26 內測版\n補字外移記憶卡：請先把 ui-hanzi.bin 放到記憶卡 fonts/ 再更新。",
+  "size": 3443040
 }
