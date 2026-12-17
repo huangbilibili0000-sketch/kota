@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi32",
+  "version": "2.0.0-rc110-kopi33",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi32.bin",
-  "sha256": "d15ca6650a94e81bb12cf0e567da62f891c630ea78c4296d804f606b8a264314",
-  "notes": "小紙 2.0 kopi32 內測版\n入書自動清理殘影：低殘影開時續讀入書整屏校準，不用手動刷新。",
-  "size": 3445456
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi33.bin",
+  "sha256": "2abad9c18c6cf1bf466b191d157297b07a8aaf828857bce4680f680b6c634d91",
+  "notes": "小紙 2.0 kopi33 內測版\n系統更新頁用語：系統更新、記憶卡更新、更新包。",
+  "size": 3446320
 }

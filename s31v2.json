@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko59",
+  "version": "2.0.0-rc118-koko60",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko59.bin",
-  "sha256": "4619bd222d858bd28334cc60ec13adb662c185a5ebe3f6abe0acd7551e994fbd",
-  "notes": "2.0 koko59 內測版\n下載進度 % 更黑加粗。\n閱讀設定副字同大小，排版設定標籤不截字。\n（含 koko58 全部內容）",
-  "size": 4468800
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko60.bin",
+  "sha256": "ff513f2d79811404b836349198f5172f549366ea1d1b8bd7d22712b9c72350df",
+  "notes": "2.0 koko60 內測版\n閱讀設定四卡副字間隔號全形「．」統一。\n（含 koko59 全部內容）",
+  "size": 4468832
 }
