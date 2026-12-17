@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi17",
+  "version": "2.0.0-rc110-kopi18",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi17.bin",
-  "sha256": "9a87f8963201c6b961fb654b8a9586a2192fac6134678bfb5d0090e387b165c6",
-  "notes": "小紙 2.0 kopi17 內測版\n閱讀同步鈕、透明票根灰色粗邊四角連接、閱讀介面墨色加深。",
-  "size": 4127968
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi18.bin",
+  "sha256": "590b9955dcf76df4d0c57599eadcea86dd9d16f7e17724e04d953a4ebc18672a",
+  "notes": "小紙 2.0 kopi18 內測版\n同步連不上修復、提示字跟書名一樣大、票根細線陰影、電量逐格。",
+  "size": 4128656
 }
