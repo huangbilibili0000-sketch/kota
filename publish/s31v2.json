@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko54",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko54.bin",
+  "version": "2.0.0-rc118-koko55",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko55.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-74/metalio47/kiikoread-metalio47-2.0.0-rc118-koko54.bin",
-  "sha256": "540dd7310e9a487fc6bff323a0bb6ba5ff4968944bb9f9c4af9d8d90c90545ab",
-  "size": 5153376,
+  "source_path": "run-75/metalio47/kiikoread-metalio47-2.0.0-rc118-koko55.bin",
+  "sha256": "b08b506e7c7c239fb5f77fa2fbb0f9522fdc84bd93c3fa18eeefecbf57ba2b97",
+  "size": 5153920,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko54 內測版\n鎖屏閃減半：書封/透明票根改單趟全刷，不再預擦白與盲刷。\n（含 koko53 全部內容）",
-  "nonce": "2026-12-17T11:35+08:00"
+  "notes": "2.0 koko55 內測版\n鎖屏充電 % 自己更新：每 5 分鐘取樣電量，不再打開才追格；本機檢測加充電診斷。\n（含 koko54 全部內容）",
+  "nonce": "2026-12-17T12:48+08:00"
 }
