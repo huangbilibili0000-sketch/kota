@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko51",
+  "version": "2.0.0-rc118-koko52",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko51.bin",
-  "sha256": "a5c5a7285787dadbb460a6af2233083e8309ce1ef8a973fdb6be562acddffa8f",
-  "notes": "2.0 koko51 內測版\n閱讀同步鈕：按同步連小紙熱點跳同頁，找不到開自己熱點等小紙同步。\n新增閱讀票根（透明）：票外保留鎖屏前當前頁。\n（含 koko50 全部內容）",
-  "size": 5149648
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko52.bin",
+  "sha256": "0fcfab7143b4ddc2e6c8e6a071b9eee30441b6ba6fa2c34047a6b2e00198b6d0",
+  "notes": "2.0 koko52 內測版\n修同步後重開字體/封面無效、鎖屏喚醒崩潰（階段30）、解鎖重讀記憶卡等待。\n同步與喚醒記錄顯示在設定→睡眠記錄下方。\n（含 koko51 全部內容）",
+  "size": 5152880
 }
