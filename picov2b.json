@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi15",
+  "version": "2.0.0-rc110-kopi16",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi15.bin",
-  "sha256": "7466a78d31af3f0a74ec6b04afce8285cbcf7652d23259e286463a4bf9467a86",
-  "notes": "小紙 2.0 kopi15 內測版\n閱讀票根（透明／書封）兩種，閱讀介面跟系統字體。",
-  "size": 4191072
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi16.bin",
+  "sha256": "890e721cf52ca5d8fb4f82b0f22d985c8cef3eae1ef2cf4a683080ce71186e23",
+  "notes": "小紙 2.0 kopi16 內測版\n同步同頁、憑證包釋放空間、透明票根邊線加粗、WiFi自動換網修正。",
+  "size": 4125008
 }
