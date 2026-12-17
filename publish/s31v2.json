@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko55",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko55.bin",
+  "version": "2.0.0-rc118-koko56",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko56.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-75/metalio47/kiikoread-metalio47-2.0.0-rc118-koko55.bin",
-  "sha256": "b08b506e7c7c239fb5f77fa2fbb0f9522fdc84bd93c3fa18eeefecbf57ba2b97",
-  "size": 5153920,
+  "source_path": "run-77/metalio47/kiikoread-metalio47-2.0.0-rc118-koko56.bin",
+  "sha256": "83c487c51295ac8445aa574b11004ea7b1a51068715af0c1856f57e7afd52ac1",
+  "size": 4464608,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko55 內測版\n鎖屏充電 % 自己更新：每 5 分鐘取樣電量，不再打開才追格；本機檢測加充電診斷。\n（含 koko54 全部內容）",
-  "nonce": "2026-12-17T12:48+08:00"
+  "notes": "2.0 koko56 內測版\n輪廓補字外移記憶卡：更新前先放 fonts/ui-hanzi.ttf（與小紙同檔）。\n刪內嵌補字包，韌體小約 690KB；無卡基本閱讀照常。\n（含 koko55 全部內容）",
+  "nonce": "2026-12-17T16:56+08:00"
 }
