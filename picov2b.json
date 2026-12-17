@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi27",
+  "version": "2.0.0-rc110-kopi28",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi27.bin",
-  "sha256": "699b60ab40b4bf8b3ad8fdf698cb9680a21eb179d386118410fca326b92cdecc",
-  "notes": "小紙 2.0 kopi27 內測版\n輪廓補字：請先把 ui-hanzi.ttf 放到記憶卡 fonts/ 再更新，缺字不再像素。",
-  "size": 3445024
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi28.bin",
+  "sha256": "0bec2d7a5368554c7f8e098840fab71a233576b3a0586c838ee63db03dd4540f",
+  "notes": "小紙 2.0 kopi28 內測版\n鎖屏淡入：按鎖屏不再轉黑再轉白，像解鎖一樣淡出淡入。",
+  "size": 3445088
 }
