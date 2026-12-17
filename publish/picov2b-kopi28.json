@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi28",
+  "bin": "Pico-update_2.0.0-rc110-kopi28.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-40/pico/kiikoread-pico-2.0.0-rc110-kopi28.bin",
+  "sha256": "0bec2d7a5368554c7f8e098840fab71a233576b3a0586c838ee63db03dd4540f",
+  "size": 3445088,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi28 內測版\n鎖屏淡入：按鎖屏不再轉黑再轉白，像解鎖一樣淡出淡入。",
+  "nonce": "cdb3b53c7e6c415ac50359227afd60c9"
+}
