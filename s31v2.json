@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko61",
+  "version": "2.0.0-rc118-koko62",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko61.bin",
-  "sha256": "b3875b3fbda5cf317ff039d5b6ae9487486ab70f49716587bde501e8b79f6555",
-  "notes": "2.0 koko61 內測版\n閱讀線副字間隔號「．」垂直置中，跟其他三卡一樣。\n（含 koko60 全部內容）",
-  "size": 4469216
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko62.bin",
+  "sha256": "bd24ca32265df2ecc18ff4c277e40527ad45bb3a9ecd8d6fe5d0314b74171df3",
+  "notes": "2.0 koko62 內測版\n閱讀設定四卡副字間隔號換「・」全形置中。\n設定刪除記憶卡恢復入口。\n（含 koko61 全部內容）",
+  "size": 4467568
 }
