@@ -65183,10 +65183,10 @@ index 9f39bc0..2c1d86a 100644
  esp_err_t book_chapter_load(size_t i, char **utf8, size_t *len) {
      if (!utf8 || !len) return ESP_ERR_INVALID_ARG;
 diff --git a/main/book/book_ticket.h b/main/book/book_ticket.h
-index 041d292..494822d 100644
+index 041d292..91298d8 100644
 --- a/main/book/book_ticket.h
 +++ b/main/book/book_ticket.h
-@@ -19,7 +19,10 @@ void book_ticket_note_position(const char *path, const book_progress_t *progress
+@@ -19,7 +19,11 @@ void book_ticket_note_position(const char *path, const book_progress_t *progress
                                 const char *chapter, bool saved);
  /// 近 30 天（最早到今天）的实测阅读秒数；时钟无效时返回 false 且清零。
  /// Measured seconds for the last 30 days, oldest to today; false and zeroed without a valid clock.
@@ -65197,6 +65197,7 @@ index 041d292..494822d 100644
 +#endif
  bool book_ticket_draw(uint8_t *fb, bool reader_background);
 +/// kopi15 小紙票根（書封）：票外封面底圖、票面純白。/ Ticket over a cover backdrop (Pico).
++bool book_ticket_draw_cover(uint8_t *fb, bool reader_background);
 diff --git a/main/book/book_ticket_data.inc b/main/book/book_ticket_data.inc
 index 54a2785..bace2f1 100644
 --- a/main/book/book_ticket_data.inc
