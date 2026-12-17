@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi25",
+  "bin": "Pico-update_2.0.0-rc110-kopi25.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-36/pico/kiikoread-pico-2.0.0-rc110-kopi25.bin",
+  "sha256": "6d0e3e140a5eaee804e626bb930f526644964fe88fb5c0985188a87d619010fa",
+  "size": 4130720,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi25 內測版\n每10頁清理翻頁加速，票根修復一併包含。",
+  "nonce": "b2eeee6fb6aedbb52f9e8e4d296ef439"
+}
