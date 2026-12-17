@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi18",
+  "version": "2.0.0-rc110-kopi19",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi18.bin",
-  "sha256": "590b9955dcf76df4d0c57599eadcea86dd9d16f7e17724e04d953a4ebc18672a",
-  "notes": "小紙 2.0 kopi18 內測版\n同步連不上修復、提示字跟書名一樣大、票根細線陰影、電量逐格。",
-  "size": 4128656
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi19.bin",
+  "sha256": "e128a26b1adb99bb6d1f4b2689c0fe00308d0f8ff5b4d466f49193ffe4f8f3d5",
+  "notes": "小紙 2.0 kopi19 內測版\n提示結束殘影修復、充電耗電逐格、睡眠記錄充電檢測。",
+  "size": 4130080
 }

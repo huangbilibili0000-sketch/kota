@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko50",
+  "version": "2.0.0-rc118-koko51",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko50.bin",
-  "sha256": "e3f03e33fc346b6a2804e4a1dd18a59a107dd7a91de2cc0fdb34e51ef500c0c6",
-  "notes": "2.0 koko50 內測版\n系統升級頁版本號後標示正式版／內測版；繁體介面提示字補成繁體與記憶卡。\n（含 koko48 全部內容）",
-  "size": 5145632
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko51.bin",
+  "sha256": "a5c5a7285787dadbb460a6af2233083e8309ce1ef8a973fdb6be562acddffa8f",
+  "notes": "2.0 koko51 內測版\n閱讀同步鈕：按同步連小紙熱點跳同頁，找不到開自己熱點等小紙同步。\n新增閱讀票根（透明）：票外保留鎖屏前當前頁。\n（含 koko50 全部內容）",
+  "size": 5149648
 }
