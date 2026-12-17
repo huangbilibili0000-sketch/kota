@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi21",
+  "version": "2.0.0-rc110-kopi22",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi21.bin",
-  "sha256": "e768a1f96d885c03acf8a463c8c2b1591960fbae0382b2c07523e490399a9e0f",
-  "notes": "小紙 2.0 kopi21 內測版\n鎖屏最終圖差分、解鎖差分恢復，不再大閃。",
-  "size": 4129728
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi22.bin",
+  "sha256": "49e84d90300f6b5dcc6e64090e6ed06182ca5f3eb1e9c727c60e82657a9529b7",
+  "notes": "小紙 2.0 kopi22 內測版\n解鎖後第一次按鎖屏就生效，票區擦白差分不再大閃。",
+  "size": 4129648
 }
