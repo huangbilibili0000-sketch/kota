@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi51",
+  "bin": "Pico-update_2.0.0-rc110-kopi51.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-67/pico/kiikoread-pico-2.0.0-rc110-kopi51.bin",
+  "sha256": "83b557c84a8f0ffcd8959309ee6057ff7b56761270f1b308d36d0633d48a7b9e",
+  "size": 3549104,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi51 內測版\nReadest 入口、WiFi、熱點、開關機崩潰檢查修正。",
+  "nonce": "1ddd860fe6780d694ae4a9ff9f76f717"
+}
