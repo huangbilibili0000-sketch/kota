@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi39",
+  "bin": "Pico-update_2.0.0-rc110-kopi39.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-51/pico/kiikoread-pico-2.0.0-rc110-kopi39.bin",
+  "sha256": "e83afcde770477dc5ee5060db42081c4c4e5a52fcddf6263e1a1dda5c3c09249",
+  "size": 3447168,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi39 內測版\n設定分組收合，點標題展開收起。",
+  "nonce": "kopi39-20261218-a1"
+}
