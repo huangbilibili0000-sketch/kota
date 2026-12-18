@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko76",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko76.bin",
+  "version": "2.0.0-rc118-koko77",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko77.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-101/metalio47/kiikoread-metalio47-2.0.0-rc118-koko76.bin",
-  "sha256": "21ebe1955c17588c14e1a9a96436c1c681a47283712434fd225be2c04a6509dd",
-  "size": 4472432,
+  "source_path": "run-102/metalio47/kiikoread-metalio47-2.0.0-rc118-koko77.bin",
+  "sha256": "675bf28e429e54fda25a8947b91fa21fcd2eadd2ce468adbdd7028f78042112c",
+  "size": 4473296,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko76 內測版\nOTA 100% 後顯示寫入中，完成倒數 3 秒自動重開。\n（含 koko75 全部內容）",
-  "nonce": "2026-12-18T12:24+08:00"
+  "notes": "2.0 koko77 內測版\nOTA 校驗/寫入防凍結：麵包屑細分、寫入切片放大、60 秒看門狗自動重開。\n（含 koko76 全部內容）",
+  "nonce": "2026-12-18T12:48+08:00"
 }
