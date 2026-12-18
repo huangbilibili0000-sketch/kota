@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko87",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko87.bin",
+  "version": "2.0.0-rc118-koko88",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko88.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-116/metalio47/kiikoread-metalio47-2.0.0-rc118-koko87.bin",
-  "sha256": "a1abc9d1f40cdfc701d3ee6862ade11bf1ead982457d9e9f62e347d97caf2136",
-  "size": 4579056,
+  "source_path": "run-120/metalio47/kiikoread-metalio47-2.0.0-rc118-koko88.bin",
+  "sha256": "e68e1b46de21a1ada8c71148dfbc530e5983523307b867ca1d8967b654be10ab",
+  "size": 4580448,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko87 內測版\nWiFi 掃描恢復（殘留連線/記憶體自癒、自動重掃、失敗診斷碼）；OTA 記憶體門檻修正。\n（含 koko86 全部內容）",
-  "nonce": "2026-12-18T22:45+08:00"
+  "notes": "2.0 koko88 內測版\nWiFi 掃描與熱點深查修復（BLE 不再判死、殘留重建、診斷記錄）。\n（含 koko87 全部內容）",
+  "nonce": "2026-12-18T23:24+08:00"
 }
