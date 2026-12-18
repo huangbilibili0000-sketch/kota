@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi35",
+  "bin": "Pico-update_2.0.0-rc110-kopi35.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-47/pico/kiikoread-pico-2.0.0-rc110-kopi35.bin",
+  "sha256": "6b55db084892768566ba327c39e2f7f1eaacc884a609f9f4e3eab6b493c00ea4",
+  "size": 3446528,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi35 內測版\n充電方向判讀統一，充電逐格上升。",
+  "nonce": "6b27aaf3cb45fee378a16916ab41e7c7"
+}
