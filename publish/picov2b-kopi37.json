@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi37",
+  "bin": "Pico-update_2.0.0-rc110-kopi37.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-49/pico/kiikoread-pico-2.0.0-rc110-kopi37.bin",
+  "sha256": "19ca220e907c55d9f3f6372bb4ed733113435548bd78114cd7bb2d827785be35",
+  "size": 3447088,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi37 內測版\n底欄灰斑殘影修復，淡入無黑條。",
+  "nonce": "de32a0d1369bd9cb3fee5985a4e4c940"
+}
