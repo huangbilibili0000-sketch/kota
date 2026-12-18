@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi44",
+  "bin": "Pico-update_2.0.0-rc110-kopi44.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-56/pico/kiikoread-pico-2.0.0-rc110-kopi44.bin",
+  "sha256": "ec421522265881b8ddcc095b547c0b2df0c9f14303c867ac460ee456eff5ba35",
+  "size": 3493312,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi44 內測版\n票根肉球＋閱讀票根，開機 Logo 停 2 秒直接淡出。",
+  "nonce": "7882ab6b5e9dd53155e2462fe37ce8b5"
+}
