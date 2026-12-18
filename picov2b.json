@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi35",
+  "version": "2.0.0-rc110-kopi36",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi35.bin",
-  "sha256": "6b55db084892768566ba327c39e2f7f1eaacc884a609f9f4e3eab6b493c00ea4",
-  "notes": "小紙 2.0 kopi35 內測版\n充電方向判讀統一，充電逐格上升。",
-  "size": 3446528
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi36.bin",
+  "sha256": "bcd6d65b57fefbe5aa9dd1de618ebbf1f409a8942ce9eb229667685bf8d8a7a7",
+  "notes": "小紙 2.0 kopi36 內測版\n解鎖底欄淡入、未充電不上升、OTA下載加速。",
+  "size": 3446976
 }
