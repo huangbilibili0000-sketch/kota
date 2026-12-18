@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko89",
+  "version": "2.0.0-rc118-koko90",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko89.bin",
-  "sha256": "ece5aa90909b4855fc72dfd0f7b1fb06f612bb7a894fde4137ae61546ff8a4e7",
-  "notes": "2.0 koko89 內測版\nWiFi 啟動記憶體根本修復（Readest 書單移外部記憶體，掃描/熱點/連線恢復）。",
-  "size": 4580816
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko90.bin",
+  "sha256": "0f681e554774a5f459525649ff679f109f3dd5d9c7d3bae2a016604de9a4a359",
+  "notes": "2.0 koko90 內測版\nReadest 載入書庫失敗診斷與自動重試（失敗帶階段/HTTP/heap，請求前清快取騰記憶體給 TLS）。",
+  "size": 4581952
 }
