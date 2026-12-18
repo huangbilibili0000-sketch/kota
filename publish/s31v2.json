@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko85",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko85.bin",
+  "version": "2.0.0-rc118-koko86",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko86.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-112/metalio47/kiikoread-metalio47-2.0.0-rc118-koko85.bin",
-  "sha256": "024681261f7f291b7fde9ded906488885b4aa62c0b341aa6aa643f1f9de59993",
-  "size": 4575776,
+  "source_path": "run-113/metalio47/kiikoread-metalio47-2.0.0-rc118-koko86.bin",
+  "sha256": "39eca4938e661bff3bb96c275daeef4d72e2842f755de57bcba574b525e0ab45",
+  "size": 4577408,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko85 內測版\nReadest 修正：九百多本分頁可一直翻、作者顯示、下載重導向與簽名網址修正。\n（含 koko84 全部內容）",
-  "nonce": "2026-12-18T21:44+08:00"
+  "notes": "2.0 koko86 內測版\nOTA 並行寫入加速；Readest 下載與書庫入口重開修正。\n（含 koko85 全部內容）",
+  "nonce": "2026-12-18T22:09+08:00"
 }
