@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi45",
+  "version": "2.0.0-rc110-kopi46",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi45.bin",
-  "sha256": "ec39baf1e8be5f3b43ef71d7e05582c088ad77eb2d64ffbed9e7aecb3403b0c7",
-  "notes": "小紙 2.0 kopi45 內測版\n票根文字 Logo 改小靠左上、首頁卡圓角、開機/關機 Logo。",
-  "size": 3537504
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi46.bin",
+  "sha256": "923358839daeb80a383e2c690b4d2c696257afde62d2245dffb03ccaf155c579",
+  "notes": "小紙 2.0 kopi46 內測版\n票根標題改回文字，閱讀票根靠左，橫線補回。",
+  "size": 3535200
 }
