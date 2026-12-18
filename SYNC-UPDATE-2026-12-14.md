@@ -140,3 +140,6 @@ OTA 完成倒數重開（使用者實機 koko74→75：進度 0→67→100 跳�
 
 ### koko77（Muse，2026-12-18，run-102，內測）
 OTA 校驗/寫入階段凍結（使用者實機 koko75 下載 koko76 到 100% 凍結、時鐘停走；麵包屑停校驗、heap 50K/30K 不低，舊麵包屑一筆涵蓋 SHA 收尾＋整包寫入＋esp_ota_end 三段分不出卡點）：麵包屑細分新增「寫入」（每 10% 一筆含已寫比例）與「寫入收尾」階段，舊值不變，本機檢測同步顯示；寫入切片 1K 改 4K、每 64K 延遲 5ms 讓出（鎖取放降約 4 倍、延遲降約 60 倍），整包改 256K 切片迴圈段間更新心跳/麵包屑；校驗前啟動獨立 esp_timer 心跳看門狗，心跳停滯 60 秒自動重開（啟動槽未切換、當前版本不變、麵包屑保留停點），下載階段不啟動不誤觸慢速網路。確切互等點未實機證實。bin 4,473,296 B，SHA256 675bf28e429e54fda25a8947b91fa21fcd2eadd2ce468adbdd7028f78042112c，上 s31v2.json。正式版維持 koko75。下一號 koko78。
+
+### koko77 正式版（Muse，2026-12-18，run-103，正式）
+使用者授權發布正式版。同號 stable（只差 KOKO_OTA_CHANNEL_STABLE=1，patch commit 6996622）bin 4,473,312 B，SHA256 6d4d455a783233be1cfc64319fc798174faf7b9af36f6c2ddde61d37e7ae4ba4，上 s31v2-stable.json 取代 koko75；內測維持 koko77（run-102）。src2/PATCH.txt 現為 v2-koko77-stable.patch。下一號 koko78。

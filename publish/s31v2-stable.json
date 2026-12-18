@@ -1,17 +1,17 @@
 {
   "manifest": "s31v2-stable.json",
-  "version": "2.0.0-rc118-koko75",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko75-stable.bin",
+  "version": "2.0.0-rc118-koko77",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko77-stable.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-100/metalio47/kiikoread-metalio47-2.0.0-rc118-koko75.bin",
-  "sha256": "c39c57968a5d23ee64c43f5fd9aa9ca8bd095fcbc3f435fac8465a9a1a1ee83c",
-  "size": 4472224,
+  "source_path": "run-103/metalio47/kiikoread-metalio47-2.0.0-rc118-koko77.bin",
+  "sha256": "6d4d455a783233be1cfc64319fc798174faf7b9af36f6c2ddde61d37e7ae4ba4",
+  "size": 4473312,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko75 正式版\n設定摺疊、淡入淡出、OTA 整包下載防當機。\n（含 koko74 全部內容）",
+  "notes": "2.0 koko77 正式版\nOTA 校驗/寫入防凍結：麵包屑細分、寫入切片放大、60 秒看門狗自動重開。\n（含 koko76 全部內容）",
   "stable_approved": true,
-  "nonce": "koko75-stable-20261218-a1"
+  "nonce": "koko77-stable-20261218-a1"
 }
