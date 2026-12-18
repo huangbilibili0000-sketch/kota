@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko86",
+  "version": "2.0.0-rc118-koko87",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko86.bin",
-  "sha256": "39eca4938e661bff3bb96c275daeef4d72e2842f755de57bcba574b525e0ab45",
-  "notes": "2.0 koko86 內測版\nOTA 並行寫入加速；Readest 下載與書庫入口重開修正。\n（含 koko85 全部內容）",
-  "size": 4577408
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko87.bin",
+  "sha256": "a1abc9d1f40cdfc701d3ee6862ade11bf1ead982457d9e9f62e347d97caf2136",
+  "notes": "2.0 koko87 內測版\nWiFi 掃描恢復（殘留連線/記憶體自癒、自動重掃、失敗診斷碼）；OTA 記憶體門檻修正。\n（含 koko86 全部內容）",
+  "size": 4579056
 }
