@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko89",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko89.bin",
+  "version": "2.0.0-rc118-koko90",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko90.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-121/metalio47/kiikoread-metalio47-2.0.0-rc118-koko89.bin",
-  "sha256": "ece5aa90909b4855fc72dfd0f7b1fb06f612bb7a894fde4137ae61546ff8a4e7",
-  "size": 4580816,
+  "source_path": "run-122/metalio47/kiikoread-metalio47-2.0.0-rc118-koko90.bin",
+  "sha256": "0f681e554774a5f459525649ff679f109f3dd5d9c7d3bae2a016604de9a4a359",
+  "size": 4581952,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko89 內測版\nWiFi 啟動記憶體根本修復（Readest 書單移外部記憶體，掃描/熱點/連線恢復）。",
-  "nonce": "2026-12-18T23:53+08:00"
+  "notes": "2.0 koko90 內測版\nReadest 載入書庫失敗診斷與自動重試（失敗帶階段/HTTP/heap，請求前清快取騰記憶體給 TLS）。",
+  "nonce": "2026-12-19T00:16+08:00"
 }
