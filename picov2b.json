@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi49",
+  "version": "2.0.0-rc110-kopi50",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi49.bin",
-  "sha256": "4330d4cfb0660e674cf3d41bc071c9b0577ccf244e2bdfd4d81e36b0ea23575f",
-  "notes": "小紙 2.0 kopi49 內測版\nReadest 書庫入口崩潰修正。",
-  "size": 3548624
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi50.bin",
+  "sha256": "d0675fc915043c93ab102eaa3c70c959ce45b868d869ddce0dfc5fca15d85a40",
+  "notes": "小紙 2.0 kopi50 內測版\nWiFi 掃描連線修正。",
+  "size": 3549024
 }
