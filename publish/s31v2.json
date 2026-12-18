@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko84",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko84.bin",
+  "version": "2.0.0-rc118-koko85",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko85.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-111/metalio47/kiikoread-metalio47-2.0.0-rc118-koko84.bin",
-  "sha256": "1f8f93e2a6840e0ca8ae5b3bcbdb5dd9482dc810780ea82e942a271f730492a1",
-  "size": 4572992,
+  "source_path": "run-112/metalio47/kiikoread-metalio47-2.0.0-rc118-koko85.bin",
+  "sha256": "024681261f7f291b7fde9ded906488885b4aa62c0b341aa6aa643f1f9de59993",
+  "size": 4575776,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko84 內測版\nReadest 書庫上線：掃碼登入、書庫列表/搜尋、下載 EPUB 進書架。\n（含 koko83 全部內容）",
-  "nonce": "2026-12-18T21:21+08:00"
+  "notes": "2.0 koko85 內測版\nReadest 修正：九百多本分頁可一直翻、作者顯示、下載重導向與簽名網址修正。\n（含 koko84 全部內容）",
+  "nonce": "2026-12-18T21:44+08:00"
 }
