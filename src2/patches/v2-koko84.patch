@@ -53512,7 +53512,7 @@ index 25c09ce..4df2e3c 100644
          framebuffer, y, "源极 VLDO", sy7636a_vldo_name(sy->vldo), "面板 VCOM", aux
 diff --git a/main/apps/app_readest.c b/main/apps/app_readest.c
 new file mode 100644
-index 0000000..82d8695
+index 0000000..2b45078
 --- /dev/null
 +++ b/main/apps/app_readest.c
 @@ -0,0 +1,798 @@
@@ -53590,7 +53590,6 @@ index 0000000..82d8695
 +static ui_text_edit_t s_search_edit;
 +static int s_download_index = -1;
 +static size_t s_dl_done, s_dl_total;
-+static bool s_owned_network;
 +
 +static void lock(void) { if (s_lock) xSemaphoreTake(s_lock, portMAX_DELAY); }
 +static void unlock(void) { if (s_lock) xSemaphoreGive(s_lock); }
@@ -53685,7 +53684,6 @@ index 0000000..82d8695
 +        read_pico_transfer_stop();
 +        read_pico_transfer_cfg_t cfg = {.mode = READ_PICO_TRANSFER_MODE_STA,
 +                                        .network_only = true};
-+        s_owned_network = true;
 +        if (read_pico_transfer_start(&cfg) != ESP_OK) {
 +            set_state(RS_ERROR, "WiFi 连接失败，请重试");
 +            return false;
@@ -54180,7 +54178,9 @@ index 0000000..82d8695
 +    else start_job(JOB_LOGIN);
 +}
 +
-+static void on_exit(app_ctx_t *ctx) {
++// 函式名不可叫 on_exit：newlib stdlib.h 已宣告 int on_exit(void (*)(int, void *), void *)，
++// 同名 static 定義型別衝突，CI run-110 編譯失敗（其他頁面也都避開此名）。
++static void readest_exit(app_ctx_t *ctx) {
 +    (void)ctx;
 +    s_cancel = true;
 +    ui_keyboard_end();
@@ -54310,7 +54310,7 @@ index 0000000..82d8695
 +    .persistent_navigation = true, .white_child_transition = true,
 +    .navigation_enabled = nav_enabled, .navigation_visible = nav_visible,
 +    .menu_handle_enabled = menu_off,
-+    .on_enter = on_enter, .on_exit = on_exit,
++    .on_enter = on_enter, .on_exit = readest_exit,
 +    .render = render, .on_gesture = on_gesture, .on_tick = on_tick,
 +};
 +#endif
@@ -70252,10 +70252,10 @@ index 0000000..525060c
 +print("koko84 hant prompt guard OK")
 diff --git a/tools/koko84_readest_host_test.py b/tools/koko84_readest_host_test.py
 new file mode 100644
-index 0000000..4fd5c90
+index 0000000..2fe3186
 --- /dev/null
 +++ b/tools/koko84_readest_host_test.py
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,30 @@
 +#!/usr/bin/env python3
 +# koko84 守門：Readest 第一批（掃碼登入/書庫/下載），進度同步不做、同步鈕不動。
 +import pathlib, sys
@@ -70281,6 +70281,9 @@ index 0000000..4fd5c90
 +chk('"apps/app_readest.c"' in rd("main/CMakeLists.txt"), "cmake builds readest")
 +# 負向：舊殼提示不得回來
 +chk("尚未支持" not in h and "尚未支持" not in r, "negative: shell prompt gone")
++# 負向：函式名 on_exit 與 newlib stdlib.h 宣告衝突（CI run-110 編譯失敗），不得回來
++chk("static void on_exit(" not in r and ".on_exit = readest_exit" in r, "negative: on_exit name collision")
++chk("s_owned_network" not in r, "negative: dead set-but-unused variable")
 +if fails: print("FAIL", fails); sys.exit(1)
 +print("koko84 readest guard OK")
 diff --git a/tools/liquid_shelf_style_host_test.py b/tools/liquid_shelf_style_host_test.py
