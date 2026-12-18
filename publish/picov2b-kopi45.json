@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi45",
+  "bin": "Pico-update_2.0.0-rc110-kopi45.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-59/pico/kiikoread-pico-2.0.0-rc110-kopi45.bin",
+  "sha256": "ec39baf1e8be5f3b43ef71d7e05582c088ad77eb2d64ffbed9e7aecb3403b0c7",
+  "size": 3537504,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi45 內測版\n票根文字 Logo 改小靠左上、首頁卡圓角、開機/關機 Logo。",
+  "nonce": "4fcb8c4c01acafebfca30c3722b02793"
+}
