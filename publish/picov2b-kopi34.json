@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi34",
+  "bin": "Pico-update_2.0.0-rc110-kopi34.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-46/pico/kiikoread-pico-2.0.0-rc110-kopi34.bin",
+  "sha256": "21d02ce45c82d2ca61261c6a659f70a3e33be1f5849ce470b2be37e353c12294",
+  "size": 3446416,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi34 內測版\n網路連線與時間、更新與恢復、本機檢測上移。",
+  "nonce": "887303a1a748a635822a2c13aeafcbf0"
+}
