@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko83",
+  "version": "2.0.0-rc118-koko84",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko83.bin",
-  "sha256": "227469a6449d90089fdfb1c37f26d0b3f99aba63708ff24eccb4ec144006c206",
-  "notes": "2.0 koko83 內測版\n傳輸頁補回 Readest 書庫入口（照 102/小紙）；後端未移植，點擊提示尚未支援。\n（含 koko82 全部內容）",
-  "size": 4559776
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko84.bin",
+  "sha256": "1f8f93e2a6840e0ca8ae5b3bcbdb5dd9482dc810780ea82e942a271f730492a1",
+  "notes": "2.0 koko84 內測版\nReadest 書庫上線：掃碼登入、書庫列表/搜尋、下載 EPUB 進書架。\n（含 koko83 全部內容）",
+  "size": 4572992
 }
