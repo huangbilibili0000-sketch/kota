@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi40",
+  "version": "2.0.0-rc110-kopi41",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi40.bin",
-  "sha256": "2b7b8360903f730dfb06a883ddaa53dd905ee7a29fc0483a54900cc234ecba89",
-  "notes": "小紙 2.0 kopi40 內測版\n本機檢測拉出分組，放在更新與恢復下方。",
-  "size": 3447392
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi41.bin",
+  "sha256": "82fb654bd8e1b89411e31cdee9bc7f6f73605b1266d5c49c3b9dcb6d926f2319",
+  "notes": "小紙 2.0 kopi41 內測版\n設定分組固定錨點不跑位，本機檢測波形圖示。",
+  "size": 3447760
 }
