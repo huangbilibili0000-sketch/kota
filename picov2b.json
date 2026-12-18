@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi36",
+  "version": "2.0.0-rc110-kopi37",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi36.bin",
-  "sha256": "bcd6d65b57fefbe5aa9dd1de618ebbf1f409a8942ce9eb229667685bf8d8a7a7",
-  "notes": "小紙 2.0 kopi36 內測版\n解鎖底欄淡入、未充電不上升、OTA下載加速。",
-  "size": 3446976
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi37.bin",
+  "sha256": "19ca220e907c55d9f3f6372bb4ed733113435548bd78114cd7bb2d827785be35",
+  "notes": "小紙 2.0 kopi37 內測版\n底欄灰斑殘影修復，淡入無黑條。",
+  "size": 3447088
 }
