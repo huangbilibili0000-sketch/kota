@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko79",
+  "version": "2.0.0-rc118-koko80",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko79.bin",
-  "sha256": "b75da025677d926272d228864f381871c656e9b2d52142439c2b19d81e125805",
-  "notes": "2.0 koko79 內測版\n票根標題刪 kiikoread、閱左邊加線條肉球；開機 Logo 停 2 秒直接淡出首頁不閃。\n（含 koko78 全部內容）",
-  "size": 4517584
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko80.bin",
+  "sha256": "6a389ade98b3697c05fa649a625a74aa2d503e8f57a2bf209dd2ab9527ea18f5",
+  "notes": "2.0 koko80 內測版\nOTA 邊下載邊安裝，100% 後約 2-3 秒重開；票根標題改 READING TICKET logo 圖。\n（含 koko79 全部內容）",
+  "size": 4522400
 }
