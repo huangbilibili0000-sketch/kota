@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi50",
+  "bin": "Pico-update_2.0.0-rc110-kopi50.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-66/pico/kiikoread-pico-2.0.0-rc110-kopi50.bin",
+  "sha256": "d0675fc915043c93ab102eaa3c70c959ce45b868d869ddce0dfc5fca15d85a40",
+  "size": 3549024,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi50 內測版\nWiFi 掃描連線修正。",
+  "nonce": "61f9d71f01f5d9d727d771b47c999dce"
+}
