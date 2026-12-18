@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko68",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko68.bin",
+  "version": "2.0.0-rc118-koko69",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko69.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-92/metalio47/kiikoread-metalio47-2.0.0-rc118-koko68.bin",
-  "sha256": "59ac788cbf7ec97e51d8018bfce956055abf69a5e22f08e3e78b5ab5beca7b62",
-  "size": 4470464,
+  "source_path": "run-93/metalio47/kiikoread-metalio47-2.0.0-rc118-koko69.bin",
+  "sha256": "cde9d7b5a8456639c2948bf7d75a10676930eca2ccf43469a25168822f4f1a66",
+  "size": 4470304,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko68 內測版\n檢查更新不再被記憶體誤擋、底欄灰斑清理。\n（含 koko67 全部內容）",
-  "nonce": "2026-12-18T09:55+08:00"
+  "notes": "2.0 koko69 內測版\n分頁淡入加速、底欄恢復無殘影刷新。\n（含 koko68 全部內容）",
+  "nonce": "2026-12-18T10:12+08:00"
 }
