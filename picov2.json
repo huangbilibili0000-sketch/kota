@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi38",
+  "version": "2.0.0-rc110-kopi41",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi38-stable.bin",
-  "sha256": "7ba9b1113c290a08b63eb6369ed4eaadb7f61efd7ae1a9bf4618b9dc67b0237e",
-  "notes": "小紙 2.0 kopi38 正式版\n底欄波形恢復、充電判讀、OTA 加速。",
-  "size": 3446768
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi41-stable.bin",
+  "sha256": "a940cc20a96f726dcabbf5d2f032b7de0aef4171f7caa79a9a0cf2a9beb2ffe1",
+  "notes": "小紙 2.0 kopi41 正式版\n設定分組固定錨點不跑位，本機檢測波形圖示。",
+  "size": 3447760
 }
