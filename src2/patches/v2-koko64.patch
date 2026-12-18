@@ -43718,7 +43718,7 @@ index ad79a16..c8370fb 100644
 +  "补字包：轮廓已载入": "Supplement pack: outline loaded"
  }
 diff --git a/components/kiiko_locale/ui_locale.c b/components/kiiko_locale/ui_locale.c
-index 286cf74..7648b9c 100644
+index 286cf74..fa721ba 100644
 --- a/components/kiiko_locale/ui_locale.c
 +++ b/components/kiiko_locale/ui_locale.c
 @@ -1,34 +1,206 @@
@@ -43809,7 +43809,7 @@ index 286cf74..7648b9c 100644
 +    {"\xe5\x8d\x87\xe7\xba\xa7\xe5\x8c\x85","\xe6\x9b\xb4\xe6\x96\xb0\xe5\x8c\x85"}, // 升级包→更新包
 +    {"\xe5\x8d\x87\xe7\xba\xa7\xe6\x9c\x9f\xe9\x97\xb4","\xe6\x9b\xb4\xe6\x96\xb0\xe6\x9c\x9f\xe9\x96\x93"}, // 升级期间→更新期間
 +    {"\xe7\xa1\xae\xe8\xae\xa4\xe5\x8d\x87\xe7\xba\xa7","\xe7\xa2\xba\xe8\xaa\x8d\xe6\x9b\xb4\xe6\x96\xb0"}, // 确认升级→確認更新
-+    {"\xe5\x8d\x87\xe7\xba\xa7\xe5\x92\x8c\xe6\x81\xa2\xe5\xa4\x8d","\xe6\x9b\xb4\xe6\x96\xb0\xe5\x92\x8c\xe6\x81\xa2\xe5\xbe\xa9"}, // 升级和恢复→更新和恢復
++    {"\xe5\x8d\x87\xe7\xba\xa7\xe5\x92\x8c\xe6\x81\xa2\xe5\xa4\x8d","\xe6\x9b\xb4\xe6\x96\xb0\xe8\x88\x87\xe6\x81\xa2\xe5\xbe\xa9"}, // 升级和恢复→更新與恢復（koko64）
 +    {"\xe5\xbc\x80\xe5\xa7\x8b\xe5\x8d\x87\xe7\xba\xa7","\xe9\x96\x8b\xe5\xa7\x8b\xe6\x9b\xb4\xe6\x96\xb0"}, // 开始升级→開始更新
 +    {"\xe5\x92\x8c\xe5\x8d\x87\xe7\xba\xa7","\xe5\x92\x8c\xe6\x9b\xb4\xe6\x96\xb0"}, // 和升级→和更新
 +    {"TF \xe5\x8d\xa1","\xe8\xa8\x98\xe6\x86\xb6\xe5\x8d\xa1"},
@@ -48435,7 +48435,7 @@ index ce5cb29..7934a64 100644
      if(restore){s_area=control_feedback_area(s_pressed);return APP_REDRAW_AREA;}return APP_REDRAW_NONE;
  }
 diff --git a/main/apps/app_device_settings.c b/main/apps/app_device_settings.c
-index 989e48e..cfc2dd0 100644
+index 989e48e..02949e1 100644
 --- a/main/apps/app_device_settings.c
 +++ b/main/apps/app_device_settings.c
 @@ -46,6 +46,7 @@
@@ -48774,7 +48774,7 @@ index 989e48e..cfc2dd0 100644
 +static const int s_row_map_wireless[]={0,1,3};
 +static const int s_row_map_display[]={0,4,5,6,7,8};  // koko64：主頁刷新模式列已刪，已存模式值保留。
 +static const int s_row_map_personal[]={2,3,5};
-+static const int s_row_map_maintenance[]={0,2,6,4,5};
++static const int s_row_map_maintenance[]={0,6,2,4,5}  // koko64：本機檢測移到系統更新下方;
 +#define SETTINGS_WIRELESS_ROWS 3
 +#define SETTINGS_DISPLAY_ROWS 6
  #else
@@ -62244,7 +62244,7 @@ index 0000000..76788a0
 +print("koko56 outline supplement host test: PASS")
 diff --git a/tools/koko57_tw_wording_host_test.py b/tools/koko57_tw_wording_host_test.py
 new file mode 100644
-index 0000000..8d1ff9a
+index 0000000..6fc4bca
 --- /dev/null
 +++ b/tools/koko57_tw_wording_host_test.py
 @@ -0,0 +1,149 @@
@@ -62277,7 +62277,7 @@ index 0000000..8d1ff9a
 +    "升级包放在 TF 卡根目录": "更新包放在記憶卡根目錄",
 +    "把官网升级包放入 TF 卡根目录": "把官網更新包放入記憶卡根目錄",
 +    "安装 TF 卡升级包": "安裝記憶卡更新包",
-+    "升级和恢复": "更新和恢復",
++    "升级和恢复": "更新與恢復",
 +    "操作后重新计时，传输和升级期间暂停": "操作後重新計時，傳輸和更新期間暫停",
 +    "无法开始升级，请退出传书后重试": "無法開始更新，請退出傳書後重試",
 +    # koko63：記憶卡恢復手動入口刪除，其提示字串一併移除，不再盤點。
@@ -62803,7 +62803,7 @@ index 0000000..e4d3991
 +print("PASS: koko63 間隔號兩路徑置中（補字/內建同公式，含舊沉底負控制）")
 diff --git a/tools/koko62_subtitle_dot_char_host_test.py b/tools/koko62_subtitle_dot_char_host_test.py
 new file mode 100644
-index 0000000..a697506
+index 0000000..2b6d5eb
 --- /dev/null
 +++ b/tools/koko62_subtitle_dot_char_host_test.py
 @@ -0,0 +1,124 @@
@@ -62921,7 +62921,7 @@ index 0000000..a697506
 +# koko63 追加：刪除設定「記憶體卡恢復」手動入口（使用者 2026-12-18）。
 +# 只刪入口列與其頁面/觸控；底層 app_sd_recovery 與自動恢復保留。
 +settings = read("main/apps/app_device_settings.c")
-+assert "s_row_map_maintenance[]={0,2,6,4,5}" in settings, "維護列對照表不含記憶卡恢復(1)"
++assert "s_row_map_maintenance[]={0,6,2,4,5}" in settings, "維護列對照表不含記憶卡恢復(1)"
 +assert settings.count("#define SETTINGS_MAINTENANCE_ROWS 5") == 2, "維護列數 5（無名/小紙）"
 +assert "SETTINGS_SD_RECOVERY" not in settings, "手動恢復頁已移除"
 +assert "sd_recovery_gesture" not in settings and "s_sd_notice" not in settings
@@ -62968,10 +62968,10 @@ index 0000000..e6ab863
 +print("PASS: koko63 範補入子集四卡同路徑＋工具列/提示 GL16 差分淡入淡出")
 diff --git a/tools/koko64_ota_heap_host_test.py b/tools/koko64_ota_heap_host_test.py
 new file mode 100644
-index 0000000..d9de92d
+index 0000000..924ce4b
 --- /dev/null
 +++ b/tools/koko64_ota_heap_host_test.py
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,43 @@
 +#!/usr/bin/env python3
 +# koko64 守門：OTA 下載卡死（麵包屑 50% heap44K/30K、70% 45K/30K）
 +# + 設定分組「網路連線與時間」。
@@ -63011,7 +63011,10 @@ index 0000000..d9de92d
 +loop=(ROOT/"main/app/app_loop.c").read_text()
 +assert loop.count("display_request_fade_refresh();")==4, "解鎖四路徑淡入"
 +assert "anti_fade_due" in loop and loop.count("display_request_full_refresh();")>=5, "anti-fade 保留 GC16"
-+print("PASS: koko64 OTA heap＋改名＋刪刷新列＋鎖屏解鎖淡入淡出")
++assert "s_row_map_maintenance[]={0,6,2,4,5}" in app, "本機檢測第二列"
++assert "s_row_map_maintenance[]={0,2,6,4,5}" not in app, "舊順序負控制"
++assert "更新與恢復" in loc, "分組更新與恢復"
++print("PASS: koko64 OTA heap＋改名＋刪刷新列＋淡入淡出＋分組與列序")
 diff --git a/tools/liquid_shelf_style_host_test.py b/tools/liquid_shelf_style_host_test.py
 index 51de034..ca170fd 100644
 --- a/tools/liquid_shelf_style_host_test.py
