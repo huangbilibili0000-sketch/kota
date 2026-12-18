@@ -155,3 +155,5 @@ OTA 邊下載邊串流安裝（表頭驗證後開寫、RAM 整包備援、看門
 比照小紙五項：票根 logo 下面線條取消（透明＋書封都修）；首頁目前閱讀框角圓弧 0 改 26 同檔案頁；開機 Logo 完全沒出現查修（冷開機 POWERON 舊邏輯電源鍵未採樣到時保留鎖圖跳過 Logo，改冷開機一律顯示 iMao Logo、進首幀前重設計時停滿 2 秒淡出，確切採樣失敗點未實機證實）；已關機畫面放 iMao logo、文字「已關機／長按電源鍵開機」放 logo 下方（拿掉 kiikoread）；票根 logo 小 0.5 倍 180x63 放左邊紅框位置。bin 4,560,992 B，SHA256 601e472950aa24946b2a7b8ceeb7b0ff81e4e224e8afe5bfc2d33eb56315cace，上 s31v2.json。正式版維持 koko77。實機待驗。下一號 koko82，koko1–81 不重用。
 ### koko82（Muse，2026-12-18，run-108，內測）
 長按電源鍵開機後再跳滑動關機選單修掉（開機長按排隊成 KEY_LONG、忽略窗在 Logo 停留前起算進首頁前過期；改首幀後清掉排隊開機按鍵事件並重起忽略窗，之後真長按/短按照舊）；票根改回文字（刪 kiikoread、「閱讀票根」放原本 k 位置 x=82/y=98/28px、下方橫線 y=156 補回，透明＋書封都修，READING TICKET logo 圖取消）。bin 4,559,552 B，SHA256 a8fbbfd3316244c1ac43b7686237f0460c38bfd019d20f255c732646154fe408，上 s31v2.json。正式版維持 koko77。實機待驗。下一號 koko83，koko1–82 不重用。
+### koko83（Muse，2026-12-18，run-109，內測）
+比照 koko102／小紙：傳輸頁補回 Readest 入口列（第四列「Readest 書庫／登入 Readest，下載雲端 EPUB」書本圖示）；Readest 後端尚未移植，點擊明確提示「Readest 書庫尚未支援」，不做假入口，微信讀書不移植、閱星曈不回來。含 koko82 全部內容。bin 4,559,776 B，SHA256 227469a6449d90089fdfb1c37f26d0b3f99aba63708ff24eccb4ec144006c206，上 s31v2.json。正式版維持 koko77。實機待驗。下一號 koko84，koko1–83 不重用。
