@@ -47298,7 +47298,7 @@ index 2576b2742fa8132dea8df11d9aa93a336c77c7e1..e907c579ab61af23580bdc49b8f383e3
  esp_err_t read_pico_transfer_save_wifi(const char *ssid, const char *password);
  /// 已连接 STA 时复用网络；停服时临时联网。成功返回 UTC 秒，保留原本在线状态。
 diff --git a/components/read_pico_transfer/read_pico_transfer.c b/components/read_pico_transfer/read_pico_transfer.c
-index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421f37cc232 100644
+index ac84ead57728221af3f9dc18c6ec797ca70e0c47..726795b357a5e8ce99a3b47113af62bba9eaf0f2 100644
 --- a/components/read_pico_transfer/read_pico_transfer.c
 +++ b/components/read_pico_transfer/read_pico_transfer.c
 @@ -588,6 +588,7 @@ static bool s_ble_network_reserved;
@@ -47408,7 +47408,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      portENTER_CRITICAL(&s_lock);
      bool available = !s_config_busy && !s_time_active && !s_stopping;
      // 停服的 s_stopping 是正常状态，已有资源则仍拒绝正在拆除的网络。
-@@ -1000,16 +1063,71 @@ bool read_pico_transfer_take_time_sync(uint32_t *utc_seconds) {
+@@ -1000,16 +1063,77 @@ bool read_pico_transfer_take_time_sync(uint32_t *utc_seconds) {
      return *utc_seconds != 0;
  }
  
@@ -47436,8 +47436,14 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
 +            size_t len = sizeof(s_scan_diag.stage);
 +            (void)nvs_get_str(h, "stage", s_scan_diag.stage, &len);
 +            int32_t e = 0; (void)nvs_get_i32(h, "err", &e); s_scan_diag.err = e;
-+            (void)nvs_get_u32(h, "heap", &s_scan_diag.heap_free_k);
-+            (void)nvs_get_u32(h, "block", &s_scan_diag.heap_block_k);
++            // xtensa/IDF v6 的 uint32_t 是 unsigned long，與 struct 的
++            // unsigned 欄位指標不相容（-Werror=incompatible-pointer-types，
++            // CI run-119 編譯失敗）；先讀進 uint32_t 暫存再轉存。
++            uint32_t heap_k = 0, block_k = 0;
++            (void)nvs_get_u32(h, "heap", &heap_k);
++            (void)nvs_get_u32(h, "block", &block_k);
++            s_scan_diag.heap_free_k = (unsigned)heap_k;
++            s_scan_diag.heap_block_k = (unsigned)block_k;
 +            nvs_close(h);
 +        }
 +    }
@@ -47484,7 +47490,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      bool initialized = false, started = false, loop_owned = false;
      esp_netif_t *scan_netif = NULL;
      const char *stage = "netif";
-@@ -1030,8 +1148,46 @@ esp_err_t read_pico_transfer_scan_wifi(read_pico_transfer_network_t out[READ_PIC
+@@ -1030,8 +1154,46 @@ esp_err_t read_pico_transfer_scan_wifi(read_pico_transfer_network_t out[READ_PIC
      if (err != ESP_OK) goto cleanup;
      wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
      init.nvs_enable = false; // 与原厂S31一致；凭据只由本设备设置区管理。/ Reference S31 RAM-only driver config.
@@ -47532,7 +47538,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      initialized = true;
      stage = "wifi-storage";
      err = esp_wifi_set_storage(WIFI_STORAGE_RAM); if (err != ESP_OK) goto cleanup;
-@@ -1045,24 +1201,35 @@ esp_err_t read_pico_transfer_scan_wifi(read_pico_transfer_network_t out[READ_PIC
+@@ -1045,24 +1207,35 @@ esp_err_t read_pico_transfer_scan_wifi(read_pico_transfer_network_t out[READ_PIC
      stage = "wifi-start";
      err = esp_wifi_start(); if (err != ESP_OK) goto cleanup;
      started = true;
@@ -47580,7 +47586,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      if (found) {
          // 一次取回有界结果，随后由deinit释放剩余扫描记录。/ Fetch bounded records once.
          uint16_t capacity = found > READ_PICO_TRANSFER_SCAN_MAX ? READ_PICO_TRANSFER_SCAN_MAX : found;
-@@ -1086,6 +1253,7 @@ esp_err_t read_pico_transfer_scan_wifi(read_pico_transfer_network_t out[READ_PIC
+@@ -1086,6 +1259,7 @@ esp_err_t read_pico_transfer_scan_wifi(read_pico_transfer_network_t out[READ_PIC
          heap_caps_free(records);
      }
  cleanup:
@@ -47588,7 +47594,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      if (err != ESP_OK) {
          ESP_LOGE("transfer", "wifi scan failed stage=%s result=%s internal free=%u largest=%u",
                   stage, esp_err_to_name(err),
-@@ -1110,7 +1278,7 @@ cleanup:
+@@ -1110,7 +1284,7 @@ cleanup:
      if (err != ESP_OK) { memset(out, 0, sizeof(*out) * READ_PICO_TRANSFER_SCAN_MAX); *count = 0; }
      if(err==ESP_OK)mark_saved_networks(out,*count);
      ESP_LOGI("transfer", "wifi scan result=%s count=%u", esp_err_to_name(err), (unsigned)*count);
@@ -47597,7 +47603,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      release_config();
      return err;
  }
-@@ -1199,9 +1367,12 @@ static void ip_event(void *arg, esp_event_base_t base, int32_t id, void *data) {
+@@ -1199,9 +1373,12 @@ static void ip_event(void *arg, esp_event_base_t base, int32_t id, void *data) {
      if (event->esp_netif != s_netif) return;
      char url[64]; snprintf(url, sizeof(url), "http://" IPSTR, IP2STR(&event->ip_info.ip));
      portENTER_CRITICAL(&s_lock);
@@ -47612,7 +47618,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
          s_status.network_ready = true; strcpy(s_status.url, url);
          s_status.last_error = ESP_OK;
          if (s_status.state != READ_PICO_TRANSFER_UPLOADING) s_status.state = READ_PICO_TRANSFER_READY;
-@@ -1236,8 +1407,27 @@ void read_pico_transfer_service_poll(void) {
+@@ -1236,8 +1413,27 @@ void read_pico_transfer_service_poll(void) {
          esp_wifi_disconnect();
      }
      if (action == 1) {
@@ -47641,7 +47647,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
              portENTER_CRITICAL(&s_lock);
              connection_lost(&s_connection, now); s_status.last_error = err;
              portEXIT_CRITICAL(&s_lock);
-@@ -1271,6 +1461,90 @@ static esp_err_t respond_error(httpd_req_t *req, int code) {
+@@ -1271,6 +1467,90 @@ static esp_err_t respond_error(httpd_req_t *req, int code) {
  #include "transfer_network_probe.h"
  #endif
  
@@ -47732,7 +47738,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
  static esp_err_t index_handler(httpd_req_t *req) {
      httpd_resp_set_type(req, "text/html; charset=utf-8");
      return httpd_resp_send(req, upload_start, upload_end - upload_start - 1);
-@@ -2202,6 +2476,7 @@ void read_pico_transfer_stop(void) {
+@@ -2202,6 +2482,7 @@ void read_pico_transfer_stop(void) {
      s_status.network_ready = false; s_status.url[0] = 0;
      s_upload_active = false;
      memset(&s_connection, 0, sizeof(s_connection));
@@ -47740,7 +47746,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      portEXIT_CRITICAL(&s_lock);
  }
  
-@@ -2212,6 +2487,7 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
+@@ -2212,6 +2493,7 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
          (cfg->root_dir && strlen(cfg->root_dir) >= sizeof(s_root)) ||
          (cfg->mode != READ_PICO_TRANSFER_MODE_AP && cfg->mode != READ_PICO_TRANSFER_MODE_STA)) return ESP_ERR_INVALID_ARG;
      if (!cancel_time_sync(true)) return ESP_ERR_INVALID_STATE;
@@ -47748,7 +47754,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      if (!claim_config()) return ESP_ERR_INVALID_STATE;
      if (s_wifi || s_netif || s_http) { release_config(); return ESP_ERR_INVALID_STATE; }
      // 传输服务持有临时BLE租约。用户2026-11-11：BLE 控制器约占40KB内部RAM；rc111 下即使
-@@ -2226,8 +2502,9 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
+@@ -2226,8 +2508,9 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
          if (cfg->network_only) ESP_LOGW("transfer", "wifi network-only: release BLE for memory (internal free=%u)",
                                          (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
          const esp_err_t reserve=ble_pt_network_acquire();
@@ -47760,7 +47766,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      }
      s_cfg = *cfg;
      if (cfg->root_dir) strcpy(s_root, cfg->root_dir);
-@@ -2326,11 +2603,21 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
+@@ -2326,11 +2609,21 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
          snprintf((char *)wifi.ap.ssid, sizeof(wifi.ap.ssid), "Metalio-S31-%02X%02X", mac[4], mac[5]);
          strcpy((char *)wifi.ap.password, READ_PICO_TRANSFER_PASSWORD);
          wifi.ap.ssid_len = strlen((char *)wifi.ap.ssid); wifi.ap.channel = 1;
@@ -47783,7 +47789,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
          // Accept WPA/WPA2/WPA3 personal networks selected by the scanner. The
          // old WPA2 threshold silently rejected older WPA mixed-mode routers.
          wifi.sta.threshold.authmode = saved.password[0] ? WIFI_AUTH_WPA_PSK : WIFI_AUTH_OPEN;
-@@ -2363,7 +2650,7 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
+@@ -2363,7 +2656,7 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
      // File metadata and wallpaper settings access NVS; the HTTP stack must remain readable while caches are disabled.
      // 在无线电启动前预留网页任务，避免 WiFi 内存碎片导致任务创建失败。
      // Reserve the HTTP task before starting the radio to avoid WiFi heap fragmentation.
@@ -47792,7 +47798,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      http.recv_wait_timeout = 15;
      http.send_wait_timeout = 15;
      http.task_caps = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
-@@ -2391,6 +2678,8 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
+@@ -2391,6 +2684,8 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
          { .uri = "/books", .method = HTTP_GET, .handler = books_handler },
          { .uri = "/books", .method = HTTP_DELETE, .handler = books_handler },
          { .uri = "/books", .method = HTTP_POST, .handler = books_handler },
@@ -47801,7 +47807,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
          { .uri = "/signature", .method = HTTP_GET, .handler = signature_handler },
          { .uri = "/signature", .method = HTTP_POST, .handler = signature_handler },
          { .uri = "/clock", .method = HTTP_POST, .handler = clock_handler },
-@@ -2407,7 +2696,9 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
+@@ -2407,7 +2702,9 @@ esp_err_t read_pico_transfer_start(const read_pico_transfer_cfg_t *cfg) {
               (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
               (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA),
               (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA));
@@ -47812,7 +47818,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      s_started = true;
  #ifdef KIIKO_LOCAL_NETWORK_PROBE
      transfer_network_probe_start();
-@@ -2500,7 +2791,7 @@ static bool time_sync_cancelled(void) {
+@@ -2500,7 +2797,7 @@ static bool time_sync_cancelled(void) {
  static esp_err_t sync_time_online_impl(uint32_t *utc_seconds);
  static esp_err_t time_sync_ntp(uint32_t *utc_seconds) {
      esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG_MULTIPLE(3,
@@ -47821,7 +47827,7 @@ index ac84ead57728221af3f9dc18c6ec797ca70e0c47..3ff9928a1c275dbe41dd1a61b4597421
      if (time_sync_cancelled()) return ESP_ERR_INVALID_STATE;
      esp_err_t err = esp_netif_sntp_init(&config);
      if (err != ESP_OK) return err;
-@@ -2787,6 +3078,10 @@ bool read_pico_transfer_take_time_sync(uint32_t *utc_seconds) {
+@@ -2787,6 +3084,10 @@ bool read_pico_transfer_take_time_sync(uint32_t *utc_seconds) {
      return *utc_seconds != 0;
  }
  
@@ -51318,7 +51324,7 @@ index ce5cb293a353b985a3538fbfc0c506c11567ae9d..b7a7db427e2fd8df03689c7a4a58d1b3
      if(restore){s_area=control_feedback_area(s_pressed);return APP_REDRAW_AREA;}return APP_REDRAW_NONE;
  }
 diff --git a/main/apps/app_device_settings.c b/main/apps/app_device_settings.c
-index 989e48ef5d503ecadd3012d02de91f8fb33e1184..2a26b4b5ce9f3cbdf569320f37a109efdc1b9c98 100644
+index 989e48ef5d503ecadd3012d02de91f8fb33e1184..b0abc2e5c77ca31ece2fef66aa966944a3796a37 100644
 --- a/main/apps/app_device_settings.c
 +++ b/main/apps/app_device_settings.c
 @@ -46,6 +46,7 @@
@@ -51527,7 +51533,7 @@ index 989e48ef5d503ecadd3012d02de91f8fb33e1184..2a26b4b5ce9f3cbdf569320f37a109ef
 +}
 +// koko88：WiFi 診斷行（掃描/熱點停在哪一段，重開後仍在）。
 +static void draw_wifi_diag(uint8_t *fb, int *y, int size) {
-+    read_pico_transfer_scan_diag_t d; char t[160];
++    read_pico_transfer_scan_diag_t d = {0}; char t[160];
 +    read_pico_transfer_last_scan_diag(&d);
 +    if (!d.stage[0]) return;
 +    snprintf(t,sizeof(t),"%s %s %s heap %u/%uK",ui_tr("上次 WiFi"),d.stage,
@@ -71246,10 +71252,10 @@ index 0000000000000000000000000000000000000000..06f2be22744d83f55b9fd87a6ed8a0b2
 +print("koko88 wifi scan PASS")
 diff --git a/tools/koko88_wifi_diag_host_test.py b/tools/koko88_wifi_diag_host_test.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..fc55245b214bbe3d123a4956d5cf3f8608ac56a5
+index 0000000000000000000000000000000000000000..664fafee71f1a7c881fb7b0de34b2c0df99805ca
 --- /dev/null
 +++ b/tools/koko88_wifi_diag_host_test.py
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,15 @@
 +import pathlib
 +s=pathlib.Path('components/read_pico_transfer/read_pico_transfer.c').read_text()
 +d=pathlib.Path('main/apps/app_device_settings.c').read_text()
@@ -71258,6 +71264,10 @@ index 0000000000000000000000000000000000000000..fc55245b214bbe3d123a4956d5cf3f86
 +          'wifi start ble acquire failed']:
 +    assert k in s, k
 +assert 'scan_diag_record("ble"' not in s  # negative: old fatal path gone
++# CI run-119: xtensa uint32_t is unsigned long; &unsigned field into
++# nvs_get_u32 is incompatible-pointer-types under -Werror. Must use temps.
++assert 'nvs_get_u32(h, "heap", &heap_k)' in s and 'uint32_t heap_k' in s
++assert '&s_scan_diag.heap_free_k' not in s and '&s_scan_diag.heap_block_k' not in s
 +assert 'draw_wifi_diag' in d and d.count('draw_wifi_diag(fb')==2
 +assert 'koko88' in pathlib.Path('boards/metalio47/board.json').read_text()
 +print('koko88 wifi diag guard OK')
