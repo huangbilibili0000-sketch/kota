@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi47",
+  "bin": "Pico-update_2.0.0-rc110-kopi47.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-63/pico/kiikoread-pico-2.0.0-rc110-kopi47.bin",
+  "sha256": "242c3fa5c94ddf38388c33b7fdd178b8dba3319ea7b2f5a90ef6be57f548124d",
+  "size": 3548064,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi47 內測版\nReadest 掃碼登入、書庫與下載上線。",
+  "nonce": "6076157cbf50abb6e375dd472d20f240"
+}
