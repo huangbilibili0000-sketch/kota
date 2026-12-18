@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi43",
+  "version": "2.0.0-rc110-kopi44",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi43.bin",
-  "sha256": "4c4f615959720637cadccc64e9a64c4573ccb9ffa3173c47f93552df9499fb6b",
-  "notes": "小紙 2.0 kopi43 內測版\n開機頁面換 iMao Logo，水波紋顯示、淡出到首頁。",
-  "size": 3491184
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi44.bin",
+  "sha256": "ec421522265881b8ddcc095b547c0b2df0c9f14303c867ac460ee456eff5ba35",
+  "notes": "小紙 2.0 kopi44 內測版\n票根肉球＋閱讀票根，開機 Logo 停 2 秒直接淡出。",
+  "size": 3493312
 }
