@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi38",
+  "version": "2.0.0-rc110-kopi39",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi38.bin",
-  "sha256": "ffd6edb2ba6073837b169d041484c5c7d8fb759d5e49e9c300bc021c7d34dcb0",
-  "notes": "小紙 2.0 kopi38 內測版\n底欄波形恢復原樣，灰斑不再累積。",
-  "size": 3446768
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi39.bin",
+  "sha256": "e83afcde770477dc5ee5060db42081c4c4e5a52fcddf6263e1a1dda5c3c09249",
+  "notes": "小紙 2.0 kopi39 內測版\n設定分組收合，點標題展開收起。",
+  "size": 3447168
 }
