@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi47",
+  "version": "2.0.0-rc110-kopi48",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi47.bin",
-  "sha256": "242c3fa5c94ddf38388c33b7fdd178b8dba3319ea7b2f5a90ef6be57f548124d",
-  "notes": "小紙 2.0 kopi47 內測版\nReadest 掃碼登入、書庫與下載上線。",
-  "size": 3548064
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi48.bin",
+  "sha256": "5a0686297df0e1c02648f4bd624b051f15e79113a9275946fcbfd7201ef3b6ae",
+  "notes": "小紙 2.0 kopi48 內測版\nReadest 下載與書庫分頁修正。",
+  "size": 3548736
 }
