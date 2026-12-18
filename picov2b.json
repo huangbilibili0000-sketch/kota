@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi41",
+  "version": "2.0.0-rc110-kopi42",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi41.bin",
-  "sha256": "82fb654bd8e1b89411e31cdee9bc7f6f73605b1266d5c49c3b9dcb6d926f2319",
-  "notes": "小紙 2.0 kopi41 內測版\n設定分組固定錨點不跑位，本機檢測波形圖示。",
-  "size": 3447760
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi42.bin",
+  "sha256": "7bfbd895f0531d90885c86b3a0a3946f1a549699ffc646d42f825ba72fb550ac",
+  "notes": "小紙 2.0 kopi42 內測版\n充電每秒輪詢逐格上升，本機檢測加即時行。",
+  "size": 3448336
 }
