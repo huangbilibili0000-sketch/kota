@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi38",
+  "bin": "Pico-update_2.0.0-rc110-kopi38.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-50/pico/kiikoread-pico-2.0.0-rc110-kopi38.bin",
+  "sha256": "ffd6edb2ba6073837b169d041484c5c7d8fb759d5e49e9c300bc021c7d34dcb0",
+  "size": 3446768,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi38 內測版\n底欄波形恢復原樣，灰斑不再累積。",
+  "nonce": "kopi38-20261218-a1"
+}
