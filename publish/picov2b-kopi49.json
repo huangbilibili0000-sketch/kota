@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi49",
+  "bin": "Pico-update_2.0.0-rc110-kopi49.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-65/pico/kiikoread-pico-2.0.0-rc110-kopi49.bin",
+  "sha256": "4330d4cfb0660e674cf3d41bc071c9b0577ccf244e2bdfd4d81e36b0ea23575f",
+  "size": 3548624,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi49 內測版\nReadest 書庫入口崩潰修正。",
+  "nonce": "9c7deba6d45beabf25cbdda9ee26cc32"
+}
