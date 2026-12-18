@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko67",
+  "version": "2.0.0-rc118-koko68",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko67.bin",
-  "sha256": "754e5935ace51e7872f2ad60617dbd7fd992f410718ea5956ecbb5adb2b3f636",
-  "notes": "2.0 koko67 內測版\n解鎖底欄灰斑清理、首頁改淡入淡出無大閃。\n（含 koko66 全部內容）",
-  "size": 4470176
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko68.bin",
+  "sha256": "59ac788cbf7ec97e51d8018bfce956055abf69a5e22f08e3e78b5ab5beca7b62",
+  "notes": "2.0 koko68 內測版\n檢查更新不再被記憶體誤擋、底欄灰斑清理。\n（含 koko67 全部內容）",
+  "size": 4470464
 }
