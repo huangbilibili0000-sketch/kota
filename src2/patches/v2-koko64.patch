@@ -48435,7 +48435,7 @@ index ce5cb29..7934a64 100644
      if(restore){s_area=control_feedback_area(s_pressed);return APP_REDRAW_AREA;}return APP_REDRAW_NONE;
  }
 diff --git a/main/apps/app_device_settings.c b/main/apps/app_device_settings.c
-index 989e48e..02949e1 100644
+index 989e48e..7c4de8f 100644
 --- a/main/apps/app_device_settings.c
 +++ b/main/apps/app_device_settings.c
 @@ -46,6 +46,7 @@
@@ -48774,7 +48774,7 @@ index 989e48e..02949e1 100644
 +static const int s_row_map_wireless[]={0,1,3};
 +static const int s_row_map_display[]={0,4,5,6,7,8};  // koko64：主頁刷新模式列已刪，已存模式值保留。
 +static const int s_row_map_personal[]={2,3,5};
-+static const int s_row_map_maintenance[]={0,6,2,4,5}  // koko64：本機檢測移到系統更新下方;
++static const int s_row_map_maintenance[]={0,6,2,4,5};  // koko64：本機檢測移到系統更新下方
 +#define SETTINGS_WIRELESS_ROWS 3
 +#define SETTINGS_DISPLAY_ROWS 6
  #else
