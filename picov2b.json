@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi50",
+  "version": "2.0.0-rc110-kopi51",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi50.bin",
-  "sha256": "d0675fc915043c93ab102eaa3c70c959ce45b868d869ddce0dfc5fca15d85a40",
-  "notes": "小紙 2.0 kopi50 內測版\nWiFi 掃描連線修正。",
-  "size": 3549024
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi51.bin",
+  "sha256": "83b557c84a8f0ffcd8959309ee6057ff7b56761270f1b308d36d0633d48a7b9e",
+  "notes": "小紙 2.0 kopi51 內測版\nReadest 入口、WiFi、熱點、開關機崩潰檢查修正。",
+  "size": 3549104
 }
