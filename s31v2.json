@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko90",
+  "version": "2.0.0-rc118-koko91",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko90.bin",
-  "sha256": "0f681e554774a5f459525649ff679f109f3dd5d9c7d3bae2a016604de9a4a359",
-  "notes": "2.0 koko90 內測版\nReadest 載入書庫失敗診斷與自動重試（失敗帶階段/HTTP/heap，請求前清快取騰記憶體給 TLS）。",
-  "size": 4581952
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko91.bin",
+  "sha256": "24a83e78d19db33d15eb3bf9a7c92b0a62ad67c72e64efc74c9b92c279b350c6",
+  "notes": "2.0 koko91 內測版\nReadest 下載 404 修正：以書籍編號自組取址路徑，雲端無檔案時明確提示重新上傳或換一本。",
+  "size": 4583152
 }
