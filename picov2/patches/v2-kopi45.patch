@@ -140,7 +140,7 @@ index ea7a5cd..dce8ba3 100644
  CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
  
 diff --git a/boards/pico/src/main/app/app_loop.c b/boards/pico/src/main/app/app_loop.c
-index b9c7d8e..35e5512 100644
+index b9c7d8e..11fd78b 100644
 --- a/boards/pico/src/main/app/app_loop.c
 +++ b/boards/pico/src/main/app/app_loop.c
 @@ -74,10 +74,9 @@
@@ -247,7 +247,25 @@ index b9c7d8e..35e5512 100644
      ui_text_set_system_font(false);
      return true;
  }
-@@ -754,6 +764,7 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -667,6 +677,9 @@ static void run_power_action(app_ctx_t *ctx, const app_desc_t *current, bool res
+         app_present(ctx, current, APP_REDRAW_PAGE);
+         return;
+     }
++    // kopi45：關機/重啟也存了恢復點，開機被當深睡喚醒跳過 Logo；
++    // 先標記下次開機顯示 Logo 停 2 秒淡出（深睡鎖屏喚醒不標記）。
++    (void)pico_boot_request_splash();
+     ui_power_final_draw(ctx->fb, restart);
+     guard_draw_result(ctx->hl, update_display_full(ctx->hl));
+     app_lock_wait_key_idle(800);
+@@ -676,6 +689,7 @@ static void run_power_action(app_ctx_t *ctx, const app_desc_t *current, bool res
+     if (error != ESP_OK) ESP_LOGW(TAG, "power off failed: %s", esp_err_to_name(error));
+     // 关机交接失败时回到可操作原页；不关闭书籍后再重新自动开书。/ A failed shutdown returns to the operable current page without closing/reopening the book.
+     pico_boot_clear_resume();
++    pico_boot_clear_splash_request();
+     app_present(ctx, current, APP_REDRAW_PAGE);
+ }
+ 
+@@ -754,6 +768,7 @@ void app_loop_run(const app_loop_config_t* config) {
      int64_t last_font_retry_ms = 0;
      int64_t last_media_poll_ms = 0;
      int64_t last_network_poll_ms = 0;
@@ -255,7 +273,7 @@ index b9c7d8e..35e5512 100644
      int64_t last_input_ms = esp_timer_get_time() / 1000;
      uint32_t last_ble_input = ble_pt_input_serial();
      unsigned idle_minutes = app_settings_auto_lock_minutes();
-@@ -771,9 +782,27 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -771,9 +786,27 @@ void app_loop_run(const app_loop_config_t* config) {
      if (current->on_enter != NULL) current->on_enter(&ctx);
      rp_boot_mark("enter");
      poll_media(&ctx, current, &media_mounted, &media_invalidated);
@@ -286,7 +304,7 @@ index b9c7d8e..35e5512 100644
      rp_boot_mark("frame");
      pico_boot_ready();
      ESP_LOGI(TAG, "UI ready on %s", current->title);
-@@ -803,6 +832,22 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -803,6 +836,22 @@ void app_loop_run(const app_loop_config_t* config) {
          debounce_touch(&latest, &touch, released);
          ctx.now_ms = esp_timer_get_time() / 1000;
          if (err == ESP_OK && (touch.touched || released)) last_input_ms = ctx.now_ms;
@@ -309,7 +327,7 @@ index b9c7d8e..35e5512 100644
          if (ctx.now_ms - last_network_poll_ms >= 500) {
              last_network_poll_ms = ctx.now_ms;
              read_pico_transfer_service_poll();
-@@ -943,7 +988,7 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -943,7 +992,7 @@ void app_loop_run(const app_loop_config_t* config) {
                          main_lock_boundary();
                          enter_lock_and_sleep(ctx.hl, &s_lock_ignore_until_ms, ctx.acc, ctx.tp,
                                               current == &app_book && app_book_reader_body_visible());
@@ -318,7 +336,7 @@ index b9c7d8e..35e5512 100644
                          ctx.now_ms = esp_timer_get_time() / 1000;
                          last_input_ms = ctx.now_ms;
                          poll_media(&ctx, current, &media_mounted, &media_invalidated);
-@@ -1131,7 +1176,7 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1131,7 +1180,7 @@ void app_loop_run(const app_loop_config_t* config) {
                          prepare_lock(&ctx, current, true);
                          main_lock_boundary();
                          enter_lock_and_sleep(ctx.hl, &s_lock_ignore_until_ms, ctx.acc, ctx.tp, true);
@@ -327,7 +345,7 @@ index b9c7d8e..35e5512 100644
                          ctx.now_ms = esp_timer_get_time() / 1000;
                          last_input_ms = ctx.now_ms;
                          poll_media(&ctx, current, &media_mounted, &media_invalidated);
-@@ -1175,7 +1220,7 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1175,7 +1224,7 @@ void app_loop_run(const app_loop_config_t* config) {
                          main_lock_boundary();
                          enter_lock_and_sleep(ctx.hl, &s_lock_ignore_until_ms, ctx.acc, ctx.tp,
                                               !menu_open && current == &app_book && app_book_reader_body_visible());
@@ -336,7 +354,7 @@ index b9c7d8e..35e5512 100644
                          ctx.now_ms = esp_timer_get_time() / 1000;
                          last_input_ms = ctx.now_ms;
                          poll_media(&ctx, current, &media_mounted, &media_invalidated);
-@@ -1309,7 +1354,7 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1309,7 +1358,7 @@ void app_loop_run(const app_loop_config_t* config) {
              main_lock_boundary();
              enter_lock_and_sleep(ctx.hl, &s_lock_ignore_until_ms, ctx.acc, ctx.tp,
                                   !menu_open && current == &app_book && app_book_reader_body_visible());
@@ -345,7 +363,7 @@ index b9c7d8e..35e5512 100644
              ctx.now_ms = esp_timer_get_time() / 1000;
              last_input_ms = ctx.now_ms;
              poll_media(&ctx, current, &media_mounted, &media_invalidated);
-@@ -1415,6 +1460,7 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1415,6 +1464,7 @@ void app_loop_run(const app_loop_config_t* config) {
          }
          // 连续列表相位期间缩短等待；每次仍读触摸，并给其他任务让出一个调度周期。
          // Reduce waits during continuous list phases; poll touch each time and yield one scheduling tick.
@@ -355,7 +373,7 @@ index b9c7d8e..35e5512 100644
      }
  }
 diff --git a/boards/pico/src/main/app_main.c b/boards/pico/src/main/app_main.c
-index 65c9232..0b05d2f 100644
+index 65c9232..11217fb 100644
 --- a/boards/pico/src/main/app_main.c
 +++ b/boards/pico/src/main/app_main.c
 @@ -52,6 +52,8 @@ extern const app_desc_t app_onboarding;
@@ -456,11 +474,37 @@ index 65c9232..0b05d2f 100644
      return false;
  }
  
-@@ -253,5 +268,7 @@ void app_main(void) {
+@@ -171,7 +186,10 @@ void app_main(void) {
+     // 深睡保留屏幕已有画面：验证缓存后同时恢复前后帧，省去清白和开机图两次推屏。
+     // Deep sleep retains the panel image: validate its cache and restore both references, skipping white erase and splash output.
+     const bool resuming = pico_boot_has_resume();
+-    bool restored_lock=prepare_startup_frame(&hl,framebuffer,resuming,vcom_ok);
++    // kopi45：關機/重啟前有標記就顯示開機 Logo（即使有恢復點）；
++    // 深睡鎖屏喚醒無標記，照舊直接恢復鎖屏不出現 Logo。
++    const bool splash_requested = pico_boot_take_splash_request();
++    bool restored_lock=prepare_startup_frame(&hl,framebuffer,resuming && !splash_requested,vcom_ok);
+     rp_boot_mark("splash");
+     // 直接续读不先加载整份系统字体；密码验证仍先使用所选系统字体。
+     // Direct reader resume skips loading the whole system face first; PIN authentication still uses the selected UI face.
+@@ -192,6 +210,13 @@ void app_main(void) {
+     // Confirm a new slot only after hardware, display, touch, and required setup succeed.
+     pico_ota_confirm_running();
+ 
++    // kopi45：有標記的開機 Logo 先停滿 2 秒（載入算在內）再進鎖屏門禁/
++    // 首頁，避免票根立刻蓋掉 Logo；主迴圈的停留以同一時刻計算不重複等。
++    if (splash_requested && s_splash_shown_ms > 0) {
++        const int64_t remain_ms = s_splash_shown_ms + 2000 - esp_timer_get_time() / 1000;
++        if (remain_ms > 0) vTaskDelay(pdMS_TO_TICKS((uint32_t)remain_ms));
++    }
++
+     // 单击开机：开机那一次短按就算开机，直接续读；双击开机仍停在锁屏等第二次。
+     // One-press boot treats the powering short press as the boot; double-click boot still waits on the lock face.
+     const bool one_press_boot = resuming && !lock_pin_enabled() && hw.pmu_ready &&
+@@ -253,5 +278,7 @@ void app_main(void) {
          // 用户修订：深睡一次性恢复上次阅读或主页面；异常启动安全回首页。
          // User revision: resume the last reader/main tab once after deep sleep; abnormal starts safely enter Home.
          .first_app = first,
-+        .resumed_from_lock = resuming,
++        .resumed_from_lock = resuming && !splash_requested,
 +        .splash_shown_ms = s_splash_shown_ms,
      });
  }
@@ -28380,6 +28424,53 @@ index 6a9ac9b..86ebdc2 100644
      }
  }
  
+diff --git a/boards/pico/src/main/ui/ui_power_dialog.c b/boards/pico/src/main/ui/ui_power_dialog.c
+index bd7c838..19eba39 100644
+--- a/boards/pico/src/main/ui/ui_power_dialog.c
++++ b/boards/pico/src/main/ui/ui_power_dialog.c
+@@ -14,6 +14,7 @@
+ #include "ui_kit.h"
+ #include "ui_glass.h"
+ #include "esp_heap_caps.h"
++#include "imao_splash_logo.h"  // kopi45：已關機畫面 iMao Logo
+ 
+ enum { HIT_NONE, HIT_SLIDER, HIT_RESTART, HIT_CANCEL };
+ 
+@@ -221,7 +222,31 @@ void ui_power_dialog_draw(uint8_t *fb,const ui_power_dialog_t *dialog) {
+ void ui_power_final_draw(uint8_t *fb, bool restarting) {
+     ui_clear_page(fb);
+     const int cx = UI_LOCK_WIDTH / 2;
+-    ui_draw_icon(fb, cx, 486, 72, restarting ? UI_ICON_ROTATE_CW : UI_ICON_POWER, UI_GRAY_BLACK);
+-    ui_text(fb, cx, 548, 48, restarting ? "正在重启" : "kiikoread 已关机", EPD_DRAW_ALIGN_CENTER, false);
+-    if (!restarting) ui_text(fb, cx, 624, 26, "长按电源键开机", EPD_DRAW_ALIGN_CENTER, false);
++    if (restarting) {
++        ui_draw_icon(fb, cx, 486, 72, UI_ICON_ROTATE_CW, UI_GRAY_BLACK);
++        ui_text(fb, cx, 548, 48, "正在重启", EPD_DRAW_ALIGN_CENTER, false);
++        return;
++    }
++    // kopi45：已關機畫面放 iMao Logo（520x657 縮到 360x455，只畫黑像素、
++    // 鄰域取黑保線條），「已關機／長按電源鍵開機」放 Logo 下方，刪 kiikoread。
++    const int logo_w = 360, logo_h = 455;
++    const int logo_x = cx - logo_w / 2, logo_y = 170;
++    for (int y = 0; y < logo_h; ++y) {
++        int sy = y * IMAO_SPLASH_LOGO_HEIGHT / logo_h;
++        for (int x = 0; x < logo_w; ++x) {
++            int sx = x * IMAO_SPLASH_LOGO_WIDTH / logo_w;
++            bool black = false;
++            for (int dy = 0; dy < 2 && !black; ++dy)
++                for (int dx = 0; dx < 2 && !black; ++dx) {
++                    int px = sx + dx, py = sy + dy;
++                    if (px < IMAO_SPLASH_LOGO_WIDTH && py < IMAO_SPLASH_LOGO_HEIGHT &&
++                        !(imao_splash_logo_bits[py * IMAO_SPLASH_LOGO_STRIDE + px / 8] &
++                          (1u << (px & 7))))
++                        black = true;
++                }
++            if (black) epd_draw_pixel(logo_x + x, logo_y + y, UI_GRAY_BLACK, fb);
++        }
++    }
++    ui_text(fb, cx, 650, 48, "已关机", EPD_DRAW_ALIGN_CENTER, false);
++    ui_text(fb, cx, 730, 26, "长按电源键开机", EPD_DRAW_ALIGN_CENTER, false);
+ }
 diff --git a/components/ble_page_turner/CMakeLists.txt b/components/ble_page_turner/CMakeLists.txt
 index 1ac3d39..e159388 100644
 --- a/components/ble_page_turner/CMakeLists.txt
@@ -45471,6 +45562,64 @@ index 33cb129..1c6200d 100644
  #define ZIP_INPUT_MAX (ZIP_OUTPUT_MAX + 65536U)
  
  /// 持有文件与 PSRAM 目录；由 zip_close 释放。/ Owns the file and PSRAM directory; released by zip_close.
+diff --git a/main/boot_state.c b/main/boot_state.c
+index 8ddbf85..acbe102 100644
+--- a/main/boot_state.c
++++ b/main/boot_state.c
+@@ -292,6 +292,35 @@ void pico_boot_clear_resume(void) {
+     s_record.resume_valid = 0;
+     (void)store();
+ }
++esp_err_t pico_boot_request_splash(void) {
++    nvs_handle_t h;
++    esp_err_t err = nvs_open(KIIKO_BOARD_STARTUP_NAMESPACE, NVS_READWRITE, &h);
++    if (err != ESP_OK) return err;
++    err = nvs_set_u8(h, "splash", 1);
++    if (err == ESP_OK) err = nvs_commit(h);
++    nvs_close(h);
++    return err;
++}
++bool pico_boot_take_splash_request(void) {
++    nvs_handle_t h;
++    if (nvs_open(KIIKO_BOARD_STARTUP_NAMESPACE, NVS_READWRITE, &h) != ESP_OK) return false;
++    uint8_t value = 0;
++    bool requested = nvs_get_u8(h, "splash", &value) == ESP_OK && value == 1;
++    if (requested) {
++        // 先消費再顯示，顯示失敗/再次復位不重播。/ Consume before showing.
++        (void)nvs_erase_key(h, "splash");
++        (void)nvs_commit(h);
++    }
++    nvs_close(h);
++    return requested;
++}
++void pico_boot_clear_splash_request(void) {
++    nvs_handle_t h;
++    if (nvs_open(KIIKO_BOARD_STARTUP_NAMESPACE, NVS_READWRITE, &h) != ESP_OK) return;
++    (void)nvs_erase_key(h, "splash");
++    (void)nvs_commit(h);
++    nvs_close(h);
++}
+ bool pico_boot_interrupted_book(char *path, size_t capacity) {
+     if (!s_interrupted || !path || strlen(s_record.blocked) >= capacity) return false;
+     memcpy(path, s_record.blocked, strlen(s_record.blocked) + 1);
+diff --git a/main/boot_state.h b/main/boot_state.h
+index 904eb3d..2323c00 100644
+--- a/main/boot_state.h
++++ b/main/boot_state.h
+@@ -42,6 +42,13 @@ bool pico_boot_take_resume(pico_resume_t *resume);
+ /// 密码等待期间保留启动恢复；实际开书前仍先消费。/ Hold resume during authentication; still consume before opening.
+ void pico_boot_hold_resume(void);
+ void pico_boot_clear_resume(void);
++/// kopi45：關機/重啟前標記下次開機顯示開機 Logo（深睡鎖屏喚醒不標記，
++/// 免得每次解鎖都看 Logo）；開機消費一次，失敗清除。
++/// kopi45: mark the next boot to show the splash after shutdown/restart;
++/// deep-sleep lock wakes are not marked. Consumed once at boot.
++esp_err_t pico_boot_request_splash(void);
++bool pico_boot_take_splash_request(void);
++void pico_boot_clear_splash_request(void);
+ /// 仅导出本次启动发现的中断图书；不把一般异常归因给最后阅读的书。/ Export only a book interrupted on this boot, never blame the last read for a generic reset.
+ bool pico_boot_interrupted_book(char *path, size_t capacity);
+ /// 离开中断图书提示后恢复日常模式，保留故障书的自动处理隔离。
 diff --git a/main/display.h b/main/display.h
 index a62cc26..5132af3 100644
 --- a/main/display.h
