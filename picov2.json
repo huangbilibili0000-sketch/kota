@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi33",
+  "version": "2.0.0-rc110-kopi38",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi33-stable.bin",
-  "sha256": "9394ea7bad0873fd7486b2c20b579f5734a3ee06baf187bb25a3a90f5895afdd",
-  "notes": "小紙 2.0 kopi33 正式版\n鎖屏封面淡入、低殘影恢復、輪廓補字、系統更新用語。",
-  "size": 3446320
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi38-stable.bin",
+  "sha256": "7ba9b1113c290a08b63eb6369ed4eaadb7f61efd7ae1a9bf4618b9dc67b0237e",
+  "notes": "小紙 2.0 kopi38 正式版\n底欄波形恢復、充電判讀、OTA 加速。",
+  "size": 3446768
 }
