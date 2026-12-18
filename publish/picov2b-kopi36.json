@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi36",
+  "bin": "Pico-update_2.0.0-rc110-kopi36.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-48/pico/kiikoread-pico-2.0.0-rc110-kopi36.bin",
+  "sha256": "bcd6d65b57fefbe5aa9dd1de618ebbf1f409a8942ce9eb229667685bf8d8a7a7",
+  "size": 3446976,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi36 內測版\n解鎖底欄淡入、未充電不上升、OTA下載加速。",
+  "nonce": "8df9ccbbb51804773c7ec87f1793d725"
+}
