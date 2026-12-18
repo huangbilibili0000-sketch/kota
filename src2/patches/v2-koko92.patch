@@ -44525,7 +44525,7 @@ index 0000000..3717cb0
 +    pthread_mutex_unlock(&s_lock);
 +}
 diff --git a/boards/metalio47/src/main/ota_online.c b/boards/metalio47/src/main/ota_online.c
-index 0a2048f..5c1ad3f 100644
+index 0a2048f..cde4d08 100644
 --- a/boards/metalio47/src/main/ota_online.c
 +++ b/boards/metalio47/src/main/ota_online.c
 @@ -7,6 +7,7 @@
@@ -44697,16 +44697,17 @@ index 0a2048f..5c1ad3f 100644
      }
      if (!atomic_load(&s_cancel)) state(PICO_UPDATE_FAILED, "网络连接超时，请重试");
      return false;
-@@ -158,7 +245,7 @@ static esp_err_t range_header(esp_http_client_event_t *event) {
+@@ -158,7 +245,8 @@ static esp_err_t range_header(esp_http_client_event_t *event) {
  static esp_http_client_handle_t open_http_range(const char *url, uint32_t offset,
          download_range_t *range, int *status, int64_t *length) {
      if (range) memset(range, 0, sizeof(*range));
 -    esp_http_client_config_t cfg = {.url = url, .timeout_ms = 15000, .buffer_size = 2048,
-+    esp_http_client_config_t cfg = {.url = url, .timeout_ms = 10000  // koko92：單段逾時縮短，連線總時不輕易逾看門狗窗, .buffer_size = 2048,
++    // koko92：單段逾時 15 秒縮短為 10 秒，連線總時不輕易逾看門狗窗。
++    esp_http_client_config_t cfg = {.url = url, .timeout_ms = 10000, .buffer_size = 2048,
          .buffer_size_tx = 1024, .crt_bundle_attach = esp_crt_bundle_attach,
          .disable_auto_redirect = true, .keep_alive_enable = true,
          .event_handler = range_header, .user_data = range};
-@@ -171,8 +258,11 @@ static esp_http_client_handle_t open_http_range(const char *url, uint32_t offset
+@@ -171,8 +259,11 @@ static esp_http_client_handle_t open_http_range(const char *url, uint32_t offset
          char value[48]; snprintf(value, sizeof(value), "bytes=%lu-", (unsigned long)offset);
          if (esp_http_client_set_header(client, "Range", value) != ESP_OK) goto fail;
      }
@@ -44718,7 +44719,7 @@ index 0a2048f..5c1ad3f 100644
      if (*length < 0 || atomic_load(&s_cancel)) goto fail;
      *status = esp_http_client_get_status_code(client);
      esp_http_client_set_timeout_ms(client, 1000);
-@@ -194,7 +284,8 @@ static bool wait_network(void) {
+@@ -194,7 +285,8 @@ static bool wait_network(void) {
          read_pico_transfer_get_status(&status);
          if (status.mode == READ_PICO_TRANSFER_MODE_STA && status.network_ready) return true;
          if (status.state == READ_PICO_TRANSFER_ERROR) return false;
@@ -44728,7 +44729,7 @@ index 0a2048f..5c1ad3f 100644
      }
      return false;
  }
-@@ -207,6 +298,7 @@ static int read_chunk(esp_http_client_handle_t client, uint8_t *buffer, int cap,
+@@ -207,6 +299,7 @@ static int read_chunk(esp_http_client_handle_t client, uint8_t *buffer, int cap,
          if (n > 0) { *idle = esp_timer_get_time() + 30000000; return n; }
          if (!n && esp_http_client_is_complete_data_received(client)) return 0;
          if (n < 0 && n != -ESP_ERR_HTTP_EAGAIN) return -1;
@@ -44736,7 +44737,7 @@ index 0a2048f..5c1ad3f 100644
          vTaskDelay(pdMS_TO_TICKS(20));
      }
      return -1;
-@@ -214,7 +306,7 @@ static int read_chunk(esp_http_client_handle_t client, uint8_t *buffer, int cap,
+@@ -214,7 +307,7 @@ static int read_chunk(esp_http_client_handle_t client, uint8_t *buffer, int cap,
  static bool check_feed(void) {
      char *json = heap_caps_malloc(8193, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
      pico_release_t *release = heap_caps_calloc(1, sizeof(*release), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
@@ -44745,7 +44746,7 @@ index 0a2048f..5c1ad3f 100644
      // GitHub Pages清单优先，官网清单备用；同一缓冲区顺序请求，无并发TLS连接。
      // Prefer GitHub Pages metadata, falling back to the website with one shared buffer and no concurrent TLS clients.
      static const char *const feeds[] = {PICO_OTA_FEED_URL, PICO_OTA_FEED_FALLBACK_URL};
-@@ -266,11 +358,102 @@ static bool header_valid(const uint8_t *data, const pico_release_t *release) {
+@@ -266,11 +359,102 @@ static bool header_valid(const uint8_t *data, const pico_release_t *release) {
          memchr(desc->project_name, 0, sizeof(desc->project_name)) && memchr(desc->version, 0, sizeof(desc->version)) &&
          !strcmp(desc->project_name, current->project_name) && !strcmp(desc->version, release->version);
  }
@@ -44851,7 +44852,7 @@ index 0a2048f..5c1ad3f 100644
      xSemaphoreTake(s_mutex, portMAX_DELAY); *release = s_status->release; xSemaphoreGive(s_mutex);
      const esp_partition_t *target = esp_ota_get_next_update_partition(NULL);
      if (!layout_valid() || !target || target == esp_ota_get_running_partition() || release->size > target->size) {
-@@ -278,7 +461,7 @@ static bool download(void) {
+@@ -278,7 +462,7 @@ static bool download(void) {
      }
      // 两个允许的 HTTPS 源使用同一固定文件名和 SHA，连接失败才切换备用源。
      // Both trusted HTTPS origins use the same immutable name/hash; switch only after connection failure.
@@ -44860,7 +44861,7 @@ index 0a2048f..5c1ad3f 100644
      const char *filename = strrchr(release->url, '/');
      if (!filename || !pico_release_url_valid(release->url)) goto failed;
      char download_urls[2][256];
-@@ -286,13 +469,26 @@ static bool download(void) {
+@@ -286,13 +470,26 @@ static bool download(void) {
          int size = snprintf(download_urls[source], sizeof(download_urls[source]), "%s%s", origins[source], filename + 1);
          if (size < 0 || (size_t)size >= sizeof(download_urls[source])) goto failed;
      }
@@ -44888,7 +44889,7 @@ index 0a2048f..5c1ad3f 100644
      esp_err_t error = ESP_OK;
      if (psa_crypto_init() != PSA_SUCCESS || psa_hash_setup(&hash, PSA_ALG_SHA_256) != PSA_SUCCESS) error = ESP_FAIL;
      size_t total = 0, header_size = 0;
-@@ -300,9 +496,23 @@ static bool download(void) {
+@@ -300,9 +497,23 @@ static bool download(void) {
      int n = -1;
      unsigned retries = 0;
      bool complete = false;
@@ -44912,7 +44913,7 @@ index 0a2048f..5c1ad3f 100644
              if (!client) {
                  download_source = 1;
                  if (atomic_load(&s_cancel) || retries++ >= 3) { error = ESP_FAIL; break; }
-@@ -317,7 +527,11 @@ static bool download(void) {
+@@ -317,7 +528,11 @@ static bool download(void) {
              }
              idle = esp_timer_get_time() + 30000000;
          }
@@ -44925,7 +44926,7 @@ index 0a2048f..5c1ad3f 100644
          if (n <= 0) {
              complete = esp_http_client_is_complete_data_received(client);
              esp_http_client_cleanup(client); client = NULL;
-@@ -330,28 +544,86 @@ static bool download(void) {
+@@ -330,28 +545,86 @@ static bool download(void) {
          }
          if (total + n > release->size) { error = ESP_ERR_INVALID_SIZE; break; }
          size_t used = 0;
@@ -45021,7 +45022,7 @@ index 0a2048f..5c1ad3f 100644
      if (error == ESP_OK && psa_hash_finish(&hash, digest, sizeof(digest), &digest_size) != PSA_SUCCESS) error = ESP_FAIL;
      psa_hash_abort(&hash);
      if (error == ESP_OK) {
-@@ -359,19 +631,81 @@ static bool download(void) {
+@@ -359,19 +632,81 @@ static bool download(void) {
          if (digest_size != 32 || strcasecmp(hex, release->sha256)) error = ESP_ERR_INVALID_RESPONSE;
      }
      if (error != ESP_OK) {
@@ -45107,7 +45108,7 @@ index 0a2048f..5c1ad3f 100644
      return false;
  }
  static void worker(void *unused) {
-@@ -379,16 +713,49 @@ static void worker(void *unused) {
+@@ -379,16 +714,49 @@ static void worker(void *unused) {
      bool owned = false;
      wifi_ps_type_t previous_ps = WIFI_PS_MIN_MODEM;
      bool restore_ps = false;
@@ -45161,7 +45162,7 @@ index 0a2048f..5c1ad3f 100644
      if (atomic_load(&s_cancel)) state(PICO_UPDATE_CANCELLED, "已取消，当前版本保持不变");
      xSemaphoreTake(s_mutex, portMAX_DELAY); s_status->busy = false; ++s_status->revision; xSemaphoreGive(s_mutex);
      xSemaphoreGive(s_done);
-@@ -402,20 +769,41 @@ static esp_err_t start(bool downloading) {
+@@ -402,20 +770,41 @@ static esp_err_t start(bool downloading) {
      xSemaphoreGive(s_mutex);
      if (busy || (downloading && !available)) return ESP_ERR_INVALID_STATE;
      if (s_joinable) { xSemaphoreTake(s_done, portMAX_DELAY); s_joinable = false; }
@@ -45207,7 +45208,7 @@ index 0a2048f..5c1ad3f 100644
      }
      s_joinable = true;
      return ESP_OK;
-@@ -428,6 +816,7 @@ void pico_online_cancel_join(void) {
+@@ -428,6 +817,7 @@ void pico_online_cancel_join(void) {
          xSemaphoreTake(s_done, portMAX_DELAY); s_joinable = false;
      }
      s_verified = NULL;
