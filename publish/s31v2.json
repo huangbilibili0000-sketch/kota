@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko78",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko78.bin",
+  "version": "2.0.0-rc118-koko79",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko79.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-104/metalio47/kiikoread-metalio47-2.0.0-rc118-koko78.bin",
-  "sha256": "2aab56a5e241505c596c67e00e1eec58c6d265f21ea95cb076ec93a08aa9b901",
-  "size": 4516160,
+  "source_path": "run-105/metalio47/kiikoread-metalio47-2.0.0-rc118-koko79.bin",
+  "sha256": "b75da025677d926272d228864f381871c656e9b2d52142439c2b19d81e125805",
+  "size": 4517584,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko78 內測版\n開機頁換 iMao Logo：水波紋浮現、載入後漸淡三步淡出到首頁，不黑轉白大閃。\n（含 koko77 全部內容）",
-  "nonce": "2026-12-18T18:46+08:00"
+  "notes": "2.0 koko79 內測版\n票根標題刪 kiikoread、閱左邊加線條肉球；開機 Logo 停 2 秒直接淡出首頁不閃。\n（含 koko78 全部內容）",
+  "nonce": "2026-12-18T19:14+08:00"
 }
