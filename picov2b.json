@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi33",
+  "version": "2.0.0-rc110-kopi34",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi33.bin",
-  "sha256": "2abad9c18c6cf1bf466b191d157297b07a8aaf828857bce4680f680b6c634d91",
-  "notes": "小紙 2.0 kopi33 內測版\n系統更新頁用語：系統更新、記憶卡更新、更新包。",
-  "size": 3446320
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi34.bin",
+  "sha256": "21d02ce45c82d2ca61261c6a659f70a3e33be1f5849ce470b2be37e353c12294",
+  "notes": "小紙 2.0 kopi34 內測版\n網路連線與時間、更新與恢復、本機檢測上移。",
+  "size": 3446416
 }
