@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko64",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko64.bin",
+  "version": "2.0.0-rc118-koko65",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko65.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-88/metalio47/kiikoread-metalio47-2.0.0-rc118-koko64.bin",
-  "sha256": "3acb5de3da6b3204b4d57f87fb9edcb912ac5231373c275f53f1395274309858",
-  "size": 4469040,
+  "source_path": "run-89/metalio47/kiikoread-metalio47-2.0.0-rc118-koko65.bin",
+  "sha256": "ad6442355025abb032cdd9f17d508488ef50930199e57df239c330105c3b577c",
+  "size": 4469104,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko64 內測版\nOTA 下載卡死防禦、鎖屏解鎖淡入淡出。\n網路連線與時間、更新與恢復、本機檢測上移。\n（含 koko63 全部內容）",
-  "nonce": "2026-12-18T08:40+08:00"
+  "notes": "2.0 koko65 內測版\n鎖屏解鎖淡入淡出底部黑條修。\n（含 koko64 全部內容）",
+  "nonce": "2026-12-18T08:54+08:00"
 }
