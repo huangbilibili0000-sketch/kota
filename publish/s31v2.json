@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko72",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko72.bin",
+  "version": "2.0.0-rc118-koko73",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko73.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-96/metalio47/kiikoread-metalio47-2.0.0-rc118-koko72.bin",
-  "sha256": "d83c9f3b408d20b9ec80924113aa38a45c1a2e18de817cafef382357641a79f0",
-  "size": 4471440,
+  "source_path": "run-97/metalio47/kiikoread-metalio47-2.0.0-rc118-koko73.bin",
+  "sha256": "4b9c8649d4e8e7c6e645aa6be88fed052fe696e06080fdf9ab620e05fff86ae4",
+  "size": 4471488,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko72 內測版\n設定展開間隔對齊、本機檢測獨立列。\n（含 koko71 全部內容）",
-  "nonce": "2026-12-18T10:52+08:00"
+  "notes": "2.0 koko73 內測版\n設定摺疊點開不跑位、標題不跳。\n（含 koko72 全部內容）",
+  "nonce": "2026-12-18T11:13+08:00"
 }
