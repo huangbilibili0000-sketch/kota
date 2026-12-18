@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi42",
+  "version": "2.0.0-rc110-kopi46",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi42-stable.bin",
-  "sha256": "76965b19e82e0b5c7434cca731acfdc91840f433639d06424abac57dd3c9cd9f",
-  "notes": "小紙 2.0 kopi42 正式版\n充電每秒輪詢逐格上升，本機檢測加即時行。",
-  "size": 3448336
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi46-stable.bin",
+  "sha256": "84c65f48f82c02edbbb868cd99c38037066e049f4179b2c5a1bec2df9bd55711",
+  "notes": "小紙 2.0 kopi46 正式版\n票根標題改回文字，閱讀票根靠左，橫線補回。",
+  "size": 3535200
 }
