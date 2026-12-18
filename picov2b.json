@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi34",
+  "version": "2.0.0-rc110-kopi35",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi34.bin",
-  "sha256": "21d02ce45c82d2ca61261c6a659f70a3e33be1f5849ce470b2be37e353c12294",
-  "notes": "小紙 2.0 kopi34 內測版\n網路連線與時間、更新與恢復、本機檢測上移。",
-  "size": 3446416
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi35.bin",
+  "sha256": "6b55db084892768566ba327c39e2f7f1eaacc884a609f9f4e3eab6b493c00ea4",
+  "notes": "小紙 2.0 kopi35 內測版\n充電方向判讀統一，充電逐格上升。",
+  "size": 3446528
 }
