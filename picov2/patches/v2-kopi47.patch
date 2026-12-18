@@ -5859,10 +5859,10 @@ index 9e533e5..7b01588 100644
          const int folders[]={0,2,1};s_folder=folders[i];s_file_selecting=false;s_batch_count=0;scan_folder(s_folder);return APP_REDRAW_PAGE;
 diff --git a/boards/pico/src/main/apps/app_readest.c b/boards/pico/src/main/apps/app_readest.c
 new file mode 100644
-index 0000000..a00d6eb
+index 0000000..787fbae
 --- /dev/null
 +++ b/boards/pico/src/main/apps/app_readest.c
-@@ -0,0 +1,795 @@
+@@ -0,0 +1,797 @@
 +/*
 + * SPDX-License-Identifier: Apache-2.0
 + *
@@ -6525,7 +6525,9 @@ index 0000000..a00d6eb
 +    else start_job(JOB_LOGIN);
 +}
 +
-+static void on_exit(app_ctx_t *ctx) {
++// 函式名不可叫 on_exit：newlib stdlib.h 已宣告 int on_exit(void (*)(int, void *), void *)，
++// 同名 static 定義型別衝突，kopi47 CI 編譯失敗（其他頁面也都避開此名；照無名 koko84 修法）。
++static void readest_exit(app_ctx_t *ctx) {
 +    (void)ctx;
 +    s_cancel = true;
 +    ui_keyboard_end();
@@ -6655,7 +6657,7 @@ index 0000000..a00d6eb
 +    .persistent_navigation = true, .white_child_transition = true,
 +    .navigation_enabled = nav_enabled, .navigation_visible = nav_visible,
 +    .menu_handle_enabled = menu_off,
-+    .on_enter = on_enter, .on_exit = on_exit,
++    .on_enter = on_enter, .on_exit = readest_exit,
 +    .render = render, .on_gesture = on_gesture, .on_tick = on_tick,
 +};
 diff --git a/boards/pico/src/main/apps/app_transfer.c b/boards/pico/src/main/apps/app_transfer.c
