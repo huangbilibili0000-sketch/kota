@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko77",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko77.bin",
+  "version": "2.0.0-rc118-koko78",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko78.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-102/metalio47/kiikoread-metalio47-2.0.0-rc118-koko77.bin",
-  "sha256": "675bf28e429e54fda25a8947b91fa21fcd2eadd2ce468adbdd7028f78042112c",
-  "size": 4473296,
+  "source_path": "run-104/metalio47/kiikoread-metalio47-2.0.0-rc118-koko78.bin",
+  "sha256": "2aab56a5e241505c596c67e00e1eec58c6d265f21ea95cb076ec93a08aa9b901",
+  "size": 4516160,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko77 內測版\nOTA 校驗/寫入防凍結：麵包屑細分、寫入切片放大、60 秒看門狗自動重開。\n（含 koko76 全部內容）",
-  "nonce": "2026-12-18T12:48+08:00"
+  "notes": "2.0 koko78 內測版\n開機頁換 iMao Logo：水波紋浮現、載入後漸淡三步淡出到首頁，不黑轉白大閃。\n（含 koko77 全部內容）",
+  "nonce": "2026-12-18T18:46+08:00"
 }
