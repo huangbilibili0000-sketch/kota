@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko65",
+  "version": "2.0.0-rc118-koko66",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko65.bin",
-  "sha256": "ad6442355025abb032cdd9f17d508488ef50930199e57df239c330105c3b577c",
-  "notes": "2.0 koko65 內測版\n鎖屏解鎖淡入淡出底部黑條修。\n（含 koko64 全部內容）",
-  "size": 4469104
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko66.bin",
+  "sha256": "f5cde54ce669a5522b7887cc752819e23ccb492755043d9019c09719d3f1d946",
+  "notes": "2.0 koko66 內測版\n分頁切換淡入淡出、本機檢測充電時長、檢查更新守門修。\n（含 koko65 全部內容）",
+  "size": 4470176
 }
