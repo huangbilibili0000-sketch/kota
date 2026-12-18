@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko71",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko71.bin",
+  "version": "2.0.0-rc118-koko72",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko72.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-95/metalio47/kiikoread-metalio47-2.0.0-rc118-koko71.bin",
-  "sha256": "1095b45929adc45648d54bc34518ceffb591a250fff37620f58ca8fdc84c607b",
-  "size": 4471200,
+  "source_path": "run-96/metalio47/kiikoread-metalio47-2.0.0-rc118-koko72.bin",
+  "sha256": "d83c9f3b408d20b9ec80924113aa38a45c1a2e18de817cafef382357641a79f0",
+  "size": 4471440,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko71 內測版\n設定頁分組可收起展開。\n（含 koko70 全部內容）",
-  "nonce": "2026-12-18T10:36+08:00"
+  "notes": "2.0 koko72 內測版\n設定展開間隔對齊、本機檢測獨立列。\n（含 koko71 全部內容）",
+  "nonce": "2026-12-18T10:52+08:00"
 }
