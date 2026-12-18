@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi43",
+  "bin": "Pico-update_2.0.0-rc110-kopi43.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-55/pico/kiikoread-pico-2.0.0-rc110-kopi43.bin",
+  "sha256": "4c4f615959720637cadccc64e9a64c4573ccb9ffa3173c47f93552df9499fb6b",
+  "size": 3491184,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi43 內測版\n開機頁面換 iMao Logo，水波紋顯示、淡出到首頁。",
+  "nonce": "04040fca8fa2b1564947f1b869a9f4c3"
+}
