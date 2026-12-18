@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi41",
+  "bin": "Pico-update_2.0.0-rc110-kopi41.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-53/pico/kiikoread-pico-2.0.0-rc110-kopi41.bin",
+  "sha256": "82fb654bd8e1b89411e31cdee9bc7f6f73605b1266d5c49c3b9dcb6d926f2319",
+  "size": 3447760,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi41 內測版\n設定分組固定錨點不跑位，本機檢測波形圖示。",
+  "nonce": "kopi41-20261218-a1"
+}
