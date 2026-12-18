@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi38",
+  "bin": "Pico-update_2.0.0-rc110-kopi38-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-50/pico-stable/kiikoread-pico-2.0.0-rc110-kopi38-stable.bin",
+  "sha256": "7ba9b1113c290a08b63eb6369ed4eaadb7f61efd7ae1a9bf4618b9dc67b0237e",
+  "size": 3446768,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi38 正式版\n底欄波形恢復、充電判讀、OTA 加速。",
+  "stable_approved": true,
+  "nonce": "kopi38-stable-20261218-a1"
+}
