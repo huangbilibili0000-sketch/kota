@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi53",
+  "version": "2.0.0-rc110-kopi54",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi53.bin",
-  "sha256": "405fa236d3590c0ceb74cf5517299ff246623bf5f0875706a9e50d0f32d6c8c0",
-  "notes": "小紙 2.0 kopi53 內測版\nWiFi/OTA 記憶體修正：Readest 書單移 SPIRAM，低記憶體降緩衝。",
-  "size": 3549984
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi54.bin",
+  "sha256": "9b8d08a19b797e6275f048eafd5fdc1f53c6a7e1e6aef00eb37916d61f142db5",
+  "notes": "小紙 2.0 kopi54 內測版\nReadest 下載閃屏修正：進度只更新狀態列，不整屏刷新。",
+  "size": 3550352
 }
