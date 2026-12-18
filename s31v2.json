@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko81",
+  "version": "2.0.0-rc118-koko82",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko81.bin",
-  "sha256": "601e472950aa24946b2a7b8ceeb7b0ff81e4e224e8afe5bfc2d33eb56315cace",
-  "notes": "2.0 koko81 內測版\n票根 logo 小一半靠左、下面線條取消；首頁目前閱讀圓弧角；開機 Logo 查修停 2 秒淡出；關機畫面放 iMao logo。\n（含 koko80 全部內容）",
-  "size": 4560992
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko82.bin",
+  "sha256": "a8fbbfd3316244c1ac43b7686237f0460c38bfd019d20f255c732646154fe408",
+  "notes": "2.0 koko82 內測版\n長按開機不再跳滑動關機選單；票根改回文字「閱讀票根」靠左、下方橫線補回（透明/書封都修）。\n（含 koko81 全部內容）",
+  "size": 4559552
 }
