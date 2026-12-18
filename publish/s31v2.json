@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko73",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko73.bin",
+  "version": "2.0.0-rc118-koko74",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko74.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-97/metalio47/kiikoread-metalio47-2.0.0-rc118-koko73.bin",
-  "sha256": "4b9c8649d4e8e7c6e645aa6be88fed052fe696e06080fdf9ab620e05fff86ae4",
-  "size": 4471488,
+  "source_path": "run-98/metalio47/kiikoread-metalio47-2.0.0-rc118-koko74.bin",
+  "sha256": "77a59b830f2052820d650200073b3b0052cc908688a76e89f32fd7c95862865c",
+  "size": 4472288,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko73 內測版\n設定摺疊點開不跑位、標題不跳。\n（含 koko72 全部內容）",
-  "nonce": "2026-12-18T11:13+08:00"
+  "notes": "2.0 koko74 內測版\n設定展開標題卡照小紙、本機檢測波形圖示、OTA 整包下載防當機。\n（含 koko73 全部內容）",
+  "nonce": "2026-12-18T11:35+08:00"
 }
