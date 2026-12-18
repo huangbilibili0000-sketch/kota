@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi52",
+  "bin": "Pico-update_2.0.0-rc110-kopi52.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-68/pico/kiikoread-pico-2.0.0-rc110-kopi52.bin",
+  "sha256": "b56ed6ade65ea6791fabc3515ad6ba77ddedb09e32b66b65d41b9f411617d6e3",
+  "size": 3549776,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi52 內測版\nReadest 下載 404 修正：雲端無檔明示、id 重組重試。",
+  "nonce": "ac379086508cdffc58e83f51477ee82e"
+}
