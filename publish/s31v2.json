@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko105",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko105.bin",
+  "version": "2.0.0-rc118-koko106",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko106.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-140/metalio47/kiikoread-metalio47-2.0.0-rc118-koko105.bin",
-  "sha256": "5e4dcb9576b7316dcce19b9ca2bcb41539f0ce707ff22ed60c96a975bdbdfff6",
-  "size": 4584176,
+  "source_path": "run-141/metalio47/kiikoread-metalio47-2.0.0-rc118-koko106.bin",
+  "sha256": "385d94855717ea89d0eec4cd23f469c9a8f65952cf77cf7bf09213471cb446f4",
+  "size": 4584800,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko105 內測版\nReadest 下載關 WiFi 省電（同小紙），不再卡卡；含 koko104。",
-  "nonce": "koko105-beta-20261219-a1"
+  "notes": "2.0 koko106 內測版\nReadest 下載只刷進度列（不卡、少殘影）；票根封面不再不見；含 koko105。",
+  "nonce": "koko106-beta-20261219-a1"
 }
