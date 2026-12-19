@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko98",
+  "version": "2.0.0-rc118-koko100",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko98.bin",
-  "sha256": "319fdb42d1c0599414c79f0967eefb30ba8e3f93ba27b20ce844bc3446c8004f",
-  "notes": "2.0 koko98 內測版\n亮度/色溫改左－右＋按鈕，每次 10%（0–100）；含 koko97 刪除票根閱讀記錄、koko96 修開鎖屏當機與底欄閃黑。",
-  "size": 4584160
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko100.bin",
+  "sha256": "865c569a0f656b77d20708d793595565085ed529adf4b198ec8a6639361c1603",
+  "notes": "2.0 koko100 內測版\n鎖屏淡入整屏一次、底欄不閃黑；亮度/色溫內縮、5% 一檔；票根累計閱讀同今日字級；開機中照系統字體。",
+  "size": 4584320
 }
