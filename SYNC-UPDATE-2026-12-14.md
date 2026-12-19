@@ -243,3 +243,4 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - sleep.c erase_ticket_paper：底欄在下（x=2 處 1156 為 14、1092 為 15）時擦白只到 1096。
 - app_device_settings.c：更新與恢復 5 列，「删除票根阅读记录」在恢復出廠上方（點兩次），main/book/book_ticket_data.inc 加 book_ticket_clear_records（無名 koko97 同函式）。
 - app_readest.c sanitize_filename 同無名 koko102 修正。實機待驗。下一號 kopi60。
+- 無名 koko103（run-138，上 s31v2.json）：Readest job_download 重試 2→4 次，重試前 2/4/6 秒退避＋ensure_online＋free_heap_for_tls（實機 R HTTP 0 1792KB：第一次下載中斷、第二次取址 HTTP 0 即放棄）。main/apps/app_book.c inline_ink_gray 在 METALIO47 套 gamma 1.4 LUT（koko101 完整 48 相後封面仍比小紙亮，判定面板灰階響應差）。檔名少字待使用者確認是否 koko102 下載。下一號 koko104。
