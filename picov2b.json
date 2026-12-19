@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi58",
+  "version": "2.0.0-rc110-kopi59",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi58.bin",
-  "sha256": "a884cdd9dfb8ea345c313b9983e8577ea2cb30472d7ac9fdfdb3ffe907cd0033",
-  "notes": "小紙 2.0 kopi58 內測版\nReadest 下載不再整屏黑閃；充電尾段電量慢爬不再卡住。",
-  "size": 3551072
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi59.bin",
+  "sha256": "c8d5f9991bb27d936c847776a25f3f1accf4c2140a7551742aeeca3ce741c1bc",
+  "notes": "小紙 2.0 kopi59 內測版\n鎖屏底欄不再閃黑/殘影、票根陰影變淡；加「刪除票根閱讀記錄」；Readest 檔名不再少最後一字。",
+  "size": 3551968
 }
