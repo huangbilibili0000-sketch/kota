@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi55",
+  "version": "2.0.0-rc110-kopi56",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi55.bin",
-  "sha256": "cf1a3779d5dffe8497eacce1719e901b47852b2ea38a6ba9498ebe2175f5daef",
-  "notes": "小紙 2.0 kopi55 內測版\n封面灰階抬亮：首頁與票根封面中間調不再糊黑。",
-  "size": 3550640
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi56.bin",
+  "sha256": "aa924dbeeb173fd1841118063313b9cc3cfaf933501ca8657d80d01998fa93e1",
+  "notes": "小紙 2.0 kopi56 內測版\nReadest 取址/完成狀態只刷狀態列，下載不再整屏白閃。",
+  "size": 3550912
 }
