@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko106",
+  "version": "2.0.0-rc118-koko108",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko106.bin",
-  "sha256": "385d94855717ea89d0eec4cd23f469c9a8f65952cf77cf7bf09213471cb446f4",
-  "notes": "2.0 koko106 內測版\nReadest 下載只刷進度列（不卡、少殘影）；票根封面不再不見；含 koko105。",
-  "size": 4584800
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko108.bin",
+  "sha256": "49e607494e0db2392a913310e83713233a14b73c43e0cf5f3177da104d398d66",
+  "notes": "2.0 koko108 內測版\n檔案批次刪除後切頁底欄會更新；Readest 斷線續傳不從頭下載、本機檢測加上次下載診斷。",
+  "size": 4585888
 }
