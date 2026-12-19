@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi62",
+  "bin": "Pico-update_2.0.0-rc110-kopi62-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-78/pico-stable/kiikoread-pico-2.0.0-rc110-kopi62-stable.bin",
+  "sha256": "4bff314d73813470b74d01b0719cae3b4548b595dabd35de6f367ec0cbc81697",
+  "size": 3552240,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "stable_approved": true,
+  "notes": "小紙 2.0 kopi62 正式版\n本機檢測加內部記憶體行；含 kopi61 全部內容。",
+  "nonce": "kopi62-stable-20261219-a1"
+}
