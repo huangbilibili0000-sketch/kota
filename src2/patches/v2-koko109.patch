@@ -68695,6 +68695,22 @@ index d47fd6c..6ff6463 100644
      puts("PASS: recovery page never deletes on first tap; cancellation/Home remain usable; exact-file guard; absent card retry; directory/backup refusal; I/O failure; missing file; progress cleanup; internal-flash gate");
  }
  '''
+diff --git a/tools/build_firmware.py b/tools/build_firmware.py
+index d97c673..ca5cdee 100644
+--- a/tools/build_firmware.py
++++ b/tools/build_firmware.py
+@@ -293,7 +293,10 @@ def build_one(board, args):
+     with (work / 'build.log').open('w', encoding='utf-8', errors='replace') as log:
+         result = subprocess.run(command, cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT)
+     if result.returncode:
+-        print((work / 'build.log').read_text(errors='replace')[-8000:])
++        text = (work / 'build.log').read_text(errors='replace')
++        errs = [l for l in text.splitlines() if 'error:' in l or 'FAILED:' in l or 'undefined reference' in l]
++        print('\n'.join(errs[:60]))  # koko109：先印錯誤行，免得被 8000 字尾巴淹沒
++        print(text[-8000:])
+         raise RuntimeError(f'{board} build failed; see {work / "build.log"}')
+     result = export(build, args.output.resolve() / 'packages' / board, board)
+     print(json.dumps(result, ensure_ascii=False))
 diff --git a/tools/dashboard_clock_host_test.py b/tools/dashboard_clock_host_test.py
 index bfda8a5..4fed732 100644
 --- a/tools/dashboard_clock_host_test.py
