@@ -252,3 +252,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 無名 koko107（run-142，未發布）：Readest 重試以 Range 續傳（206 才 append，200 整本重下；V 壞檔才刪 part）；本機檢測「上次下載」行（NVS mt_rddl：成敗/階段/嘗試/續傳次數/HTTP/讀取錯誤碼/KB/秒/KB/s/最低內部記憶體）。
 - 無名 koko108（run-143，上 s31v2.json）：display.c main_begin 底欄（MARKER_BOTTOM 以後）front/back 差 >256 bytes 時不凍結底欄、改走一般整屏（檔案批次工具列留在首頁底欄）。下一號 koko109。
 - 無名 koko109（run-146，上 s31v2.json）：Readest part 檔 setvbuf 64KB（PSRAM 常駐 s_wbuf）；上次下載診斷加 網路讀取秒/寫卡秒（snprintf 經 ui_locale_format 巨集有參數上限，須拆段）。tools/build_firmware.py 失敗時先印 error 行。koko108 實測：成功 D 試2 續1 錯-1 5873KB 129s 45KB/s 內存低43/30K。注意：kota 先 reset --hard 再產 patch（已追蹤 patch 會被 reset 蓋掉）。下一號 koko110。
+
+## 無名 koko110（2026-12-19，內測）
+- 實測 koko109：Readest 5873KB 131s，網路 107s、寫卡 1s → 慢在 WiFi 接收，不是 SD。
+- 原因：koko89 起 WiFi init 前內部記憶體 <100K 就一律套省記憶體設定（動態 RX/BA 窗縮小），本機閒置約 87–103K，幾乎每次都被降級。
+- koko110：read_pico_transfer.c 先用完整設定（動態 RX 64、BA 12）init，只有 ESP_ERR_NO_MEM 才 deinit 後退回 lowmem 設定。
