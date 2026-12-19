@@ -263,3 +263,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 鎖屏看門狗（sleep.c）：koko109 實機「保持淺睡＋雙擊解鎖」鎖屏後怎麼按都不醒，長按斷電才救回（程式碼 1，noinit 階段被清）。SLOG_STAGE 加序號，鎖屏期間外層迴圈每圈＋淺睡切片（≤60s）都推進；低優先序 lock_wd 任務每 5 秒檢查，連續 36 次（3 分鐘）沒前進 → esp_restart，保留 noinit 鎖屏階段給本機檢測。根因仍待下次重現看階段。
 - 亮度/色溫按鈕一次 2%（UI_QUICK_STEP_COUNT 50，位置＝round(step×240/50)）。
 - Readest 下載開始大閃：取得下載地址/正在下載/重試/取消/完成改 set_status()，書單頁只局刷狀態列（GL16 diff），不整頁重畫。
+
+## 無名 koko112（2026-12-19，內測，run-151）
+- Readest：ensure_online 自己開 WiFi 時設 s_wifi_owned，readest_exit 等 worker 結束後 read_pico_transfer_stop()（進頁前本來就連著的不關）。下載本來就離頁取消。
+- 下載拿到 HTTP 長度時的 ++s_revision 改成書單頁只推 s_status_revision（局刷狀態列）。實機回報下載到 60% 多仍閃一次，原因未確定，待影片。
+- 快捷選單亮度/色溫圖示拿掉白圓底，進度填過圖示中心用黑線、否則白線；變化段碰到圖示區時把圖示一起局刷。
