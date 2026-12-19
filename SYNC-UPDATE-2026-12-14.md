@@ -234,3 +234,5 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 注意（Claude）：koko97/98 建置 commit 曾用 git reset --soft 造成 s31v2.json 被退回 koko95、koko96/97 bin 被刪；koko98 已重新發布修正。之後一律 reset --hard origin/main 再加檔，且發布後等 publish-ota 跑完再推其他 commit（避免推送撞車）。
 - koko99（run-134，未單獨發布）：冷開機先 app_font_activate_system 再畫開機圖，「開機中」改 ui_text_vc 48（照系統字體/字級，同「已關機」）；英文提示照舊。
 - koko100（run-135，上 s31v2.json）：fade_present_lock 改整屏一趟 ui37（koko96 GL16 全表在變化像素仍走黑，底欄仍黑條紋）；快捷面板 X0 162/LENGTH 360（UI_QUICK_SLIDER_PX 換算），－/＋ 圓鈕中心 129/555（整組在 102–582 內），STEP_POS 12＝5%（21 檔）；票根累計閱讀與今日閱讀同字級（ticket_stat_fit 取兩行較小者，main/book 共用，小紙下次建置同步）。實機待驗。下一號 koko101。
+- koko101（run-136）：底欄黑條根因＝底欄底色 0xe0（14）→票紙 15 白整條都在變，淺灰→白波形先走黑相（koko96/100 換波形無效）；book_ticket.c 透明票根偵測下面是底欄（1096 以下 14 灰＋上方 0xf0）時，票紙壓到底欄的列保留 0xe0。fade_present_lock 仍整屏 ui37。圖片頁 update_display_image_turn 改 E0470_FULL GL16 差分（原 ui37＋快 tick 中灰不到位→封面比小紙亮），圖片頁不再水波紋。開機中改回 koko98 內建字體路徑（koko99 撤回）。
+- koko102（run-137，上 s31v2.json）：Readest sanitize_filename 原本無論是否截斷都刪尾端 UTF-8 字元 → 檔名少最後一字；改只在真截斷時退回字元邊界。小紙 kopi58 app_readest.c 同一 bug（496–497 行）尚未修。下一號 koko103。
