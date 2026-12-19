@@ -53776,10 +53776,10 @@ index 25c09ce..4df2e3c 100644
          framebuffer, y, "源极 VLDO", sy7636a_vldo_name(sy->vldo), "面板 VCOM", aux
 diff --git a/main/apps/app_readest.c b/main/apps/app_readest.c
 new file mode 100644
-index 0000000..f5dceb7
+index 0000000..23d1a82
 --- /dev/null
 +++ b/main/apps/app_readest.c
-@@ -0,0 +1,1262 @@
+@@ -0,0 +1,1281 @@
 +/*
 + * SPDX-License-Identifier: Apache-2.0
 + *
@@ -53940,6 +53940,17 @@ index 0000000..f5dceb7
 +    s_state = st;
 +    if (msg) snprintf(s_message, sizeof(s_message), "%s", ui_tr(msg));
 +    ++s_revision;
++    unlock();
++}
++// koko111：下載流程只換狀態列文字（書單畫面不變）→ 只局刷狀態列，不整頁重畫。
++// 實機：下載一開始「正在取得下載地址／正在下載」各整頁刷一次，大閃一下。
++static unsigned s_status_revision, s_seen_status_revision;
++static void set_status(rs_state_t st, const char *msg) {
++    lock();
++    const bool list_page = s_state == RS_LIST || s_state == RS_BUSY;
++    s_state = st;
++    if (msg) snprintf(s_message, sizeof(s_message), "%s", ui_tr(msg));
++    if (list_page && s_book_count > 0) ++s_status_revision; else ++s_revision;
 +    unlock();
 +}
 +static bool busy(void) { lock(); bool b = s_job != JOB_NONE; unlock(); return b; }
@@ -54667,12 +54678,12 @@ index 0000000..f5dceb7
 +    for (int attempt = 0; attempt < 4 && !ok && !s_cancel; ++attempt) {
 +        s_dg.attempts = (uint8_t)(attempt + 1);
 +        if (attempt) {
-+            set_state(RS_BUSY, "连线中断，正在重试…");
++            set_status(RS_BUSY, "连线中断，正在重试…");
 +            for (int w = 0; w < attempt * 20 && !s_cancel; ++w) vTaskDelay(pdMS_TO_TICKS(100));
 +            if (s_cancel || !ensure_online()) break;
 +            free_heap_for_tls();
 +        }
-+        set_state(RS_BUSY, "正在取得下载地址…");
++        set_status(RS_BUSY, "正在取得下载地址…");
 +        if (!resolve_download_url(&book, dl, 1600)) {
 +            if (s_last_http == 401 || s_last_http == 403) {
 +                heap_caps_free(dl); heap_caps_free(full);
@@ -54686,7 +54697,7 @@ index 0000000..f5dceb7
 +            continue;
 +        }
 +        resolve_location(dl, full, 1600);
-+        set_state(RS_BUSY, "正在下载…");
++        set_status(RS_BUSY, "正在下载…");
 +        struct stat pst;
 +        const size_t have = stat(part, &pst) == 0 && pst.st_size > 0 ? (size_t)pst.st_size : 0;
 +        ok = download_once(full, part, have);
@@ -54697,7 +54708,7 @@ index 0000000..f5dceb7
 +    s_dg.got_kb = (uint32_t)(s_dl_got / 1024); s_dg.total_kb = (uint32_t)(s_dl_total / 1024);
 +    s_dg.ms = (uint32_t)((esp_timer_get_time() - dg_start) / 1000);
 +    dg_save();
-+    if (s_cancel) { unlink(part); set_state(RS_LIST, "已取消下载"); return; }
++    if (s_cancel) { unlink(part); set_status(RS_LIST, "已取消下载"); return; }
 +    // koko86：同名舊檔（壞檔/同名書）存在時 FATFS rename 會失敗，
 +    // 先刪目標再改名；階段碼 M 區分改名失敗。
 +    if (ok) { unlink(path); if (rename(part, path) != 0) { ok = false; s_dl_stage = 'M'; } }
@@ -54721,7 +54732,7 @@ index 0000000..f5dceb7
 +        set_state(RS_ERROR, msg);
 +        return;
 +    }
-+    set_state(RS_LIST, "已下载并加入书架");
++    set_status(RS_LIST, "已下载并加入书架");
 +}
 +
 +// ---------- worker ----------
@@ -54910,22 +54921,30 @@ index 0000000..f5dceb7
 +    }
 +    if (revision != s_seen_revision) {
 +        s_seen_revision = revision;
-+        lock(); s_seen_progress_revision = s_progress_revision; unlock();
++        lock(); s_seen_progress_revision = s_progress_revision; s_seen_status_revision = s_status_revision; unlock();
 +        return APP_REDRAW_PAGE;
 +    }
-+    // koko106：只有下載百分比變 → 只重畫並局刷狀態列。
++    // koko106：只有下載百分比變 → 只重畫並局刷狀態列。koko111：狀態文字變也一樣。
 +    lock();
-+    const bool progress = s_progress_revision != s_seen_progress_revision && s_state == RS_BUSY && s_dl_total;
++    const bool status = s_status_revision != s_seen_status_revision;
++    const bool progress = status ||
++        (s_progress_revision != s_seen_progress_revision && s_state == RS_BUSY && s_dl_total);
 +    char line[200] = {0};
 +    if (progress) {
 +        s_seen_progress_revision = s_progress_revision;
-+        snprintf(line, sizeof(line), "%s %u%%", s_message, (unsigned)(s_dl_done * 100 / s_dl_total));
++        s_seen_status_revision = s_status_revision;
++        if (s_state == RS_BUSY && s_dl_total)
++            snprintf(line, sizeof(line), "%s %u%%", s_message, (unsigned)(s_dl_done * 100 / s_dl_total));
++        else
++            snprintf(line, sizeof(line), "%s", s_message);
 +    }
 +    unlock();
 +    if (progress) {
 +        ui_fill_rect_fast((EpdRect){36, 930, 612, 76}, 0xf0, ctx->fb);
-+        ui_fill_round_rect(ctx->fb, (EpdRect){36, 936, 612, 64}, 18, 0xd8);
-+        ui_text_vc(ctx->fb, 342, 968, 22, line, EPD_DRAW_ALIGN_CENTER, false);
++        if (line[0]) {
++            ui_fill_round_rect(ctx->fb, (EpdRect){36, 936, 612, 64}, 18, 0xd8);
++            ui_text_vc(ctx->fb, 342, 968, 22, line, EPD_DRAW_ALIGN_CENTER, false);
++        }
 +        return APP_REDRAW_AREA;
 +    }
 +    return APP_REDRAW_NONE;
