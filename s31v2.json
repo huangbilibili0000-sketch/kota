@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko91",
+  "version": "2.0.0-rc118-koko92",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko91.bin",
-  "sha256": "24a83e78d19db33d15eb3bf9a7c92b0a62ad67c72e64efc74c9b92c279b350c6",
-  "notes": "2.0 koko91 內測版\nReadest 下載 404 修正：以書籍編號自組取址路徑，雲端無檔案時明確提示重新上傳或換一本。",
-  "size": 4583152
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko92.bin",
+  "sha256": "b61a0a1e1f1d440dc218ff36c67e318294290bc910ce7d77cdd668a6086f36d9",
+  "notes": "2.0 koko92 內測版\nOTA 下載看門狗兩段式：慢網路先取消可重試不整機重開；鎖屏按鍵反應加速。",
+  "size": 4583472
 }
