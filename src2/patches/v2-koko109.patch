@@ -53724,10 +53724,10 @@ index 25c09ce..4df2e3c 100644
          framebuffer, y, "源极 VLDO", sy7636a_vldo_name(sy->vldo), "面板 VCOM", aux
 diff --git a/main/apps/app_readest.c b/main/apps/app_readest.c
 new file mode 100644
-index 0000000..9f1bb30
+index 0000000..f5dceb7
 --- /dev/null
 +++ b/main/apps/app_readest.c
-@@ -0,0 +1,1259 @@
+@@ -0,0 +1,1262 @@
 +/*
 + * SPDX-License-Identifier: Apache-2.0
 + *
@@ -53864,11 +53864,14 @@ index 0000000..9f1bb30
 +    }
 +    if (!ok || !out || !cap) return false;
 +    const unsigned kbps = d.ms ? (unsigned)((uint64_t)d.got_kb * 1000 / d.ms) : 0;
-+    snprintf(out, cap, "上次下载：%s %c 试%u 续%u HTTP%d 错%ld %u/%uKB %us %uKB/s 网络%us 写卡%us 内存低%u/%uK",
++    // snprintf 經 ui_locale_format 巨集包裝，參數數量有上限 → 分兩段。
++    int used = snprintf(out, cap, "上次下载：%s %c 试%u 续%u HTTP%d 错%ld %u/%uKB",
 +             d.ok ? "成功" : "失败", d.stage ? d.stage : '-', d.attempts, d.resumes, d.http, (long)d.rd_err,
-+             (unsigned)d.got_kb, (unsigned)d.total_kb, (unsigned)(d.ms / 1000), kbps,
-+             (unsigned)(d.read_ms / 1000), (unsigned)(d.write_ms / 1000),
-+             (unsigned)d.min_free_k, (unsigned)d.min_blk_k);
++             (unsigned)d.got_kb, (unsigned)d.total_kb);
++    if (used > 0 && (size_t)used < cap)
++        snprintf(out + used, cap - (size_t)used, " %us %uKB/s 网络%us 写卡%us 内存低%u/%uK",
++                 (unsigned)(d.ms / 1000), kbps, (unsigned)(d.read_ms / 1000), (unsigned)(d.write_ms / 1000),
++                 (unsigned)d.min_free_k, (unsigned)d.min_blk_k);
 +    return true;
 +}
 +static char s_dl_error[64]; // koko91：伺服器回的 error 原文（如 Book not found）
