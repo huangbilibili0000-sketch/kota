@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi62",
+  "bin": "Pico-update_2.0.0-rc110-kopi62.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-78/pico/kiikoread-pico-2.0.0-rc110-kopi62.bin",
+  "sha256": "0a3011383b133d0185a068b5372de9a58757338d6945d3b2a3dbb4479fbeb0bd",
+  "size": 3552240,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi62 內測版\n本機檢測加內部記憶體行（取代重複的「按鍵沒接到」）；含 kopi61。",
+  "nonce": "kopi62-beta-20261219-a1"
+}
