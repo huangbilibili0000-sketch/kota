@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi61",
+  "bin": "Pico-update_2.0.0-rc110-kopi61-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-77/pico-stable/kiikoread-pico-2.0.0-rc110-kopi61-stable.bin",
+  "sha256": "ea222a1a2c87b5554ddc62dc723e4b182af4d15f6d80f23b7291bde838633650",
+  "size": 3552064,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "stable_approved": true,
+  "notes": "小紙 2.0 kopi61 正式版\n鎖屏底欄不閃黑、票根陰影/進度條淡灰、累計與今日同字級；刪除票根閱讀記錄；Readest 檔名完整。",
+  "nonce": "kopi61-stable-20261219-a1"
+}
