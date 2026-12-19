@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko111",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko111.bin",
+  "version": "2.0.0-rc118-koko112",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko112.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-149/metalio47/kiikoread-metalio47-2.0.0-rc118-koko111.bin",
-  "sha256": "51ec9c8f70d41184d604368df98c4ebd03930735eb820d036823e9b4bf86784f",
-  "size": 4587104,
+  "source_path": "run-151/metalio47/kiikoread-metalio47-2.0.0-rc118-koko112.bin",
+  "sha256": "fcadb7aff110bb935dfda4b366744f0921497c327f18e85c4fdea7276273b3e9",
+  "size": 4587184,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko111 內測版\n鎖屏卡住 3 分鐘自動重開並記下階段；亮度/色溫按鈕 2% 一檔；Readest 下載開始不再整頁大閃。",
-  "nonce": "koko111-beta-20261219-a1"
+  "notes": "2.0 koko112 內測版\n離開 Readest 自動關掉它開的 WiFi；下載拿到檔案長度不再整頁刷；亮度/色溫圖示拿掉白底。",
+  "nonce": "koko112-beta-20261219-a1"
 }
