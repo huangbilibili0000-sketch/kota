@@ -249,3 +249,5 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 無名 koko105（run-140，上 s31v2.json）：read_pico_transfer.c STA 一律 esp_wifi_set_ps(WIFI_PS_NONE)（原 !network_only 才關，Readest 吃 MIN_MODEM 省電 → 慢/斷；小紙 kopi16 早已如此）。下一號 koko106。
 - 小紙 kopi62（run-78，上 picov2b.json）：本機檢測「按鍵沒接到」（=叫醒其他，IOE 提早醒）換成內部記憶體可用/最大塊＋外存。下一號 kopi63。
 - 無名 koko106（run-141，上 s31v2.json）：app_readest 下載進度改 s_progress_revision，百分比變且 ≥2s 才 APP_REDRAW_AREA 局刷狀態列（GL16 diff）；原每秒整頁重畫。book_ticket cover_load 快取全無時現場解封面。下一號 koko107。
+- 無名 koko107（run-142，未發布）：Readest 重試以 Range 續傳（206 才 append，200 整本重下；V 壞檔才刪 part）；本機檢測「上次下載」行（NVS mt_rddl：成敗/階段/嘗試/續傳次數/HTTP/讀取錯誤碼/KB/秒/KB/s/最低內部記憶體）。
+- 無名 koko108（run-143，上 s31v2.json）：display.c main_begin 底欄（MARKER_BOTTOM 以後）front/back 差 >256 bytes 時不凍結底欄、改走一般整屏（檔案批次工具列留在首頁底欄）。下一號 koko109。
