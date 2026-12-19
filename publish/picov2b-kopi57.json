@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi57",
+  "bin": "Pico-update_2.0.0-rc110-kopi57.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-73/pico/kiikoread-pico-2.0.0-rc110-kopi57.bin",
+  "sha256": "e55def3f6cdeea9d5fb2600602f91ae27fb7a5de11c1305cf0e55bb2110eb82f",
+  "size": 3550816,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi57 內測版\n開機字幕改「開機中」，大小黑度跟已關機一樣。",
+  "nonce": "ec7fc1a34c6f8313900048bebd6c7b06"
+}
