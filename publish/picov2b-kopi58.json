@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi58",
+  "bin": "Pico-update_2.0.0-rc110-kopi58.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-74/pico/kiikoread-pico-2.0.0-rc110-kopi58.bin",
+  "sha256": "a884cdd9dfb8ea345c313b9983e8577ea2cb30472d7ac9fdfdb3ffe907cd0033",
+  "size": 3551072,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi58 內測版\nReadest 下載不再整屏黑閃；充電尾段電量慢爬不再卡住。",
+  "nonce": "17b696dbe3bc913b9794ec0f78c55d99"
+}
