@@ -1,0 +1,17 @@
+943234d169fcd3f4d06b82a12bc0ac29cd3615d2ba065de304ad748f361b8a39  ./kiikoread-pico-2.0.0-rc110-kopi60-USB.zip
+f4202454f04596434ffcd0ff405bf725942ae94d14b2259deab24497aee0a258  ./pico-stable/kiikoread-pico-2.0.0-rc110-kopi60-stable.bin
+c6aec317f836a0b1f6c74c829a986646363db743243af06185db6c14eb6a4b41  ./pico/SHA256SUMS.txt
+b9c9154450a28f0d431072721747ad45b9c4947b41aae9ed24d1771588bbe097  ./pico/bootloader.bin
+b84e104dd31a1ab43a794ff9862f2dd8ff6894553027ddd07b919eb836d80bfe  ./pico/firmware.bin
+49852b93797ae91295c142d7e0b6e5ba5029b53fada396713ebb460f6cdfae9c  ./pico/flash-command.txt
+470461ce519e40f2f360fd79d27ac1bd72a67824db98e86f658cf0f8975c0e68  ./pico/flash_args
+b84e104dd31a1ab43a794ff9862f2dd8ff6894553027ddd07b919eb836d80bfe  ./pico/kiikoread-pico-2.0.0-rc110-kopi60.bin
+3b2a9b186fbf60ac59834c5afe4760c6eaa4893499dce1dbcb8982c7e97a97dc  ./pico/manifest.json
+7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f  ./pico/ota_data_initial.bin
+edba9d92e5fc51c706c12f4b4a5d5d23728ba8fb0fbc00be654f1eccef404bda  ./pico/partitions.bin
+0caeab3fcfcc9d3b73a36680f89f9011e26585f6c5a92efbf2e30c317ffe1721  ./pico/verification.json
+f5bfbe583f3ee0ae26e33d8555dd93efed0cffe70f4776849da211d9d436ff5a  ./pico/使用说明.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./size/archives.json
+932b39fefb10855e93589ab5845bb55c1df16e3a7de51e60187989fb316b89d4  ./size/archives.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./size/files.json
+38f00a9ea274f4148627975f6887e95d38f383bf9d26ce6df8a506987d1d5080  ./size/firmware.map.gz
