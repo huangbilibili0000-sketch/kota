@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi59",
+  "bin": "Pico-update_2.0.0-rc110-kopi59.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-75/pico/kiikoread-pico-2.0.0-rc110-kopi59.bin",
+  "sha256": "c8d5f9991bb27d936c847776a25f3f1accf4c2140a7551742aeeca3ce741c1bc",
+  "size": 3551968,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi59 內測版\n鎖屏底欄不再閃黑/殘影、票根陰影變淡；加「刪除票根閱讀記錄」；Readest 檔名不再少最後一字。",
+  "nonce": "kopi59-beta-20261219-a1"
+}
