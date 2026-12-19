@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko95",
+  "version": "2.0.0-rc118-koko112",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko95-stable.bin",
-  "sha256": "d4cdc14f09f6cf3df39f035bee2e233cc6d500302d4d7c21e483b38176748b2f",
-  "notes": "2.0 koko95 正式版\nReadest 書庫登入/下載；WiFi 記憶體修正；OTA 邊下載邊寫入、100% 後很快重開；首頁放大。",
-  "size": 4582752
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko112-stable.bin",
+  "sha256": "0f59b4b9c834f92256bbb2bd10b9e4cb3e8e1a10d6a26532558abe888ee7b0ec",
+  "notes": "2.0 koko112 正式版\nReadest 下載快約 8 倍、不閃、檔名完整、離開關 WiFi；鎖屏淺睡修正與自救；亮度色溫按鈕 2%；刪除票根閱讀記錄；封面較不亮。",
+  "size": 4587200
 }
