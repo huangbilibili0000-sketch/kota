@@ -12,5 +12,5 @@
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
   "notes": "2.0 koko98 內測版\n亮度/色溫改左－右＋按鈕，每次 10%（0–100）；含 koko97 刪除票根閱讀記錄、koko96 修開鎖屏當機與底欄閃黑。",
-  "nonce": "koko98-beta-20261219-a1"
+  "nonce": "koko98-beta-20261219-a2"
 }
