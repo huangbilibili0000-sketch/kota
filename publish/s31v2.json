@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko110",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko110.bin",
+  "version": "2.0.0-rc118-koko111",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko111.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-147/metalio47/kiikoread-metalio47-2.0.0-rc118-koko110.bin",
-  "sha256": "425c7cb97526f57fa8e7edfc36eeded8cdca74385cbaa17ee48d3a7ecfca88f5",
-  "size": 4586208,
+  "source_path": "run-149/metalio47/kiikoread-metalio47-2.0.0-rc118-koko111.bin",
+  "sha256": "51ec9c8f70d41184d604368df98c4ebd03930735eb820d036823e9b4bf86784f",
+  "size": 4587104,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko110 內測版\nWiFi 連線改回完整接收設定（跟以前一樣），記憶體真的不夠才降級，改善 Readest 下載慢。",
-  "nonce": "koko110-beta-20261219-a1"
+  "notes": "2.0 koko111 內測版\n鎖屏卡住 3 分鐘自動重開並記下階段；亮度/色溫按鈕 2% 一檔；Readest 下載開始不再整頁大閃。",
+  "nonce": "koko111-beta-20261219-a1"
 }
