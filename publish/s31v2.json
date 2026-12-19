@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko93",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko93.bin",
+  "version": "2.0.0-rc118-koko94",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko94.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-126/metalio47/kiikoread-metalio47-2.0.0-rc118-koko93.bin",
-  "sha256": "c956adc70b5aa8fd353291cd3a513db2dce71f2d6131f80f2f04abb1ef40d515",
-  "size": 4582224,
+  "source_path": "run-127/metalio47/kiikoread-metalio47-2.0.0-rc118-koko94.bin",
+  "sha256": "1e61979de258137741a0489ec370144e819ab114be61e656471d8c1bb93653f8",
+  "size": 4582576,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko93 內測版\nOTA 下載凍結修正：移除並行寫入，整包下載校驗後再串行寫入，不再卡在 23%。",
-  "nonce": "2026-12-19T09:42+08:00"
+  "notes": "2.0 koko94 內測版\n鎖屏解鎖崩潰麵包屑、首頁書名放大 1.1 倍書名粗作者細、開機字改「開機中」。",
+  "nonce": "2026-12-19T09:55+08:00"
 }
