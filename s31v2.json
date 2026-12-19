@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko109",
+  "version": "2.0.0-rc118-koko110",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko109.bin",
-  "sha256": "5afb2a3625c418eb2d7cbe50b8dae0e30f1aa7ae3d269d8fee0af10dbee0b285",
-  "notes": "2.0 koko109 內測版\nReadest 寫卡加大緩衝；本機檢測上次下載加網路/寫卡耗時，找慢在哪。",
-  "size": 4586160
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko110.bin",
+  "sha256": "425c7cb97526f57fa8e7edfc36eeded8cdca74385cbaa17ee48d3a7ecfca88f5",
+  "notes": "2.0 koko110 內測版\nWiFi 連線改回完整接收設定（跟以前一樣），記憶體真的不夠才降級，改善 Readest 下載慢。",
+  "size": 4586208
 }
