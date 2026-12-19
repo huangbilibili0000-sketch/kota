@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi55",
+  "bin": "Pico-update_2.0.0-rc110-kopi55.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-71/pico/kiikoread-pico-2.0.0-rc110-kopi55.bin",
+  "sha256": "cf1a3779d5dffe8497eacce1719e901b47852b2ea38a6ba9498ebe2175f5daef",
+  "size": 3550640,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi55 內測版\n封面灰階抬亮：首頁與票根封面中間調不再糊黑。",
+  "nonce": "2aa2c1ed16d82c191674747b93042787"
+}
