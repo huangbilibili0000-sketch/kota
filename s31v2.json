@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko96",
+  "version": "2.0.0-rc118-koko95",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko96.bin",
-  "sha256": "772e65c327ed3b73ac785dce7ca16a499125b0226ab07c17f74a406bf89a17f3",
-  "notes": "2.0 koko96 內測版\n修開鎖屏當機重開（淺睡喚醒螢幕記憶體不足）；鎖屏/解鎖底欄不再閃黑；本機檢測加本次開機原因。",
-  "size": 4583248
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko95.bin",
+  "sha256": "3d22e22e94fe6939b5ec4a3dc08091c4437ea9f6f3548fbec4d48f40db1f0267",
+  "notes": "2.0 koko95 內測版\n恢復最初 OTA：邊下載邊串流寫入，100% 後沒多久就重開。",
+  "size": 4582752
 }
