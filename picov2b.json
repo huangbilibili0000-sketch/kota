@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi61",
+  "version": "2.0.0-rc110-kopi62",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi61.bin",
-  "sha256": "fccf17a08747dc3262188f09fde74532909fea1b7774d01e73c589776949c165",
-  "notes": "小紙 2.0 kopi61 內測版\n票根累計閱讀與今日閱讀同字級、進度條底軌改淡灰；含 kopi59。",
-  "size": 3552064
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi62.bin",
+  "sha256": "0a3011383b133d0185a068b5372de9a58757338d6945d3b2a3dbb4479fbeb0bd",
+  "notes": "小紙 2.0 kopi62 內測版\n本機檢測加內部記憶體行（取代重複的「按鍵沒接到」）；含 kopi61。",
+  "size": 3552240
 }
