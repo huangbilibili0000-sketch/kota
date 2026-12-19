@@ -236,3 +236,10 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - koko100（run-135，上 s31v2.json）：fade_present_lock 改整屏一趟 ui37（koko96 GL16 全表在變化像素仍走黑，底欄仍黑條紋）；快捷面板 X0 162/LENGTH 360（UI_QUICK_SLIDER_PX 換算），－/＋ 圓鈕中心 129/555（整組在 102–582 內），STEP_POS 12＝5%（21 檔）；票根累計閱讀與今日閱讀同字級（ticket_stat_fit 取兩行較小者，main/book 共用，小紙下次建置同步）。實機待驗。下一號 koko101。
 - koko101（run-136）：底欄黑條根因＝底欄底色 0xe0（14）→票紙 15 白整條都在變，淺灰→白波形先走黑相（koko96/100 換波形無效）；book_ticket.c 透明票根偵測下面是底欄（1096 以下 14 灰＋上方 0xf0）時，票紙壓到底欄的列保留 0xe0。fade_present_lock 仍整屏 ui37。圖片頁 update_display_image_turn 改 E0470_FULL GL16 差分（原 ui37＋快 tick 中灰不到位→封面比小紙亮），圖片頁不再水波紋。開機中改回 koko98 內建字體路徑（koko99 撤回）。
 - koko102（run-137，上 s31v2.json）：Readest sanitize_filename 原本無論是否截斷都刪尾端 UTF-8 字元 → 檔名少最後一字；改只在真截斷時退回字元邊界。小紙 kopi58 app_readest.c 同一 bug（496–497 行）尚未修。下一號 koko103。
+
+## 小紙 2.0 kopi59（Claude，2026-12-19，run-75，上 picov2b.json）
+- 基底 kopi58（未套 Claude 本機 kopi59 Readest 下載閃屏 stash，kopi58 實機已不閃）。
+- book_ticket.c（pico）：透明票根（!cover_background）偵測下面是底欄時票紙壓底欄列保留 0xe0（同無名 koko101）；票後陰影 0x80→0xc0（小紙面板同值偏深）。
+- sleep.c erase_ticket_paper：底欄在下（x=2 處 1156 為 14、1092 為 15）時擦白只到 1096。
+- app_device_settings.c：更新與恢復 5 列，「删除票根阅读记录」在恢復出廠上方（點兩次），main/book/book_ticket_data.inc 加 book_ticket_clear_records（無名 koko97 同函式）。
+- app_readest.c sanitize_filename 同無名 koko102 修正。實機待驗。下一號 kopi60。
