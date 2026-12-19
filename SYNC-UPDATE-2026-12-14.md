@@ -225,3 +225,9 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 開機/關機 iMao Logo、票根標題純文字「閱讀票根」於原 k 位置加底線（勿再加爪印/Logo）、首頁目前閱讀卡圓角。
 - kopi42 充電逐格、OTA 下載時間、底欄殘影、設定四組摺疊不跑位。
 - 原則不變：「不要修 a 壞 b」，新功能不得弄壞 WiFi/熱點/OTA/冷開機；離線測試通過不算修好，以使用者實機為準；介面照 kopi68/無名對照，溢出換行不截斷不縮小；閱讀介面除內文外照系統字體。
+
+## 無名 2.0 koko96–98（Claude，2026-12-19）
+- koko95 正式版上 s31v2-stable.json（run-129，v2-koko95-stable.patch）；小紙 kopi58 正式版上 picov2.json（run-74 pico-stable）。
+- koko96（run-131）：實機本機檢測「淺睡 61 次失敗 61（0x101）」＝LCD 喚醒重建 ESP_ERR_NO_MEM（bounce 2×約19KB 內部 DMA，淺睡 free 後被碎片吃掉），LCD 沒起、按鍵解鎖→開鎖屏當機重開。lcd_driver.c bounce/描述符常駐不 free、醒來沿用；deinit 冪等改看 dma_chan/intr。鎖屏淡入底欄 fade_present_lock GC16→GL16（同 FULL 表，白→白不走黑，消底欄黑條）。s_wake_crumb 改 NOINIT＋magic；本機檢測加「本次開機原因＋鎖屏階段」行。
+- koko97（run-132）：升級和恢復空位 3 放「删除票根阅读记录」（row map {0,2,4,3,5}，恢復出廠上方），點兩次確認，book_ticket_clear_records 清 reading_ms＋舊鍵，不動進度。
+- koko98（run-133）：快捷面板亮度/色溫橫條不觸控，左右加「－」「＋」圓鈕（hit 6–9，UI_QUICK_BRIGHT/WARM_DOWN/UP），每次 24 位置＝10%（0–100 共 11 檔），亮度沿用 ui_quick_brightness 曲線，按一次即 commit。實機待驗。src2/PATCH.txt＝v2-koko98.patch。下一號 koko99。
