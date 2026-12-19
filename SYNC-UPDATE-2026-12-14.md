@@ -231,3 +231,6 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - koko96（run-131）：實機本機檢測「淺睡 61 次失敗 61（0x101）」＝LCD 喚醒重建 ESP_ERR_NO_MEM（bounce 2×約19KB 內部 DMA，淺睡 free 後被碎片吃掉），LCD 沒起、按鍵解鎖→開鎖屏當機重開。lcd_driver.c bounce/描述符常駐不 free、醒來沿用；deinit 冪等改看 dma_chan/intr。鎖屏淡入底欄 fade_present_lock GC16→GL16（同 FULL 表，白→白不走黑，消底欄黑條）。s_wake_crumb 改 NOINIT＋magic；本機檢測加「本次開機原因＋鎖屏階段」行。
 - koko97（run-132）：升級和恢復空位 3 放「删除票根阅读记录」（row map {0,2,4,3,5}，恢復出廠上方），點兩次確認，book_ticket_clear_records 清 reading_ms＋舊鍵，不動進度。
 - koko98（run-133）：快捷面板亮度/色溫橫條不觸控，左右加「－」「＋」圓鈕（hit 6–9，UI_QUICK_BRIGHT/WARM_DOWN/UP），每次 24 位置＝10%（0–100 共 11 檔），亮度沿用 ui_quick_brightness 曲線，按一次即 commit。實機待驗。src2/PATCH.txt＝v2-koko98.patch。下一號 koko99。
+- 注意（Claude）：koko97/98 建置 commit 曾用 git reset --soft 造成 s31v2.json 被退回 koko95、koko96/97 bin 被刪；koko98 已重新發布修正。之後一律 reset --hard origin/main 再加檔，且發布後等 publish-ota 跑完再推其他 commit（避免推送撞車）。
+- koko99（run-134，未單獨發布）：冷開機先 app_font_activate_system 再畫開機圖，「開機中」改 ui_text_vc 48（照系統字體/字級，同「已關機」）；英文提示照舊。
+- koko100（run-135，上 s31v2.json）：fade_present_lock 改整屏一趟 ui37（koko96 GL16 全表在變化像素仍走黑，底欄仍黑條紋）；快捷面板 X0 162/LENGTH 360（UI_QUICK_SLIDER_PX 換算），－/＋ 圓鈕中心 129/555（整組在 102–582 內），STEP_POS 12＝5%（21 檔）；票根累計閱讀與今日閱讀同字級（ticket_stat_fit 取兩行較小者，main/book 共用，小紙下次建置同步）。實機待驗。下一號 koko101。
