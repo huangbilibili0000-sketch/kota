@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko97",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko97.bin",
+  "version": "2.0.0-rc118-koko98",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko98.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-132/metalio47/kiikoread-metalio47-2.0.0-rc118-koko97.bin",
-  "sha256": "af200e4328b8953397ba500e6c8daf8efd2b64c10965f38083a4073d1d48c557",
-  "size": 4583664,
+  "source_path": "run-133/metalio47/kiikoread-metalio47-2.0.0-rc118-koko98.bin",
+  "sha256": "319fdb42d1c0599414c79f0967eefb30ba8e3f93ba27b20ce844bc3446c8004f",
+  "size": 4584160,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko97 內測版\n更新與恢復加「刪除票根閱讀記錄」（點兩次確認）；含 koko96：修開鎖屏當機、底欄不閃黑。",
-  "nonce": "koko97-beta-20261219-a1"
+  "notes": "2.0 koko98 內測版\n亮度/色溫改左－右＋按鈕，每次 10%（0–100）；含 koko97 刪除票根閱讀記錄、koko96 修開鎖屏當機與底欄閃黑。",
+  "nonce": "koko98-beta-20261219-a1"
 }
