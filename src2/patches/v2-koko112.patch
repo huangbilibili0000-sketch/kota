@@ -68264,7 +68264,7 @@ index d38538b..20b7847 100644
 +    ui_text(fb, cx, 922, 26, "长按电源键开机", EPD_DRAW_ALIGN_CENTER, false);
  }
 diff --git a/main/ui/ui_quick_menu.c b/main/ui/ui_quick_menu.c
-index 6f08060..2fa5eb6 100644
+index 6f08060..e2b095b 100644
 --- a/main/ui/ui_quick_menu.c
 +++ b/main/ui/ui_quick_menu.c
 @@ -111,8 +111,7 @@ bool ui_quick_menu_draw_button(uint8_t *fb,int button,bool active,bool pressed,E
@@ -68277,7 +68277,7 @@ index 6f08060..2fa5eb6 100644
  #else
  void ui_quick_menu_draw_status(uint8_t *fb) {
      ui_fill_rect_fast((EpdRect){0,0,UI_LOCK_WIDTH,76},UI_GRAY_WHITE,fb);
-@@ -121,37 +120,27 @@ void ui_quick_menu_draw_status(uint8_t *fb) {
+@@ -121,37 +120,31 @@ void ui_quick_menu_draw_status(uint8_t *fb) {
  }
  #if KIIKO_BOARD_METALIO47
  EpdRect ui_quick_slider_change_rect(bool warmth,unsigned before,unsigned after) {
@@ -68303,7 +68303,9 @@ index 6f08060..2fa5eb6 100644
 +    if(before>UI_QUICK_SLIDER_RANGE) before=UI_QUICK_SLIDER_RANGE;
 +    if(after>UI_QUICK_SLIDER_RANGE) after=UI_QUICK_SLIDER_RANGE;
 +    const unsigned lo=before<after?before:after,hi=before<after?after:before;
-+    const int x0=UI_QUICK_SLIDER_PX(lo),x1=UI_QUICK_SLIDER_PX(hi)+1;
++    int x0=UI_QUICK_SLIDER_PX(lo),x1=UI_QUICK_SLIDER_PX(hi)+1;
++    // koko112：圖示黑/白線會隨進度切換，變化段碰到圖示就把整個圖示一起刷。
++    if(lo!=hi && x0<UI_QUICK_SLIDER_THICK) { x0=0; if(x1<UI_QUICK_SLIDER_THICK) x1=UI_QUICK_SLIDER_THICK; }
 +    return (EpdRect){UI_QUICK_SLIDER_X0+x0,UI_QUICK_SLIDER_Y(warmth)+2,lo==hi?0:x1-x0,UI_QUICK_SLIDER_THICK-4};
  }
  void ui_quick_menu_draw_slider(uint8_t *fb,bool warmth,unsigned value) {
@@ -68328,12 +68330,14 @@ index 6f08060..2fa5eb6 100644
 +            epd_draw_pixel(UI_QUICK_SLIDER_X0+x,y0+y,d>=(r-2)*(r-2)?0x50:x<split?0xff:UI_QUICK_FILL_DARK,fb);
 +        }
 +    }
-+    epd_fill_circle(UI_QUICK_SLIDER_X0+r,y0+r,24,UI_GRAY_WHITE,fb);
-+    ui_draw_icon(fb,UI_QUICK_SLIDER_X0+r,y0+r,36,warmth?UI_ICON_CONTRAST:UI_ICON_CHEVRON_RIGHT,UI_GRAY_BLACK);
++    // koko112：圖示不再墊白圓底（白底會蓋住低 % 的進度）；只畫線條，
++    // 圖示下方大半已被白色進度填滿就用黑線，否則落在深色軌道上用白線。
++    ui_draw_icon(fb,UI_QUICK_SLIDER_X0+r,y0+r,36,warmth?UI_ICON_CONTRAST:UI_ICON_CHEVRON_RIGHT,
++                 split>=r?UI_GRAY_BLACK:UI_GRAY_WHITE);
  #else
  
  // 只缓存顶部，展开直接取现有画面，收起精确还原；圆键也从清晰底图折射。
-@@ -165,16 +154,10 @@ static uint8_t *save_underlay(const uint8_t *fb) {
+@@ -165,16 +158,10 @@ static uint8_t *save_underlay(const uint8_t *fb) {
          if(at&1)saved[at/2]|=(uint8_t)(v<<4);else saved[at/2]=v;
  #endif
      }
@@ -68352,7 +68356,7 @@ index 6f08060..2fa5eb6 100644
  #if KIIKO_BOARD_METALIO47
  #else
  bool ui_quick_menu_restore(uint8_t *fb) {
-@@ -238,6 +221,14 @@ void ui_quick_menu_draw(uint8_t *fb,bool wifi,bool bluetooth,bool soften_text) {
+@@ -238,6 +225,14 @@ void ui_quick_menu_draw(uint8_t *fb,bool wifi,bool bluetooth,bool soften_text) {
      if(s_key_pixels)for(unsigned i=0;i<4;++i)save_tile(fb,key_rect(i),s_key_pixels+i*KEY_BYTES);
      for(unsigned i=0;i<4;++i){EpdRect dirty;ui_quick_menu_draw_button(fb,i,(i==0&&wifi)||(i==1&&bluetooth)||(i==3&&frontlight),false,&dirty);}
      ui_quick_menu_draw_slider(fb,false,ui_quick_brightness_position(brightness));ui_quick_menu_draw_slider(fb,true,warmth);
