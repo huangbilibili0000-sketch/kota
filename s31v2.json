@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko102",
+  "version": "2.0.0-rc118-koko103",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko102.bin",
-  "sha256": "f60afc0445ed4c919f51f780a2bb96a63d711fa5ccf7aa96336751490339a1f9",
-  "notes": "2.0 koko102 內測版\nReadest 下載檔名不再少最後一個字；含 koko101：鎖屏底欄不閃黑、封面不偏亮、開機中內建字體。",
-  "size": 4584016
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko103.bin",
+  "sha256": "b254d07e7cb86a04a4fe549e2a79884578efd96b3a39f44a593e7b7c73486b53",
+  "notes": "2.0 koko103 內測版\nReadest 下載斷線自動重試最多 4 次；閱讀圖片/封面中間調壓暗，不再太亮。",
+  "size": 4584400
 }
