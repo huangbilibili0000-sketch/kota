@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko95",
+  "version": "2.0.0-rc118-koko98",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko95.bin",
-  "sha256": "3d22e22e94fe6939b5ec4a3dc08091c4437ea9f6f3548fbec4d48f40db1f0267",
-  "notes": "2.0 koko95 內測版\n恢復最初 OTA：邊下載邊串流寫入，100% 後沒多久就重開。",
-  "size": 4582752
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko98.bin",
+  "sha256": "319fdb42d1c0599414c79f0967eefb30ba8e3f93ba27b20ce844bc3446c8004f",
+  "notes": "2.0 koko98 內測版\n亮度/色溫改左－右＋按鈕，每次 10%（0–100）；含 koko97 刪除票根閱讀記錄、koko96 修開鎖屏當機與底欄閃黑。",
+  "size": 4584160
 }
