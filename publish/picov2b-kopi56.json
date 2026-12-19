@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi56",
+  "bin": "Pico-update_2.0.0-rc110-kopi56.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-72/pico/kiikoread-pico-2.0.0-rc110-kopi56.bin",
+  "sha256": "aa924dbeeb173fd1841118063313b9cc3cfaf933501ca8657d80d01998fa93e1",
+  "size": 3550912,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi56 內測版\nReadest 取址/完成狀態只刷狀態列，下載不再整屏白閃。",
+  "nonce": "786f5ec82204bd8e881334632cbcc3ed"
+}
