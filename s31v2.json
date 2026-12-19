@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko101",
+  "version": "2.0.0-rc118-koko102",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko101.bin",
-  "sha256": "34c684406c1320877633deedd22380d203667a294273efd4f6f97fafe88366c7",
-  "notes": "2.0 koko101 內測版\n透明票根鎖屏底欄不再閃黑；圖片頁/封面改完整灰階不偏亮；開機中改回內建字體。",
-  "size": 4583984
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko102.bin",
+  "sha256": "f60afc0445ed4c919f51f780a2bb96a63d711fa5ccf7aa96336751490339a1f9",
+  "notes": "2.0 koko102 內測版\nReadest 下載檔名不再少最後一個字；含 koko101：鎖屏底欄不閃黑、封面不偏亮、開機中內建字體。",
+  "size": 4584016
 }
