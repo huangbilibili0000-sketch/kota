@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko77",
+  "version": "2.0.0-rc118-koko95",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko77-stable.bin",
-  "sha256": "6d4d455a783233be1cfc64319fc798174faf7b9af36f6c2ddde61d37e7ae4ba4",
-  "notes": "2.0 koko77 正式版\nOTA 校驗/寫入防凍結：麵包屑細分、寫入切片放大、60 秒看門狗自動重開。\n（含 koko76 全部內容）",
-  "size": 4473312
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko95-stable.bin",
+  "sha256": "d4cdc14f09f6cf3df39f035bee2e233cc6d500302d4d7c21e483b38176748b2f",
+  "notes": "2.0 koko95 正式版\nReadest 書庫登入/下載；WiFi 記憶體修正；OTA 邊下載邊寫入、100% 後很快重開；首頁放大。",
+  "size": 4582752
 }
