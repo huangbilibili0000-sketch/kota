@@ -257,3 +257,9 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 實測 koko109：Readest 5873KB 131s，網路 107s、寫卡 1s → 慢在 WiFi 接收，不是 SD。
 - 原因：koko89 起 WiFi init 前內部記憶體 <100K 就一律套省記憶體設定（動態 RX/BA 窗縮小），本機閒置約 87–103K，幾乎每次都被降級。
 - koko110：read_pico_transfer.c 先用完整設定（動態 RX 64、BA 12）init，只有 ESP_ERR_NO_MEM 才 deinit 後退回 lowmem 設定。
+- koko110 實測：Readest 5873KB 16s、354KB/s、網路 11s（koko109 為 131s/44KB/s）→ WiFi 降級確認是主因，已解。
+
+## 無名 koko111（2026-12-19，內測，run-149）
+- 鎖屏看門狗（sleep.c）：koko109 實機「保持淺睡＋雙擊解鎖」鎖屏後怎麼按都不醒，長按斷電才救回（程式碼 1，noinit 階段被清）。SLOG_STAGE 加序號，鎖屏期間外層迴圈每圈＋淺睡切片（≤60s）都推進；低優先序 lock_wd 任務每 5 秒檢查，連續 36 次（3 分鐘）沒前進 → esp_restart，保留 noinit 鎖屏階段給本機檢測。根因仍待下次重現看階段。
+- 亮度/色溫按鈕一次 2%（UI_QUICK_STEP_COUNT 50，位置＝round(step×240/50)）。
+- Readest 下載開始大閃：取得下載地址/正在下載/重試/取消/完成改 set_status()，書單頁只局刷狀態列（GL16 diff），不整頁重畫。
