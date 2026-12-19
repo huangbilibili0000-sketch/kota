@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi61",
+  "bin": "Pico-update_2.0.0-rc110-kopi61.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-77/pico/kiikoread-pico-2.0.0-rc110-kopi61.bin",
+  "sha256": "fccf17a08747dc3262188f09fde74532909fea1b7774d01e73c589776949c165",
+  "size": 3552064,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi61 內測版\n票根累計閱讀與今日閱讀同字級、進度條底軌改淡灰；含 kopi59。",
+  "nonce": "kopi61-beta-20261219-a1"
+}
