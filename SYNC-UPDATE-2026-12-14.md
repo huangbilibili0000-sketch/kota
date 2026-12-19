@@ -246,3 +246,4 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 無名 koko103（run-138，上 s31v2.json）：Readest job_download 重試 2→4 次，重試前 2/4/6 秒退避＋ensure_online＋free_heap_for_tls（實機 R HTTP 0 1792KB：第一次下載中斷、第二次取址 HTTP 0 即放棄）。main/apps/app_book.c inline_ink_gray 在 METALIO47 套 gamma 1.4 LUT（koko101 完整 48 相後封面仍比小紙亮，判定面板灰階響應差）。檔名少字待使用者確認是否 koko102 下載。下一號 koko104。
 - 小紙 kopi60（run-76，未發布）票根累計/今日同字級；kopi61（run-77，上 picov2b.json）另加進度條底軌 0xc0。下一號 kopi62。
 - 無名 koko104（run-139，上 s31v2.json）：transfer_s31_lowmem_receive_config 改保留 AMPDU RX（rx_ba_win 6、static RX 6），AMPDU TX/AMSDU 仍關；掃描與 cover_lookup 在 lowmem 之後再套 cover 設定（照舊不聚合）。原因：Readest sta-start heap 65K<100K 一律走 lowmem，AMPDU 全關 → 下載慢且常斷。ui_contrast_gray（METALIO47）加 gamma 1.4 LUT（首頁卡片/票根/書架/儀表封面）。下一號 koko105。
+- 無名 koko105（run-140，上 s31v2.json）：read_pico_transfer.c STA 一律 esp_wifi_set_ps(WIFI_PS_NONE)（原 !network_only 才關，Readest 吃 MIN_MODEM 省電 → 慢/斷；小紙 kopi16 早已如此）。下一號 koko106。
