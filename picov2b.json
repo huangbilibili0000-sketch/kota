@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi57",
+  "version": "2.0.0-rc110-kopi58",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi57.bin",
-  "sha256": "e55def3f6cdeea9d5fb2600602f91ae27fb7a5de11c1305cf0e55bb2110eb82f",
-  "notes": "小紙 2.0 kopi57 內測版\n開機字幕改「開機中」，大小黑度跟已關機一樣。",
-  "size": 3550816
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi58.bin",
+  "sha256": "a884cdd9dfb8ea345c313b9983e8577ea2cb30472d7ac9fdfdb3ffe907cd0033",
+  "notes": "小紙 2.0 kopi58 內測版\nReadest 下載不再整屏黑閃；充電尾段電量慢爬不再卡住。",
+  "size": 3551072
 }

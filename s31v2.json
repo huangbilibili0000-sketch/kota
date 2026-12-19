@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko94",
+  "version": "2.0.0-rc118-koko95",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko94.bin",
-  "sha256": "1e61979de258137741a0489ec370144e819ab114be61e656471d8c1bb93653f8",
-  "notes": "2.0 koko94 內測版\n鎖屏解鎖崩潰麵包屑、首頁書名放大 1.1 倍書名粗作者細、開機字改「開機中」。",
-  "size": 4582576
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko95.bin",
+  "sha256": "3d22e22e94fe6939b5ec4a3dc08091c4437ea9f6f3548fbec4d48f40db1f0267",
+  "notes": "2.0 koko95 內測版\n恢復最初 OTA：邊下載邊串流寫入，100% 後沒多久就重開。",
+  "size": 4582752
 }
