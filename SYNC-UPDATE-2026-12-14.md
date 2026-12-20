@@ -296,3 +296,4 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 ## 無名 koko117（2026-12-20，內測，run-164）
 - 開機震動（使用者稱「initialization」、要求 S5 冷開機不初始化/不輸出馬達脈衝）：軟體開機路徑沒有任何 haptic_click；原因是冷開機 TCA9555 上電預設全輸入帶上拉，P03 馬達腳被拉高，直到 metalio_hw_init 寫鎖存才停（中間隔 settings/NVS/crumb/書籍進度載入）。
 - metalio_hw.c 拆出 metalio_hw_quiet_motor_early()（mutex、ana_sw、I2C、fca9555 init、寫鎖存 outputs{0x20,0x14}＋方向 0xc0/0xe3），app_main 在 capture_boot_power_key 之後立刻呼叫；metalio_hw_init 改用自己的 done 旗標，早期沒做成功就補做，LCD 腳 hold 釋放與其餘照舊在 board_init。冷開機所有腳本來就被上拉成高，提早寫鎖存只是更早到最終狀態。bootloader＋啟動到 app_main 這段（約數百 ms 內）仍可能震一下，要完全消除得在 bootloader 寫擴展器（Muse 規定 bootloader 不寫擴展器，未做）。
+- 2026-12-20 使用者指示：koko117（開機馬達提早關）先當「獨立版」，使用者暫不測試。工作樹已退回與 v2-koko116.patch 逐位元相同；src2/PATCH.txt 回 v2-koko116.patch；src2/patches/v2-koko117.patch 保留。之後的新版（koko118 起）以 koko116 為基礎，不含 koko117 的改動，除非使用者要併入。
