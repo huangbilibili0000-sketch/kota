@@ -269,3 +269,6 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 下載拿到 HTTP 長度時的 ++s_revision 改成書單頁只推 s_status_revision（局刷狀態列）。實機回報下載到 60% 多仍閃一次，原因未確定，待影片。
 - 快捷選單亮度/色溫圖示拿掉白圓底，進度填過圖示中心用黑線、否則白線；變化段碰到圖示區時把圖示一起局刷。
 - koko112 正式版（2026-12-19）：v2-koko112-stable.patch（KOKO_OTA_CHANNEL_STABLE 1）run-152，SHA256 0f59b4b9c834f92256bbb2bd10b9e4cb3e8e1a10d6a26532558abe888ee7b0ec，4,587,200 B，上 s31v2-stable.json；PATCH.txt 已回 v2-koko112.patch（內測）。無名正式版 koko95 → koko112。下一號 koko113。
+
+## 無名 koko113（2026-12-20，內測，run-156）
+- 設定「前光与震动」頁改版（照使用者示意圖＋Muse 規格）：改名前光与震动／触控震动；四項各一個圓角框；亮度、暖光比例框內上排名稱＋%，下排 －／淺灰軌道＋深色進度與圓點／＋（一次 2%，與快捷面板一致），暖光條下標冷光／暖光；前光、觸控震動為「开启/关闭」字＋閱讀設定同款開關（開深軌道鈕右、關淺灰鈕左）。helpers：frontlight_card_rect/frontlight_slider/frontlight_tap。
