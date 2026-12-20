@@ -1,17 +1,17 @@
 {
   "manifest": "s31v2-stable.json",
-  "version": "2.0.0-rc118-koko112",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko112-stable.bin",
+  "version": "2.0.0-rc118-koko115",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko115-stable.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-152/metalio47/kiikoread-metalio47-2.0.0-rc118-koko112.bin",
-  "sha256": "0f59b4b9c834f92256bbb2bd10b9e4cb3e8e1a10d6a26532558abe888ee7b0ec",
-  "size": 4587200,
+  "source_path": "run-159/metalio47/kiikoread-metalio47-2.0.0-rc118-koko115.bin",
+  "sha256": "0d36824fea04cb08cd4ec7c32d89da6e9534172fc1b5a3e450338e5b9f14d92a",
+  "size": 4588976,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko112 正式版\nReadest 下載快約 8 倍、不閃、檔名完整、離開關 WiFi；鎖屏淺睡修正與自救；亮度色溫按鈕 2%；刪除票根閱讀記錄；封面較不亮。",
+  "notes": "2.0 koko115 正式版\n「前光與震動」頁改版（框框、－＋進度條、開關、觸控回饋）；快捷面板圖示去白底；OTA 卡住會記錄步驟。",
   "stable_approved": true,
-  "nonce": "koko112-stable-20261219-a1"
+  "nonce": "koko115-stable-20261220-a1"
 }
