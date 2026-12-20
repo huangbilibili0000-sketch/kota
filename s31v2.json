@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko116",
+  "version": "2.0.0-rc118-koko117",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko116.bin",
-  "sha256": "3297783d839d1373db26d92570f56c5b22aae720b1910152046993fe9f35fcc8",
-  "notes": "2.0 koko116 內測版\n鎖屏充電後打開，電量直接顯示正確 %（不再每 30 秒爬 1%）；頁名改「前光與觸控回饋」。",
-  "size": 4589120
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko117.bin",
+  "sha256": "5f76fe630020fca0c0399f6b3d1dd9d422184691c03ce0ce2c0fcdf51625fe6c",
+  "notes": "2.0 koko117 內測版\n完全關機後開機，一啟動就先把震動馬達關掉，不再開機一路震。",
+  "size": 4589232
 }
