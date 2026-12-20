@@ -279,3 +279,4 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 
 ## 無名 koko115（2026-12-20，內測，run-158）
 - 前光與震動頁進度條：深色填色改逐像素照軌道膠囊形狀裁切（同快捷面板做法），低 % 時左端跟著軌道圓弧，不再縮成變形小塊。CI 第一次在 apply patch 步驟 exit 141（SIGPIPE，偶發），rerun 通過。
+- koko115 正式版（2026-12-20）：v2-koko115-stable.patch run-159，SHA256 0d36824fea04cb08cd4ec7c32d89da6e9534172fc1b5a3e450338e5b9f14d92a，4,588,976 B，上 s31v2-stable.json；PATCH.txt 已回 v2-koko115.patch。下一號 koko116。
