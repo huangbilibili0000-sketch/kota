@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko115",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko115.bin",
+  "version": "2.0.0-rc118-koko116",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko116.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-158/metalio47/kiikoread-metalio47-2.0.0-rc118-koko115.bin",
-  "sha256": "0934400f1100255792ea9f2dd1eb10ea98196487c55fd6c5c435e277fa515e4c",
-  "size": 4588960,
+  "source_path": "run-161/metalio47/kiikoread-metalio47-2.0.0-rc118-koko116.bin",
+  "sha256": "3297783d839d1373db26d92570f56c5b22aae720b1910152046993fe9f35fcc8",
+  "size": 4589120,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko115 內測版\n「前光與震動」進度條深色填色照膠囊形狀走，低 % 不再變形。",
-  "nonce": "koko115-beta-20261220-a1"
+  "notes": "2.0 koko116 內測版\n鎖屏充電後打開，電量直接顯示正確 %（不再每 30 秒爬 1%）；頁名改「前光與觸控回饋」。",
+  "nonce": "koko116-beta-20261220-a1"
 }
