@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi63",
+  "bin": "Pico-update_2.0.0-rc110-kopi63-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-80/pico-stable/kiikoread-pico-2.0.0-rc110-kopi63-stable.bin",
+  "sha256": "12b7d43f88199951574e01fcb293c1c652b43c8d7040257321ff677fb93fe140",
+  "size": 3552240,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "stable_approved": true,
+  "notes": "小紙 2.0 kopi63 正式版\n鎖屏充電後打開，電量直接顯示正確 %；螢幕開著仍 1% 1% 走。含 kopi62。",
+  "nonce": "kopi63-stable-20261220-a1"
+}
