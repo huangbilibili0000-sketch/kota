@@ -285,3 +285,10 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 電量：metalio_soc_filter 加 wake_jump。喚醒 reset 時若鎖屏前/中有充電（cc_on 或拔線 10 分鐘 settle 窗內），喚醒後第一筆有效取樣的目標值比顯示值高就直接跳過去；放電仍逐 1%/30 秒（koko34 不回退）。
 - 設定頁名「前光與觸控回饋」（列表與頁首）。
 - 使用者要「關掉開機的 initialization」：原始碼找不到畫在螢幕上的 initialization 字樣（開機畫面是 iMao logo＋開機中），已請使用者拍照。
+
+## 小紙 kopi63（2026-12-20，內測，run-80）
+- 電量：pico_soc_filter 加 unlock_jump；sleep.c slog_end(0)（解鎖）呼叫 read_pico_pmu_soc_unlock_jump()。解鎖後或 catchup（深睡/OTA 種子、長間隔）時若仍充電，≥3 樣本中位數過觀察期後高於顯示值就一次跳上去（不跳尾段 99% 假目標，100% 仍只等 PMU 推定充滿）；拔電後才解鎖照 kopi36 不上升；螢幕開著仍 1%/10 秒。
+- 注意：pico patch 要以 picov2/BASE.txt 的 dc3a50ac 為基準 `git diff --cached --binary <base>`，不是本機 HEAD（b59e389 kopi58 本地提交）。
+
+## 無名 koko116 正式版（2026-12-20）
+- v2-koko116-stable.patch run-162，SHA256 06a38ba30f6686f866e93a6d1bea735f18a50bbc5ea1f98c9ee784b63b8a93e1，4,589,120 B，上 s31v2-stable.json；PATCH.txt 已回 v2-koko116.patch。下一號 koko117 / kopi64。
