@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko112",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko112.bin",
+  "version": "2.0.0-rc118-koko113",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko113.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-151/metalio47/kiikoread-metalio47-2.0.0-rc118-koko112.bin",
-  "sha256": "fcadb7aff110bb935dfda4b366744f0921497c327f18e85c4fdea7276273b3e9",
-  "size": 4587184,
+  "source_path": "run-156/metalio47/kiikoread-metalio47-2.0.0-rc118-koko113.bin",
+  "sha256": "e5ef5321c845864256057a00a8670ab2c981d84808595a45609585e176c79744",
+  "size": 4587984,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko112 內測版\n離開 Readest 自動關掉它開的 WiFi；下載拿到檔案長度不再整頁刷；亮度/色溫圖示拿掉白底。",
-  "nonce": "koko112-beta-20261219-a1"
+  "notes": "2.0 koko113 內測版\n「前光與震動」頁改版：每項一個框，亮度/暖光用 －＋進度條（2%），前光、觸控震動改開關。",
+  "nonce": "koko113-beta-20261220-a1"
 }
