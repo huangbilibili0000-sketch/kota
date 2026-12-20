@@ -1,0 +1,387 @@
+diff --git a/boards/pico/board.json b/boards/pico/board.json
+index 0f43c2a..18c4125 100644
+--- a/boards/pico/board.json
++++ b/boards/pico/board.json
+@@ -5,7 +5,7 @@
+   "project": "Read_Pico",
+   "image_chip_id": 9,
+   "bootloader_offset": 0,
+-  "version": "2.0.0-rc110-kopi58",
++  "version": "2.0.0-rc110-kopi63",
+   "sdkconfig": "sdkconfig.defaults",
+   "partitions": "partitions.csv",
+   "settings_namespace": "read_pico",
+diff --git a/boards/pico/src/main/apps/app_device_settings.c b/boards/pico/src/main/apps/app_device_settings.c
+index fa2d290..a7d5a5a 100644
+--- a/boards/pico/src/main/apps/app_device_settings.c
++++ b/boards/pico/src/main/apps/app_device_settings.c
+@@ -84,6 +84,8 @@
+ #include "esp_app_desc.h"
+ #include "esp_attr.h"
+ #include "esp_system.h"
++#include "book_ticket.h"
++static bool s_ticket_clear_confirm; // kopi59
+ #include "esp_timer.h"
+ #include "display.h"
+ #include "display_main_waveform.h"
+@@ -381,7 +383,7 @@ static int settings_main_row_height(void) {
+ #define SETTINGS_WIRELESS_ROWS 3
+ #define SETTINGS_DISPLAY_ROWS 6
+ #define SETTINGS_PERSONAL_ROWS 2
+-#define SETTINGS_MAINTENANCE_ROWS 4 // kopi40：本機檢測拉出分組，組內剩 4 列
++#define SETTINGS_MAINTENANCE_ROWS 5 // kopi59：加「删除票根阅读记录」（恢復出廠上方）
+ // kopi39：設定分組收合（比照使用者照片）。預設全收合，標題列點按展開/收起；
+ // 收起只剩標題列加 ∨，展開 ∧ 加內容卡。分組名稱與列順序不變，版面動態計算。
+ // kopi41：跟無名一樣固定錨點不跑位——展開/收起標題列同位置、同大小、
+@@ -1293,7 +1295,12 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+             snprintf(line, sizeof(line), "补字包：未找到 fonts/ui-hanzi.ttf");
+         ui_text(fb, 54, y, 21, line, EPD_DRAW_ALIGN_LEFT, false); y += 56;
+         if (!have_last && !have_long) {
+-            ui_text(fb, 54, y, 21, "尚无记录，锁屏一次后回来查看", EPD_DRAW_ALIGN_LEFT, false);
++            ui_text(fb, 54, y, 21, "尚无记录，锁屏一次后回来查看", EPD_DRAW_ALIGN_LEFT, false); y += 56;
++            snprintf(line, sizeof(line), "内部内存可用/最大块 %u/%uK 外存 %uK", // kopi62
++                     (unsigned)(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) / 1024),
++                     (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) / 1024),
++                     (unsigned)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT) / 1024));
++            ui_text(fb, 54, y, 21, line, EPD_DRAW_ALIGN_LEFT, false);
+             settings_navigation(fb); return;
+         }
+         const char *head = reboot ? "锁屏中重新开机那次" :
+@@ -1325,8 +1332,14 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+         if (v.pickup) n += snprintf(line + n, sizeof(line) - n, "拿起 %u ", v.pickup);
+         if (v.other_wake) n += snprintf(line + n, sizeof(line) - n, "其他 %u ", v.other_wake);
+         if (n > 9) { ui_text(fb, 54, y, 21, line, EPD_DRAW_ALIGN_LEFT, false); y += 56; }
+-        snprintf(line, sizeof(line), "按键没接到 %u 次", v.key_miss);
++        // kopi62：原「按键没接到」其實就是上一行「叫醒：其他」（IO 擴充中斷提早醒來，
++        // 不是漏接按鍵），重複且誤導；改顯示目前內部記憶體，方便跟無名比對。
++        snprintf(line, sizeof(line), "内部内存可用/最大块 %u/%uK 外存 %uK",
++                 (unsigned)(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) / 1024),
++                 (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) / 1024),
++                 (unsigned)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT) / 1024));
+         ui_text(fb, 54, y, 21, line, EPD_DRAW_ALIGN_LEFT, false); y += 56;
++        (void)v.key_miss;
+         if (v.mv_lock && v.mv_unlock) {
+             snprintf(line, sizeof(line), "电压 %.2f→%.2fV（%+d mV）",
+                      v.mv_lock / 1000.0, v.mv_unlock / 1000.0, (int)v.mv_unlock - (int)v.mv_lock);
+@@ -1585,9 +1598,9 @@ static void render_content(app_ctx_t *ctx, uint8_t *fb) {
+     const int personal_icons[]={5,16};
+     setting_group(fb,2,"个性化功能",
+                   personal_icons,personal_labels,personal_values,SETTINGS_PERSONAL_ROWS);
+-    const char *maintenance_labels[]={"系统更新","保存与恢复","BOOT 刷机","恢复出厂设置"}; // kopi40：本機檢測拉出分組
+-    const char *maintenance_values[]={"OTA / TF 卡","配置","电脑刷机","重置系统"};
+-    const int maintenance_icons[]={12,8,13,11};
++    const char *maintenance_labels[]={"系统更新","保存与恢复","BOOT 刷机","删除票根阅读记录","恢复出厂设置"}; // kopi59
++    const char *maintenance_values[]={"OTA / TF 卡","配置","电脑刷机",s_ticket_clear_confirm?"再点一次确认":"清空","重置系统"};
++    const int maintenance_icons[]={12,8,13,5,11};
+     setting_group(fb,3,"更新与恢复", // kopi34：升級和恢復改更新與恢復（繁體經 ui_tr）
+                   maintenance_icons,maintenance_labels,maintenance_values,SETTINGS_MAINTENANCE_ROWS);
+     // kopi40：本機檢測獨立一列（圖示/右側值沿用原列），在更新與恢復下方。
+@@ -2725,7 +2738,20 @@ static app_redraw_t on_gesture(app_ctx_t *ctx, const ui_gesture_event_t *ev) {
+     }
+     if(s_group_open[3] && y>=settings_group_card_y(3) && y<settings_group_card_y(3)+SETTINGS_MAINTENANCE_ROWS*SETTINGS_ROW_H) {
+         row=(y-settings_group_card_y(3))/SETTINGS_ROW_H;
+-        if(row==3) {s_page=SETTINGS_FACTORY_RESET;s_reset_confirm=s_reset_pending=false;s_reset_notice[0]=0;}
++        // kopi59：删除票根阅读记录（今日/累计阅读时间与翻页次数），点两次确认。
++        if(row==3){
++            if(!s_ticket_clear_confirm){
++                s_ticket_clear_confirm=true;
++                snprintf(s_notice,sizeof(s_notice),"%s",ui_tr("再点一次删除票根阅读记录"));
++            } else {
++                s_ticket_clear_confirm=false;
++                esp_err_t e=book_ticket_clear_records();
++                snprintf(s_notice,sizeof(s_notice),"%s",ui_tr(e==ESP_OK?"票根阅读记录已删除":"删除失败，请重试"));
++            }
++            return APP_REDRAW_PAGE;
++        }
++        s_ticket_clear_confirm=false;
++        if(row==4) {s_page=SETTINGS_FACTORY_RESET;s_reset_confirm=s_reset_pending=false;s_reset_notice[0]=0;}
+         else if(row==0)upgrade_open();
+         else if(row==1){s_page=SETTINGS_CONFIG;s_config_confirm=false;s_notice[0]=0;}
+         else {s_boot_pending=false;s_page=SETTINGS_BOOT;}
+diff --git a/boards/pico/src/main/apps/app_readest.c b/boards/pico/src/main/apps/app_readest.c
+index bf19446..34338bc 100644
+--- a/boards/pico/src/main/apps/app_readest.c
++++ b/boards/pico/src/main/apps/app_readest.c
+@@ -486,15 +486,24 @@ static void job_list(void) {
+ // ---------- 下載 ----------
+ static void sanitize_filename(const char *title, char *out, size_t cap) {
+     size_t o = 0;
+-    for (const char *p = title; *p && o + 6 < cap; ++p) {
++    const char *p = title;
++    for (; *p && o + 6 < cap; ++p) {
+         unsigned char c = (unsigned char)*p;
+         if (c < 0x20 || strchr("/\\:*?\"<>|", c)) { if (o) out[o++] = ' '; }
+         else out[o++] = (char)c;
+     }
++    // kopi59（照無名 koko102）：只有真的被截斷時才退回字元邊界。舊版不論有沒有
++    // 截斷都會砍掉最後一個中文字（「暗黑醫療史」存成「暗黑醫療.epub」）。
++    if (*p) {
++        size_t start = o;
++        while (start && ((unsigned char)out[start - 1] & 0xC0) == 0x80) --start;
++        if (start) {
++            unsigned char lead = (unsigned char)out[start - 1];
++            size_t need = lead >= 0xF0 ? 4 : lead >= 0xE0 ? 3 : lead >= 0xC0 ? 2 : 1;
++            if (o - (start - 1) < need) o = start - 1;
++        }
++    }
+     while (o && (out[o - 1] == ' ' || out[o - 1] == '.')) --o;
+-    // 截斷不得切壞 UTF-8
+-    while (o && ((unsigned char)out[o - 1] & 0xC0) == 0x80) --o;
+-    if (o && ((unsigned char)out[o - 1] & 0xC0) == 0xC0) --o;
+     if (!o) snprintf(out, cap, "Readest");
+     else out[o] = 0;
+ }
+diff --git a/boards/pico/src/main/book/book_ticket.c b/boards/pico/src/main/book/book_ticket.c
+index 89aac5d..56b5690 100644
+--- a/boards/pico/src/main/book/book_ticket.c
++++ b/boards/pico/src/main/book/book_ticket.c
+@@ -106,9 +106,19 @@ static void ticket_shadow_draw(uint8_t *fb) {
+     for (int x = left; x < right; ++x) {
+         int cut = notch_depth(x);
+         int y0 = top + cut + 8, y1 = bottom - cut + 8;
+-        ui_fill_rect_fast((EpdRect){x + 5, y0, 1, y1 - y0}, 0x80, fb);
++        // kopi59：陰影改淺（0x80→0xc0）。同一個 0x80 在小紙面板上明顯比無名深。
++        ui_fill_rect_fast((EpdRect){x + 5, y0, 1, y1 - y0}, 0xc0, fb);
+     }
+ }
++// kopi59（照無名 koko101）：透明票根疊在有底欄的頁面上時，票紙壓到底欄的列
++// 保留底欄淺灰 0xe0。底欄 14 灰→票紙 15 白整條像素都在變，淺灰→白先走黑相，
++// 鎖屏/解鎖底欄整條變黑、留殘影。只在確認下面是底欄時才保留。
++#define TICKET_NAV_TOP 1096
++static bool ticket_nav_under(const uint8_t *fb) {
++    return ui_read_pixel(fb, 2, TICKET_NAV_TOP + 60) == 0xe &&
++           ui_read_pixel(fb, 340, TICKET_NAV_TOP + 110) == 0xe &&
++           ui_read_pixel(fb, 2, TICKET_NAV_TOP - 4) == 0xf;
++}
+ // kopi18：使用者定案線條模式改跟無名一樣——細線，不再加粗。
+ // 上下裁紙邊 1px 黑、左右邊 1px 黑且上下各留 20px（照無名
+ // main/book/book_ticket.c ticket_paper_draw 同常數）；透明與書封
+@@ -116,11 +126,16 @@ static void ticket_shadow_draw(uint8_t *fb) {
+ // 兩樣式都畫（見呼叫端 ticket_shadow_draw，照無名偏移 +5/+8、0x80）。
+ // Thin 1px black edges exactly like 無名 for both ticket styles; the
+ // gray drop shadow behind the ticket is drawn by the caller.
+-static void ticket_paper_draw(uint8_t *fb) {
++static void ticket_paper_draw(uint8_t *fb, bool keep_nav_gray) {
+     const int left = 48, right = 636, top = 58, bottom = 1158;
+     for (int x = left; x < right; ++x) {
+         int cut = notch_depth(x);
+         int y0 = top + cut, y1 = bottom - cut;
++        if (keep_nav_gray && y1 > TICKET_NAV_TOP) {
++            ui_fill_rect_fast((EpdRect){x, y0, 1, TICKET_NAV_TOP - y0}, UI_GRAY_WHITE, fb);
++            for (int y = TICKET_NAV_TOP; y < y1; ++y)
++                if (ui_read_pixel(fb, x, y) != 0xe) epd_draw_pixel(x, y, 0xe0, fb);
++        } else
+         ui_fill_rect_fast((EpdRect){x, y0, 1, y1 - y0}, UI_GRAY_WHITE, fb);
+         epd_draw_pixel(x, y0, UI_GRAY_BLACK, fb);
+         epd_draw_pixel(x, y1 - 1, UI_GRAY_BLACK, fb);
+@@ -149,9 +164,19 @@ static void cover_draw(uint8_t *fb, const uint8_t *gray, const char *title) {
+     ui_draw_round_rect(fb, box, 0, UI_GRAY_BLACK);
+ }
+ // Preserve exact counters, shrinking only when needed. Two lines fit long statistics.
+-static void ticket_stat(uint8_t *fb, int y, int height, int px, const char *text) {
++// kopi60（照無名 koko100）：px<0 表示已是實際字級，今日/累計兩行共用同一字級。
++static int ticket_stat_fit(int height, int px, const char *text) {
+     px = ui_text_effective_px(px);
+     if (px > height) px = height;
++    while (px > 18 && ui_text_fixed_width_px(px, text) > 520) --px;
++    return px;
++}
++static void ticket_stat(uint8_t *fb, int y, int height, int px, const char *text) {
++    if (px < 0) px = -px;
++    else {
++        px = ui_text_effective_px(px);
++        if (px > height) px = height;
++    }
+     char line[128]; snprintf(line, sizeof(line), "%s", text);
+     while (px > 18 && ui_text_fixed_width_px(px, line) > 520) --px;
+     if (ui_text_fixed_width_px(px, line) <= 520) {
+@@ -264,8 +289,9 @@ static bool ticket_draw(uint8_t *fb, bool reader_background, bool cover_backgrou
+     // （右 5px、下 8px 偏移的 0x80 帶），書封樣式落在封面底圖上；
+     // 先畫影再畫票面，票面蓋住影的主體，只留右下偏移帶。
+     if (cover_background) cover_background_draw(fb, gray);
++    const bool nav_under = !cover_background && ticket_nav_under(fb); // kopi59
+     ticket_shadow_draw(fb);
+-    ticket_paper_draw(fb);
++    ticket_paper_draw(fb, nav_under);
+     // kopi46：票根標題改回文字，刪 kiikoread 前綴，
+     // 「閱讀票根」對齊原本 k 的位置（x=82、y=98、28px，同原標題列），
+     // 取消 kopi45 文字 Logo 圖；下方 y=156 橫線隨文字版恢復。
+@@ -290,7 +316,8 @@ static bool ticket_draw(uint8_t *fb, bool reader_background, bool cover_backgrou
+         snprintf(line, sizeof(line), "已读 —");
+     ticket_stat(fb, 802, 54, 34, line);
+     EpdRect track = {82, 868, 520, 10};
+-    ui_fill_rect_fast(track, UI_GRAY_LIGHT, fb);
++    // kopi61：進度條底軌改跟票根陰影同一個淡灰（0xc0），原 UI_GRAY_LIGHT 在小紙偏深。
++    ui_fill_rect_fast(track, 0xc0, fb);
+     track.width = progress_valid ? track.width * progress.pct / 100 : 0;
+     if (track.width) ui_fill_rect_fast(track, UI_GRAY_BLACK, fb);
+     char elapsed[64];
+@@ -301,10 +328,15 @@ static bool ticket_draw(uint8_t *fb, bool reader_background, bool cover_backgrou
+     } else {
+         snprintf(line, sizeof(line), "今日阅读 —  ·  日期未同步");
+     }
+-    ticket_stat(fb, 914, 48, 28, line);
++    // kopi60：累計閱讀與今日閱讀同一字級（取兩行都放得下的較小者）。
++    char total_line[200];
+     book_ticket_format_time(elapsed, sizeof(elapsed), stats.total_ms);
+-    snprintf(line, sizeof(line), "累计阅读 %s  ·  翻页 %u 次", elapsed, (unsigned)stats.total_turns);
+-    ticket_stat(fb, 969, 74, 28, line);
++    snprintf(total_line, sizeof(total_line), "累计阅读 %s  ·  翻页 %u 次", elapsed, (unsigned)stats.total_turns);
++    int stat_px = ticket_stat_fit(48, 28, line);
++    const int total_px = ticket_stat_fit(48, 28, total_line);
++    if (total_px < stat_px) stat_px = total_px;
++    ticket_stat(fb, 914, 48, -stat_px, line);
++    ticket_stat(fb, 969, 48, -stat_px, total_line);
+     ui_hairline(fb, 1050, 82, 520, UI_GRAY_BLACK);
+     ui_text(fb, 82, 1080, 26, "在每一页里，留下时间的凭证", EPD_DRAW_ALIGN_LEFT, false);
+     return true;
+diff --git a/boards/pico/src/main/sleep.c b/boards/pico/src/main/sleep.c
+index ba8459a..3db3710 100644
+--- a/boards/pico/src/main/sleep.c
++++ b/boards/pico/src/main/sleep.c
+@@ -329,6 +329,7 @@ static void slog_fill(app_sleep_log_t *v, uint16_t reserved) {
+     v->reserved = reserved;
+ }
+ static void slog_end(uint16_t reserved) {
++    if (reserved == 0) read_pico_pmu_soc_unlock_jump(); // kopi63：鎖屏充電後解鎖直接跳正確電量
+     if (!s_slog.on) return;
+     app_sleep_log_t v; slog_fill(&v, reserved);
+     const pmu_snapshot_t *pmu = read_pico_pmu_get();
+@@ -818,7 +819,12 @@ bool lock_pin_grace_active(void) {
+ static const EpdRect s_ticket_rect = {48, 58, 588, 1100}; // 同 book_ticket.c 票面 left/top/right/bottom
+ static enum EpdDrawError erase_ticket_paper(EpdiyHighlevelState *hl, uint8_t *framebuffer) {
+     display_main_transition_cancel();
+-    ui_fill_rect_fast(s_ticket_rect, UI_GRAY_WHITE, framebuffer);
++    // kopi59：下面是底欄（票外 x=2 處底欄灰＋上方 0xf0）時，擦白只到底欄上緣；
++    // 票紙壓到底欄的列保留底欄淺灰（book_ticket.c），不擦白、不再被拉回灰而發黑。
++    EpdRect erase = s_ticket_rect;
++    if (ui_read_pixel(framebuffer, 2, 1156) == 0xe && ui_read_pixel(framebuffer, 2, 1092) == 0xf)
++        erase.height = 1096 - erase.y;
++    ui_fill_rect_fast(erase, UI_GRAY_WHITE, framebuffer);
+     // kopi28：擦白不再 GC16。GC16 表等值白 15→15 先壓黑 18 相再推白
+     // 17 相、近白灰 14→15 先壓黑 11 相，差分髒帶內的白底與字緣整排
+     // 先轉黑條、再轉白（使用者影片）。改解鎖同款普通柔和表（端點單向：
+@@ -829,7 +835,7 @@ static enum EpdDrawError erase_ticket_paper(EpdiyHighlevelState *hl, uint8_t *fr
+     // black bars), this never darkens on the way to white.
+     return update_display_area_diff_with(hl,
+         display_main_clean_waveform(display_main_normal_waveform(), MODE_GL16),
+-        MODE_GL16, s_ticket_rect);
++        MODE_GL16, erase);
+ }
+ // kopi23：票根先在 RAM 畫好並存下票區，擦白與最終圖背靠背連推。
+ // 舊順序擦白推屏後才畫票（封面載入＋文字繪製），中間整張白票停留
+diff --git a/components/read_pico_pmu/include/pico_soc_filter.h b/components/read_pico_pmu/include/pico_soc_filter.h
+index df172c6..318e4a5 100644
+--- a/components/read_pico_pmu/include/pico_soc_filter.h
++++ b/components/read_pico_pmu/include/pico_soc_filter.h
+@@ -13,6 +13,7 @@ typedef struct {
+     uint8_t count,next;
+     bool valid,powered;
+     bool pending_powered,pending_valid; ///< 待確認的新方向（kopi35）/ Pending new direction (kopi35)
++    bool unlock_jump; ///< kopi63：鎖屏後解鎖，充電中下一次有效中位數直接跳正確值 / kopi63: after unlock, jump straight to the true value while charging
+     bool catchup; ///< 種子/長間隔追趕中：充電逐格上升、未充電只下降（kopi36）/ Seeded/long-gap catch-up: rise only while powered, down only unpowered (kopi36)
+ } pico_soc_filter_t;
+ /// 保留的顯示電量記錄：RTC 版跨軟體重開機（OTA），NVS 版跨深睡斷電（主控
+@@ -55,3 +56,6 @@ bool pico_soc_filter_seed_saved(pico_soc_filter_t *state,const pico_soc_saved_t
+ /// (unpowered down only, never up, kopi36); a bad checksum returns false.
+ bool pico_soc_filter_seed_persistent(pico_soc_filter_t *state,const pico_soc_saved_t *saved,
+                                      uint32_t now_ms);
++/// kopi63：解鎖時呼叫；之後若仍在充電，下一次有效中位數高於顯示值就直接跳正確值。
++/// kopi63: call at unlock; if still powered, the next valid median above shown lands at once.
++void pico_soc_filter_unlock_jump(pico_soc_filter_t *state);
+diff --git a/components/read_pico_pmu/include/read_pico_pmu.h b/components/read_pico_pmu/include/read_pico_pmu.h
+index 91eeeb3..b537631 100644
+--- a/components/read_pico_pmu/include/read_pico_pmu.h
++++ b/components/read_pico_pmu/include/read_pico_pmu.h
+@@ -214,6 +214,8 @@ typedef struct {
+ 
+ esp_err_t read_pico_pmu_init(i2c_master_bus_handle_t bus_handle, const read_pico_pmu_config_t* config);
+ esp_err_t read_pico_pmu_deinit(void);
++/// kopi63：解鎖時呼叫，鎖屏充電後顯示電量直接跳正確值（螢幕開著仍逐 1%）。
++void read_pico_pmu_soc_unlock_jump(void);
+ bool read_pico_pmu_ready(void);
+ const pmu_snapshot_t* read_pico_pmu_get(void);
+ /// 锁屏消费过的短按序号，仅作提示；不能据此解锁。/ Locked short-input serial for hints only, never an unlock signal.
+diff --git a/components/read_pico_pmu/pico_soc_filter.c b/components/read_pico_pmu/pico_soc_filter.c
+index 1b44e62..5981982 100644
+--- a/components/read_pico_pmu/pico_soc_filter.c
++++ b/components/read_pico_pmu/pico_soc_filter.c
+@@ -147,6 +147,19 @@ uint16_t pico_soc_filter_update(pico_soc_filter_t *s,uint16_t raw,uint16_t mv,
+      * rises through normal charging stepping. Downward catch-up is unchanged. */
+     if(s->catchup&&!powered&&!full&&target>s->shown){s->catchup=false;s->budget_ms=0;return s->shown;}
+     if(s->count<3||(uint32_t)(now-s->changed_ms)<hold){s->budget_ms=0;return s->shown;}
++    /* kopi63：使用者要求螢幕開著時仍 1% 1% 走，但鎖屏/深睡充電後一打開就直接
++     * 顯示正確值，不要再每 10 秒爬 1%。解鎖（或長間隔/重開機種子追趕）且仍在
++     * 充電時，中位數（≥3 樣本、插電觀察期後）高於顯示值就一次跳上去；不跳到尾段
++     * 慢爬的 99% 假目標，100% 仍只等 PMU 推定充滿。拔了電才解鎖照 kopi36 不上升。
++     * kopi63: per user, keep 1% steps while the screen is on, but after charging
++     * in lock/deep sleep show the true value at unlock. While still powered, jump
++     * once to the median when it is above shown; never to the taper 99% creep
++     * target, and 100% still needs PMU full-inferred. Unplugged stays kopi36. */
++    if((s->unlock_jump||s->catchup)&&(powered||full)){
++        const uint16_t jt=full?1000:raw_target;
++        s->unlock_jump=false;
++        if(jt>s->shown){s->shown=jt;s->catchup=false;s->budget_ms=0;s->pct_changed_ms=now;return s->shown;}
++    }else if(s->unlock_jump&&!powered&&!full)s->unlock_jump=false;
+     if(s->catchup&&target==s->shown){s->catchup=false;s->budget_ms=0;return s->shown;}
+     /* 方向單調：充電不倒退（插電原始值低於顯示值時等它追上）、放電不回升
+      * （負載卸除的電壓回升不把百分比抬回去）。重開機種子追趕只在充電中
+@@ -238,3 +251,5 @@ bool pico_soc_filter_seed_persistent(pico_soc_filter_t *s,const pico_soc_saved_t
+                                      uint32_t now){
+     return pico_soc_seed_record(s,saved,now);
+ }
++
++void pico_soc_filter_unlock_jump(pico_soc_filter_t *s){if(s&&s->valid)s->unlock_jump=true;}
+diff --git a/components/read_pico_pmu/read_pico_pmu.c b/components/read_pico_pmu/read_pico_pmu.c
+index 06fbca9..fd580c0 100644
+--- a/components/read_pico_pmu/read_pico_pmu.c
++++ b/components/read_pico_pmu/read_pico_pmu.c
+@@ -929,6 +929,7 @@ esp_err_t read_pico_pmu_deinit(void) {
+     return ESP_OK;
+ }
+ 
++void read_pico_pmu_soc_unlock_jump(void) { pico_soc_filter_unlock_jump(&s_soc_filter); } // kopi63
+ bool read_pico_pmu_ready(void) {
+     return s_ready;
+ }
+diff --git a/main/book/book_ticket.h b/main/book/book_ticket.h
+index 91298d8..9dcf5f4 100644
+--- a/main/book/book_ticket.h
++++ b/main/book/book_ticket.h
+@@ -14,6 +14,7 @@
+ /// 本地毫秒时钟；时钟无效返回 0。/ Local wall-clock milliseconds, or zero when unknown.
+ uint64_t book_ticket_local_time_ms(void);
+ esp_err_t book_ticket_record(uint32_t day, uint32_t milliseconds, uint32_t turns);
++esp_err_t book_ticket_clear_records(void); // 刪除票根閱讀記錄
+ void book_ticket_format_time(char *out, size_t cap, uint64_t milliseconds);
+ void book_ticket_note_position(const char *path, const book_progress_t *progress,
+                                const char *chapter, bool saved);
+diff --git a/main/book/book_ticket_data.inc b/main/book/book_ticket_data.inc
+index bace2f1..0034352 100644
+--- a/main/book/book_ticket_data.inc
++++ b/main/book/book_ticket_data.inc
+@@ -140,6 +140,24 @@ esp_err_t book_ticket_record(uint32_t day, uint32_t milliseconds, uint32_t turns
+     return err;
+ }
+ 
++// kopi59／koko97：設定「更新與恢復」→「刪除票根閱讀記錄」。清空票根的今日/累計
++// 閱讀時間與翻頁次數（寫入歸零記錄並刪舊格式鍵）；書籍閱讀進度不動。
++esp_err_t book_ticket_clear_records(void) {
++    nvs_handle_t h;
++    esp_err_t err = nvs_open(ticket_namespace, NVS_READWRITE, &h);
++    if (err != ESP_OK) return err;
++    static const char *const legacy[] = {"stats", "heat32", "heatmap"};
++    for (unsigned i = 0; i < sizeof(legacy) / sizeof(legacy[0]); ++i) {
++        esp_err_t e = nvs_erase_key(h, legacy[i]);
++        if (e != ESP_OK && e != ESP_ERR_NVS_NOT_FOUND && err == ESP_OK) err = e;
++    }
++    const ticket_stats_t empty = {.magic = TICKET_STATS_MAGIC};
++    if (err == ESP_OK) err = nvs_set_blob(h, "reading_ms", &empty, sizeof(empty));
++    if (err == ESP_OK) err = nvs_commit(h);
++    nvs_close(h);
++    return err;
++}
++
+ static ticket_day_t stats_day(const ticket_stats_t *stats, uint32_t day) {
+     const ticket_day_t slot = stats->days[day % 32];
+     return slot.day == day ? slot : (ticket_day_t){0};
