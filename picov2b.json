@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi62",
+  "version": "2.0.0-rc110-kopi63",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi62.bin",
-  "sha256": "0a3011383b133d0185a068b5372de9a58757338d6945d3b2a3dbb4479fbeb0bd",
-  "notes": "小紙 2.0 kopi62 內測版\n本機檢測加內部記憶體行（取代重複的「按鍵沒接到」）；含 kopi61。",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi63.bin",
+  "sha256": "ea17f81373163b64d868b53e6aa52fca6a09ed2fd3ee2b1b985bf57abe9c237e",
+  "notes": "小紙 2.0 kopi63 內測版\n鎖屏充電後打開，電量直接顯示正確 %；螢幕開著仍 1% 1% 走。",
   "size": 3552240
 }
