@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi62",
+  "version": "2.0.0-rc110-kopi63",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi62-stable.bin",
-  "sha256": "4bff314d73813470b74d01b0719cae3b4548b595dabd35de6f367ec0cbc81697",
-  "notes": "小紙 2.0 kopi62 正式版\n本機檢測加內部記憶體行；含 kopi61 全部內容。",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi63-stable.bin",
+  "sha256": "12b7d43f88199951574e01fcb293c1c652b43c8d7040257321ff677fb93fe140",
+  "notes": "小紙 2.0 kopi63 正式版\n鎖屏充電後打開，電量直接顯示正確 %；螢幕開著仍 1% 1% 走。含 kopi62。",
   "size": 3552240
 }
