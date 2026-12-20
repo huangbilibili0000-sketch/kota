@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko114",
+  "version": "2.0.0-rc118-koko115",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko114.bin",
-  "sha256": "5fab1facbc2b301d11e1abcb425bef00de0453ce2b06f6585f0da7f842c34b0c",
-  "notes": "2.0 koko114 內測版\n前光進度條拿掉圓點、觸控震動改名觸控回饋；OTA 卡住被重開時，本機檢測會顯示卡在哪一步。",
-  "size": 4588928
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko115.bin",
+  "sha256": "0934400f1100255792ea9f2dd1eb10ea98196487c55fd6c5c435e277fa515e4c",
+  "notes": "2.0 koko115 內測版\n「前光與震動」進度條深色填色照膠囊形狀走，低 % 不再變形。",
+  "size": 4588960
 }
