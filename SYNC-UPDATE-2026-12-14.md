@@ -299,3 +299,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 2026-12-20 使用者指示：koko117（開機馬達提早關）先當「獨立版」，使用者暫不測試。工作樹已退回與 v2-koko116.patch 逐位元相同；src2/PATCH.txt 回 v2-koko116.patch；src2/patches/v2-koko117.patch 保留。之後的新版（koko118 起）以 koko116 為基礎，不含 koko117 的改動，除非使用者要併入。
 - 2026-12-20 13:4x：使用者要求 koko117 只當獨立版、先不測、不要留在內測。已把 s31v2.json 與 publish/s31v2.json 還原成 koko116、刪除 Pages 上的 koko117 bin；本機原始碼與 PATCH.txt 已回 koko116。koko117 的 patch（src2/patches/v2-koko117.patch）與 bin（s31v2-builds run-164）保留作記錄，之後要用再拿出來。下一個內測從 koko116 往上，避免版本號混淆用 koko118。
 - 小紙 kopi63 正式版（2026-12-20）：run-80 pico-stable，SHA256 12b7d43f88199951574e01fcb293c1c652b43c8d7040257321ff677fb93fe140，3,552,240 B，上 picov2.json。
+
+## 小紙 kopi64（2026-12-21，內測，run-81）
+- 實機：螢幕開著充電 96%→100% 一次跳；8:23 100% 拔線 8:25 掉到 95%。
+- 原因一（kopi63 bug）：跳格條件用了 (unlock_jump||catchup)，充電中原始值持續上升 catchup 永不結束，每次取樣都整段跳。改為只認一次性 unlock_jump（解鎖、>10 分鐘長間隔、開機種子各設一次，首次評估清掉）。
+- 原因二：PMU 推定充滿偏早（原始約 95–96%）。推定充滿後超過原始中位數的最後幾格改用尾段慢爬（約 3.3 分鐘 1%），提早報滿時拔線落差變小。PMU 判定本身在 PMU 韌體，主機改不了。
