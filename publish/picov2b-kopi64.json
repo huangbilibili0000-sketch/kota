@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi64",
+  "bin": "Pico-update_2.0.0-rc110-kopi64.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-81/pico/kiikoread-pico-2.0.0-rc110-kopi64.bin",
+  "sha256": "5915cdf7a2f03f143172d98b80355622b1e2e1d141cd3e23fc098c042d62b9e9",
+  "size": 3552368,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi64 內測版\n充電中螢幕開著不再一次跳格；推定充滿後最後幾格慢爬，拔線落差變小。",
+  "nonce": "kopi64-beta-20261221-a1"
+}
