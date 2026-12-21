@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi77",
+  "version": "2.0.0-rc110-kopi78",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi77.bin",
-  "sha256": "61081104633606d2c613b949a4b403c6f4270483dd24890381493ac8340d1995",
-  "notes": "小紙 2.0 kopi77 內測版\n書架封面提速（移植官方）：沒封面的書只查一次、閒置時背景預做全書庫封面、封面逐本出現、快取分64組資料夾、記憶體不足自動讓出。首次開機會在背景搬舊快取。",
-  "size": 3561792
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi78.bin",
+  "sha256": "3b8660d344b7e752cee58e3144b3ba288f557439d9214a641a4942982fb7c19f",
+  "notes": "小紙 2.0 kopi78 內測版\n系統字號改成「>」點進選單：100%–250%，每 10% 一格，兩欄勾選。（含 koko132/kopi77 書架封面提速）",
+  "size": 3561888
 }
