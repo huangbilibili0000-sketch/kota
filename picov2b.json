@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi75",
+  "version": "2.0.0-rc110-kopi76",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi75.bin",
-  "sha256": "02f98421c612375da6e6ab0bfc8a6ee00ee245c632a1c762bcedcc92d21481a0",
-  "notes": "小紙 2.0 kopi75 內測版\n票根作者移到書名上方；書名不再縮小，太長換第二行；書名尾巴重複的作者去掉。",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi76.bin",
+  "sha256": "a38e9204d931895078ab72d042302092cde6857f424eae6f980004f012405fc1",
+  "notes": "小紙 2.0 kopi76 內測版\n票根書名改成跟「閱讀票根」一樣大，兩行之間的行距減半。",
   "size": 3556912
 }

@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko130",
+  "version": "2.0.0-rc118-koko131",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko130.bin",
-  "sha256": "966b3f1f3e3627997265267e25740e3b3dc82786881c405ef1c2cb088cfcc7f3",
-  "notes": "2.0 koko130 內測版\n票根作者移到書名上方；書名不再縮小，太長換第二行；書名尾巴重複的作者去掉。",
-  "size": 4598016
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko131.bin",
+  "sha256": "f4e23755646ce7658d30ae80a24f8761ded3a6dff8ca6177fc805c3cc8e04398",
+  "notes": "2.0 koko131 內測版\n票根書名改成跟「閱讀票根」一樣大，兩行之間的行距減半。",
+  "size": 4598000
 }
