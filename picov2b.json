@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi78",
+  "version": "2.0.0-rc110-kopi79",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi78.bin",
-  "sha256": "3b8660d344b7e752cee58e3144b3ba288f557439d9214a641a4942982fb7c19f",
-  "notes": "小紙 2.0 kopi78 內測版\n系統字號改成「>」點進選單：100%–250%，每 10% 一格，兩欄勾選。（含 koko132/kopi77 書架封面提速）",
-  "size": 3561888
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi79.bin",
+  "sha256": "8a386d40dc23766c07acd55eb91a938fec775a27f794b59ab9c4323e6c0b544c",
+  "notes": "小紙 2.0 kopi79 內測版\n系統字號選單改成每格獨立圓角框（100%–250%）。",
+  "size": 3561840
 }
