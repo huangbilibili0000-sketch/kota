@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko132",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko132.bin",
+  "version": "2.0.0-rc118-koko133",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko133.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-182/metalio47/kiikoread-metalio47-2.0.0-rc118-koko132.bin",
-  "sha256": "024b4ea6f3fe140cb4d3f6c8d6b72429613e8b0818141eeb08abf5643b7e50b7",
-  "size": 4603232,
+  "source_path": "run-183/metalio47/kiikoread-metalio47-2.0.0-rc118-koko133.bin",
+  "sha256": "d572a3ea64d50a69eaa9bc7343e196284b560315c2fd48836a580ba8c732cf3f",
+  "size": 4603392,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko132 內測版\n書架封面提速（移植官方）：沒封面的書只查一次、閒置時背景預做全書庫封面、封面逐本出現、快取分64組資料夾、記憶體不足自動讓出。首次開機會在背景搬舊快取。",
-  "nonce": "koko132-beta-20261221-a1"
+  "notes": "2.0 koko133 內測版\n系統字號改成「>」點進選單：100%–250%，每 10% 一格，兩欄勾選。（含 koko132/kopi77 書架封面提速）",
+  "nonce": "koko133-beta-20261221-a1"
 }

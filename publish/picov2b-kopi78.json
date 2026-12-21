@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi78",
+  "bin": "Pico-update_2.0.0-rc110-kopi78.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-96/pico/kiikoread-pico-2.0.0-rc110-kopi78.bin",
+  "sha256": "3b8660d344b7e752cee58e3144b3ba288f557439d9214a641a4942982fb7c19f",
+  "size": 3561888,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi78 內測版\n系統字號改成「>」點進選單：100%–250%，每 10% 一格，兩欄勾選。（含 koko132/kopi77 書架封面提速）",
+  "nonce": "kopi78-beta-20261221-a1"
+}
