@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi64",
+  "version": "2.0.0-rc110-kopi65",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi64.bin",
-  "sha256": "5915cdf7a2f03f143172d98b80355622b1e2e1d141cd3e23fc098c042d62b9e9",
-  "notes": "小紙 2.0 kopi64 內測版\n充電中螢幕開著不再一次跳格；推定充滿後最後幾格慢爬，拔線落差變小。",
-  "size": 3552368
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi65.bin",
+  "sha256": "255360b1edbe1e99ea7c1d74f60306c81655faa456405bf0e98952f98fd9c62c",
+  "notes": "小紙 2.0 kopi65 內測版\n電量頂端校正：充飽拔線顯示 100%；充電約 1 分鐘 1%，未充滿前最多 99%。",
+  "size": 3552512
 }
