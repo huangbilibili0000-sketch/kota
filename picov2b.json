@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi69",
+  "version": "2.0.0-rc110-kopi70",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi69.bin",
-  "sha256": "24efe3b2c6face625a92c90f97865a646f68ffdde2ffe17005e92f4943b236a1",
-  "notes": "小紙 2.0 kopi69 內測版\n閱讀設定新增圖片濃淡（含恢復標準鈕）、排版頁重排、卡片字級對齊無名。裝好後請按一次恢復標準。",
-  "size": 3554368
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi70.bin",
+  "sha256": "8f82090dd2ebddce1e2537e4c6dd7870d2b10685824ec9cd05816bb57e050d4c",
+  "notes": "小紙 2.0 kopi70 內測版\n圖片濃淡頁整欄上移，說明文字不再被切到。",
+  "size": 3554432
 }

@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko122",
+  "version": "2.0.0-rc118-koko124",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko122.bin",
-  "sha256": "db67ea999c77d4eedf1f9cc173e793648fe8926f4ec2ce9060d0ccbc4fd118bb",
-  "notes": "2.0 koko122 內測版\n閱讀設定新增圖片濃淡（含恢復標準鈕）、排版頁重排；USB 傳輸卡住會顯示原因。裝好後請按一次恢復標準。",
-  "size": 4593088
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko124.bin",
+  "sha256": "18e78fa52fffd157c02981d290e32ba0e3dd6a1bc86dab2c90ba554f2d6e58d1",
+  "notes": "2.0 koko124 內測版\n修 USB 電腦傳輸卡在準備記憶卡（字型檔佔用）；USB 頁版面調整；圖片濃淡頁上移。",
+  "size": 4593392
 }
