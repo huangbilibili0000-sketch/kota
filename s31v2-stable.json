@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko116",
+  "version": "2.0.0-rc118-koko136",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko116-stable.bin",
-  "sha256": "06a38ba30f6686f866e93a6d1bea735f18a50bbc5ea1f98c9ee784b63b8a93e1",
-  "notes": "2.0 koko116 正式版\n鎖屏充電後打開電量直接顯示正確 %；設定頁改名「前光與觸控回饋」。",
-  "size": 4589120
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko136-stable.bin",
+  "sha256": "bdc7110a30f59e86b60e65a91a39424a712206ab4d3f84b77318f1bdcb8a8b6f",
+  "notes": "2.0 koko136 正式版\n書架封面提速；系統字號改「>」選單（100%–250%）；檔案多選可重新命名，改完直接回目錄。",
+  "size": 4603696
 }

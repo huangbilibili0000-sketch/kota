@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi65",
+  "version": "2.0.0-rc110-kopi81",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi65-stable.bin",
-  "sha256": "42ec2f3c7d0d4bde4126e2808824482dd4f6e6095e6144f3131dcabe01a8d557",
-  "notes": "小紙 2.0 kopi65 正式版\n電量頂端校正（充飽拔線顯示 100%）；充電約 1 分鐘 1%、不再亂跳格。",
-  "size": 3552512
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi81-stable.bin",
+  "sha256": "edf7bc7a8049ab709e47483cf759e629cb869cccc8b23e60ac84225d8e563104",
+  "notes": "小紙 2.0 kopi81 正式版\n書架封面提速；系統字號改「>」選單（100%–250%）；檔案多選可重新命名，改完直接回目錄。",
+  "size": 3562080
 }
