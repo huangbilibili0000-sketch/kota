@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko135",
+  "version": "2.0.0-rc118-koko136",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko135.bin",
-  "sha256": "edf57caad0523bf6952f3b8cce031b12ca752ecc71098d8b2ac8d558f7090390",
-  "notes": "2.0 koko135 內測版\n檔案多選底欄加「重新命名」（只勾一個檔案時可按）；改用「重新命名」用語。含系統字號圓角框選單。",
-  "size": 4603808
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko136.bin",
+  "sha256": "62424737560fc788939acc7b0718d77b8f7edb96fa9c4f76c3d39dcfff0805dd",
+  "notes": "2.0 koko136 內測版\n重新命名完成後直接回到目錄；系統字號選單的 % 數字放大 1.3 倍。",
+  "size": 4603696
 }
