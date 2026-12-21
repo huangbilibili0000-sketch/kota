@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi69",
+  "bin": "Pico-update_2.0.0-rc110-kopi69.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-86/pico/kiikoread-pico-2.0.0-rc110-kopi69.bin",
+  "sha256": "24efe3b2c6face625a92c90f97865a646f68ffdde2ffe17005e92f4943b236a1",
+  "size": 3554368,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi69 內測版\n閱讀設定新增圖片濃淡（含恢復標準鈕）、排版頁重排、卡片字級對齊無名。裝好後請按一次恢復標準。",
+  "nonce": "kopi69-beta-20261221-a1"
+}

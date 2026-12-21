@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko116",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko116.bin",
+  "version": "2.0.0-rc118-koko122",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko122.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-161/metalio47/kiikoread-metalio47-2.0.0-rc118-koko116.bin",
-  "sha256": "3297783d839d1373db26d92570f56c5b22aae720b1910152046993fe9f35fcc8",
-  "size": 4589120,
+  "source_path": "run-170/metalio47/kiikoread-metalio47-2.0.0-rc118-koko122.bin",
+  "sha256": "db67ea999c77d4eedf1f9cc173e793648fe8926f4ec2ce9060d0ccbc4fd118bb",
+  "size": 4593088,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko116 內測版\n鎖屏充電後打開，電量直接顯示正確 %（不再每 30 秒爬 1%）；頁名改「前光與觸控回饋」。",
-  "nonce": "koko116-beta-20261220-a1"
+  "notes": "2.0 koko122 內測版\n閱讀設定新增圖片濃淡（含恢復標準鈕）、排版頁重排；USB 傳輸卡住會顯示原因。裝好後請按一次恢復標準。",
+  "nonce": "koko122-beta-20261221-a1"
 }
