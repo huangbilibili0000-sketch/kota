@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi70",
+  "version": "2.0.0-rc110-kopi73",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi70.bin",
-  "sha256": "8f82090dd2ebddce1e2537e4c6dd7870d2b10685824ec9cd05816bb57e050d4c",
-  "notes": "小紙 2.0 kopi70 內測版\n圖片濃淡頁整欄上移，說明文字不再被切到。",
-  "size": 3554432
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi73.bin",
+  "sha256": "9998a29862296dc8471f0e83733090f9a3cf9e6244c0ecbf41b4301f5f18972f",
+  "notes": "小紙 2.0 kopi73 內測版\n新鎖屏樣式「閱讀票根2」（書封模糊底＋置中票卡）；個性化新增「圖片濃度」管首頁、鎖屏票根、書架封面；含 kopi71/72（恢復標準按鍵、濃淡與字號調整更順、開書計時）。",
+  "size": 3559536
 }
