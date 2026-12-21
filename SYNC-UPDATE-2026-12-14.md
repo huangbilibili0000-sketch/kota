@@ -349,3 +349,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 圖片濃淡：點 −／＋／恢復標準只改記憶體（app_settings_preview_book_image_tone）並局刷子頁；離開子頁（或 on_tick 偵測到已離開）才 invalidate_prep＋寫 NVS（app_settings_save_book_image_tone）。
 - 字號（文字設定滑條點選）：先只更新數字局刷，停手 600ms 或離開文字設定才 apply_reader_layout。
 - 計時：load_chapter_at 記讀檔/簡轉繁/排版/總；open_book 總；apply_reader_layout 總；本機檢測顯示「上次開章…開書…改版面…」。
+
+## koko127 / kopi73（2026-12-21，Claude，未發布）
+- 新鎖屏樣式「閱讀票根2」（值 5）：全屏書封放大 1.25×＋兩次方框模糊＋壓暗 55%＋Bayer 抖動當底；置中白票卡（上圓角、底邊裁紙缺口）：封面、書名、作者、章節、今日閱讀、進度條＋%、虛線分隔、標語。book_ticket2_draw（兩樹 book_ticket.c）。鎖屏樣式頁改五張卡（高 116／間距 132）。
+- 個性化新增「圖片濃度」（NVS cv_tone，±14、步 2、恢復標準）：管首頁卡片、首頁小工具、鎖屏票根、書架封面。新函式 ui_cover_gray（無名新增；小紙改寫原 0.70 抬升表）。標準＝閱讀圖片標準：無名 gamma 1.986（原封面 1.4）、小紙 1.504（原首頁/票根 0.70、書架 1.0；−14＝舊書架）。UI 灰階仍走 ui_contrast_gray，不受影響。
+- 小紙票根2 擦白路徑不走舊票區快照（全屏底圖），直接 present_clean_lock。
