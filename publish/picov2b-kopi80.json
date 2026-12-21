@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi80",
+  "bin": "Pico-update_2.0.0-rc110-kopi80.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-98/pico/kiikoread-pico-2.0.0-rc110-kopi80.bin",
+  "sha256": "6752f2e0b6a4d271369babda9546cb8dcc590c9607f02d4f7f0baa6ad0d8b0ab",
+  "size": 3562128,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi80 內測版\n檔案多選底欄加「重新命名」（只勾一個檔案時可按）；改用「重新命名」用語。含系統字號圓角框選單。",
+  "nonce": "kopi80-beta-20261221-a1"
+}
