@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi79",
+  "bin": "Pico-update_2.0.0-rc110-kopi79.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-97/pico/kiikoread-pico-2.0.0-rc110-kopi79.bin",
+  "sha256": "8a386d40dc23766c07acd55eb91a938fec775a27f794b59ab9c4323e6c0b544c",
+  "size": 3561840,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi79 內測版\n系統字號選單改成每格獨立圓角框（100%–250%）。",
+  "nonce": "kopi79-beta-20261221-a1"
+}
