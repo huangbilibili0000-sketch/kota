@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi74",
+  "bin": "Pico-update_2.0.0-rc110-kopi74.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-91/pico/kiikoread-pico-2.0.0-rc110-kopi74.bin",
+  "sha256": "d8ed5f19a1c30c181b8bbda263bcd4b529c0ba6be700d479f580fc59791cc0da",
+  "size": 3556464,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi74 內測版\n移除閱讀票根2；個性化「圖片濃淡」改名，−/+ 移到漸層條兩側，調整時全刷清殘影。",
+  "nonce": "kopi74-beta-20261221-a1"
+}

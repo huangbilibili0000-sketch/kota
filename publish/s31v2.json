@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko127",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko127.bin",
+  "version": "2.0.0-rc118-koko128",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko128.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-176/metalio47/kiikoread-metalio47-2.0.0-rc118-koko127.bin",
-  "sha256": "bcd746ee32bec87d671ba2506934468d6d31e249b5898ec61d409806f156f8d3",
-  "size": 4601056,
+  "source_path": "run-177/metalio47/kiikoread-metalio47-2.0.0-rc118-koko128.bin",
+  "sha256": "f117466490d25f7b0ce389d5b2d329de781e3813bd20f36580f36ea8631220a1",
+  "size": 4597344,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko127 內測版\n新鎖屏樣式「閱讀票根2」（書封模糊底＋置中票卡）；個性化新增「圖片濃度」管首頁、鎖屏票根、書架封面；含 koko125/126（USB 頁版面還原、濃淡與字號調整更順、開書計時）。",
-  "nonce": "koko127-beta-20261221-a1"
+  "notes": "2.0 koko128 內測版\n移除閱讀票根2；個性化「圖片濃淡」改名，−/+ 移到漸層條兩側，調整時全刷清殘影。",
+  "nonce": "koko128-beta-20261221-a1"
 }
