@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi76",
+  "bin": "Pico-update_2.0.0-rc110-kopi76.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-93/pico/kiikoread-pico-2.0.0-rc110-kopi76.bin",
+  "sha256": "a38e9204d931895078ab72d042302092cde6857f424eae6f980004f012405fc1",
+  "size": 3556912,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi76 內測版\n票根書名改成跟「閱讀票根」一樣大，兩行之間的行距減半。",
+  "nonce": "kopi76-beta-20261221-a1"
+}
