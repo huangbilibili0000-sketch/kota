@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko135",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko135.bin",
+  "version": "2.0.0-rc118-koko136",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko136.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-185/metalio47/kiikoread-metalio47-2.0.0-rc118-koko135.bin",
-  "sha256": "edf57caad0523bf6952f3b8cce031b12ca752ecc71098d8b2ac8d558f7090390",
-  "size": 4603808,
+  "source_path": "run-186/metalio47/kiikoread-metalio47-2.0.0-rc118-koko136.bin",
+  "sha256": "62424737560fc788939acc7b0718d77b8f7edb96fa9c4f76c3d39dcfff0805dd",
+  "size": 4603696,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko135 內測版\n檔案多選底欄加「重新命名」（只勾一個檔案時可按）；改用「重新命名」用語。含系統字號圓角框選單。",
-  "nonce": "koko135-beta-20261221-a1"
+  "notes": "2.0 koko136 內測版\n重新命名完成後直接回到目錄；系統字號選單的 % 數字放大 1.3 倍。",
+  "nonce": "koko136-beta-20261221-a1"
 }

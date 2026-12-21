@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi81",
+  "bin": "Pico-update_2.0.0-rc110-kopi81.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-99/pico/kiikoread-pico-2.0.0-rc110-kopi81.bin",
+  "sha256": "0fb377d4c9bc554b95bb89a2166420c0cee8ece27e91eac3693c25201c490a26",
+  "size": 3562080,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi81 內測版\n重新命名完成後直接回到目錄；系統字號選單的 % 數字放大 1.3 倍。",
+  "nonce": "kopi81-beta-20261221-a1"
+}
