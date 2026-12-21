@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi63",
+  "version": "2.0.0-rc110-kopi64",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi63.bin",
-  "sha256": "ea17f81373163b64d868b53e6aa52fca6a09ed2fd3ee2b1b985bf57abe9c237e",
-  "notes": "小紙 2.0 kopi63 內測版\n鎖屏充電後打開，電量直接顯示正確 %；螢幕開著仍 1% 1% 走。",
-  "size": 3552240
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi64.bin",
+  "sha256": "5915cdf7a2f03f143172d98b80355622b1e2e1d141cd3e23fc098c042d62b9e9",
+  "notes": "小紙 2.0 kopi64 內測版\n充電中螢幕開著不再一次跳格；推定充滿後最後幾格慢爬，拔線落差變小。",
+  "size": 3552368
 }
