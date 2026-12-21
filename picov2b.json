@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi79",
+  "version": "2.0.0-rc110-kopi80",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi79.bin",
-  "sha256": "8a386d40dc23766c07acd55eb91a938fec775a27f794b59ab9c4323e6c0b544c",
-  "notes": "小紙 2.0 kopi79 內測版\n系統字號選單改成每格獨立圓角框（100%–250%）。",
-  "size": 3561840
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi80.bin",
+  "sha256": "6752f2e0b6a4d271369babda9546cb8dcc590c9607f02d4f7f0baa6ad0d8b0ab",
+  "notes": "小紙 2.0 kopi80 內測版\n檔案多選底欄加「重新命名」（只勾一個檔案時可按）；改用「重新命名」用語。含系統字號圓角框選單。",
+  "size": 3562128
 }
