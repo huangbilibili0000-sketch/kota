@@ -61874,7 +61874,7 @@ index 9807359..5eed8f2 100644
  /// Delete a regular TXT/EPUB book under a mounted root — a book directory, the SD card or internal
  /// storage — then forget its progress and last path. Nested paths are accepted because the shelf
 diff --git a/main/book/book_ticket.c b/main/book/book_ticket.c
-index a208254..eb4c8d1 100644
+index a208254..b6f0c14 100644
 --- a/main/book/book_ticket.c
 +++ b/main/book/book_ticket.c
 @@ -28,6 +28,7 @@
@@ -62029,7 +62029,7 @@ index a208254..eb4c8d1 100644
      ticket_stat(fb, 802, 54, 34, line);
      EpdRect track = {82, 868, 520, 10};
      ui_fill_rect_fast(track, UI_GRAY_LIGHT, fb);
-@@ -270,15 +305,238 @@ bool book_ticket_draw(uint8_t *fb, bool reader_background) {
+@@ -270,15 +305,239 @@ bool book_ticket_draw(uint8_t *fb, bool reader_background) {
      if (day) {
          const ticket_day_t today = stats_day(&stats, day);
          book_ticket_format_time(elapsed, sizeof(elapsed), today.milliseconds);
@@ -62181,7 +62181,8 @@ index a208254..eb4c8d1 100644
 +            line[n] = 0;
 +            char candidate[264]; snprintf(candidate, sizeof(candidate), "%s…", line);
 +            if (ui_text_title_width_px(px, candidate, text) <= width) {
-+                snprintf(line, sizeof(line), "%s", candidate);
++                const size_t len = strnlen(candidate, sizeof(line) - 1);
++                memcpy(line, candidate, len); line[len] = 0;
 +                break;
 +            }
 +        }
