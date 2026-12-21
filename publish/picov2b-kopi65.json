@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi65",
+  "bin": "Pico-update_2.0.0-rc110-kopi65.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-82/pico/kiikoread-pico-2.0.0-rc110-kopi65.bin",
+  "sha256": "255360b1edbe1e99ea7c1d74f60306c81655faa456405bf0e98952f98fd9c62c",
+  "size": 3552512,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi65 內測版\n電量頂端校正：充飽拔線顯示 100%；充電約 1 分鐘 1%，未充滿前最多 99%。",
+  "nonce": "kopi65-beta-20261221-a1"
+}
