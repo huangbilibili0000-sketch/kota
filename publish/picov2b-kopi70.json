@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi70",
+  "bin": "Pico-update_2.0.0-rc110-kopi70.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-87/pico/kiikoread-pico-2.0.0-rc110-kopi70.bin",
+  "sha256": "8f82090dd2ebddce1e2537e4c6dd7870d2b10685824ec9cd05816bb57e050d4c",
+  "size": 3554432,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi70 內測版\n圖片濃淡頁整欄上移，說明文字不再被切到。",
+  "nonce": "kopi70-beta-20261221-a1"
+}
