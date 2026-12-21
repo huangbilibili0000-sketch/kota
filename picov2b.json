@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi76",
+  "version": "2.0.0-rc110-kopi77",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi76.bin",
-  "sha256": "a38e9204d931895078ab72d042302092cde6857f424eae6f980004f012405fc1",
-  "notes": "小紙 2.0 kopi76 內測版\n票根書名改成跟「閱讀票根」一樣大，兩行之間的行距減半。",
-  "size": 3556912
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi77.bin",
+  "sha256": "61081104633606d2c613b949a4b403c6f4270483dd24890381493ac8340d1995",
+  "notes": "小紙 2.0 kopi77 內測版\n書架封面提速（移植官方）：沒封面的書只查一次、閒置時背景預做全書庫封面、封面逐本出現、快取分64組資料夾、記憶體不足自動讓出。首次開機會在背景搬舊快取。",
+  "size": 3561792
 }
