@@ -318,3 +318,7 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 實機 koko116：USB 電腦傳輸一直停在「正在準備記憶卡」，電腦只看到 USB JTAG/serial（USB 沒切到 MSC）；重開機直接進 USB 仍卡。小紙 USB 正常（小紙沒有 SD 存取許可/控制代碼追蹤，不會等）。
 - 無名卡點只可能是 ESP_ERR_NOT_FINISHED 靜默重試：封面工作 quiesce、頭像 quiesce、或 read_pico_sd_access_transition_begin 等不到所有 SD 檔案/目錄/存取歸還。
 - koko119 診斷：sd_access 每個控制代碼記路徑末段，read_pico_sd_access_describe() 列檔/目/存取任務/持有者；usb_storage_wait_reason()；傳輸頁等超過 3 秒在狀態框第三行顯示「等待中：…」。含 koko118 圖片濃淡。待使用者拍照後再修根因。
+
+## 無名 koko120／小紙 kopi67（2026-12-21，已建置未發布：run-168／run-84）
+- 含 koko118/kopi66 圖片濃淡＋koko119 USB 診斷（無名）。
+- 圖片濃淡新字串直接寫繁體（ui_tr 沒有「浓」）。rc_toggle_card 開啟/關閉改 19（跟卡片副字同），小紙 rc_link 標題 y+8、副字 19 放 y+h-50（照無名），小紙開關卡標題 26。
