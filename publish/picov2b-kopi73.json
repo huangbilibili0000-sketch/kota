@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi73",
+  "bin": "Pico-update_2.0.0-rc110-kopi73.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-90/pico/kiikoread-pico-2.0.0-rc110-kopi73.bin",
+  "sha256": "9998a29862296dc8471f0e83733090f9a3cf9e6244c0ecbf41b4301f5f18972f",
+  "size": 3559536,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi73 內測版\n新鎖屏樣式「閱讀票根2」（書封模糊底＋置中票卡）；個性化新增「圖片濃度」管首頁、鎖屏票根、書架封面；含 kopi71/72（恢復標準按鍵、濃淡與字號調整更順、開書計時）。",
+  "nonce": "kopi73-beta-20261221-a1"
+}

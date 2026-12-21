@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko124",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko124.bin",
+  "version": "2.0.0-rc118-koko127",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko127.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-172/metalio47/kiikoread-metalio47-2.0.0-rc118-koko124.bin",
-  "sha256": "18e78fa52fffd157c02981d290e32ba0e3dd6a1bc86dab2c90ba554f2d6e58d1",
-  "size": 4593392,
+  "source_path": "run-176/metalio47/kiikoread-metalio47-2.0.0-rc118-koko127.bin",
+  "sha256": "bcd746ee32bec87d671ba2506934468d6d31e249b5898ec61d409806f156f8d3",
+  "size": 4601056,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko124 內測版\n修 USB 電腦傳輸卡在準備記憶卡（字型檔佔用）；USB 頁版面調整；圖片濃淡頁上移。",
-  "nonce": "koko124-beta-20261221-a1"
+  "notes": "2.0 koko127 內測版\n新鎖屏樣式「閱讀票根2」（書封模糊底＋置中票卡）；個性化新增「圖片濃度」管首頁、鎖屏票根、書架封面；含 koko125/126（USB 頁版面還原、濃淡與字號調整更順、開書計時）。",
+  "nonce": "koko127-beta-20261221-a1"
 }
