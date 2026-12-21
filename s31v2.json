@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko128",
+  "version": "2.0.0-rc118-koko129",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko128.bin",
-  "sha256": "f117466490d25f7b0ce389d5b2d329de781e3813bd20f36580f36ea8631220a1",
-  "notes": "2.0 koko128 內測版\n移除閱讀票根2；個性化「圖片濃淡」改名，−/+ 移到漸層條兩側，調整時全刷清殘影。",
-  "size": 4597344
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko129.bin",
+  "sha256": "110c64062c9a958c11c93c9d37ab21a1a0b4afbbd9970f720aeefe3c26d61c6c",
+  "notes": "2.0 koko129 內測版\n圖片濃淡頁改用灰階顯示，漸層條與恢復標準按鈕跟小紙一樣。",
+  "size": 4597360
 }
