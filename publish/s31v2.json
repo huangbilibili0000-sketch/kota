@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko129",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko129.bin",
+  "version": "2.0.0-rc118-koko130",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko130.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-178/metalio47/kiikoread-metalio47-2.0.0-rc118-koko129.bin",
-  "sha256": "110c64062c9a958c11c93c9d37ab21a1a0b4afbbd9970f720aeefe3c26d61c6c",
-  "size": 4597360,
+  "source_path": "run-179/metalio47/kiikoread-metalio47-2.0.0-rc118-koko130.bin",
+  "sha256": "966b3f1f3e3627997265267e25740e3b3dc82786881c405ef1c2cb088cfcc7f3",
+  "size": 4598016,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko129 內測版\n圖片濃淡頁改用灰階顯示，漸層條與恢復標準按鈕跟小紙一樣。",
-  "nonce": "koko129-beta-20261221-a1"
+  "notes": "2.0 koko130 內測版\n票根作者移到書名上方；書名不再縮小，太長換第二行；書名尾巴重複的作者去掉。",
+  "nonce": "koko130-beta-20261221-a1"
 }

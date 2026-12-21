@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi75",
+  "bin": "Pico-update_2.0.0-rc110-kopi75.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-92/pico/kiikoread-pico-2.0.0-rc110-kopi75.bin",
+  "sha256": "02f98421c612375da6e6ab0bfc8a6ee00ee245c632a1c762bcedcc92d21481a0",
+  "size": 3556912,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi75 內測版\n票根作者移到書名上方；書名不再縮小，太長換第二行；書名尾巴重複的作者去掉。",
+  "nonce": "kopi75-beta-20261221-a1"
+}
