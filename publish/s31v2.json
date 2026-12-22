@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko148",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko148.bin",
+  "version": "2.0.0-rc118-koko149",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko149.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-203/metalio47/kiikoread-metalio47-2.0.0-rc118-koko148.bin",
-  "sha256": "60e68a27e09a7c9cfee09ff00935a8ff778dae847c84334c20110e1729251c89",
-  "size": 4644336,
+  "source_path": "run-205/metalio47/kiikoread-metalio47-2.0.0-rc118-koko149.bin",
+  "sha256": "b70e49b8f8d62e18d93ead0bfcf4c0227db3e128a5a60c9306123b07695864ff",
+  "size": 4644624,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko148 內測版\n翻頁「速讀黑白」改名「快速」：字緣保留灰階不再鋸齒，翻頁更快；停下閱讀時補清殘影。",
-  "nonce": "koko148-beta-20261222-a1"
+  "notes": "2.0 koko149 內測版\n檔案頁選取、刪除、移動完成後，最下面一排會恢復成首頁、書架、檔案、傳輸、設定。",
+  "nonce": "koko149-beta-20261222-a1"
 }

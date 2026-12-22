@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi91",
+  "bin": "Pico-update_2.0.0-rc110-kopi91.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-109/pico/kiikoread-pico-2.0.0-rc110-kopi91.bin",
+  "sha256": "819042cea92e39eda0d4ee80f232304d271a5e57e4662584c9cd5a9eb3ea4bf1",
+  "size": 3583440,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi91 內測版\n改善殘影的底：停下補清不再推空白處；鎖屏約 10 分鐘、進深睡前自動平衡一次，螢幕會黑白閃一下。",
+  "nonce": "kopi91-beta-20261222-a1"
+}
