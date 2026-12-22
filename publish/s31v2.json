@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko147",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko147.bin",
+  "version": "2.0.0-rc118-koko148",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko148.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-202/metalio47/kiikoread-metalio47-2.0.0-rc118-koko147.bin",
-  "sha256": "73ba31dec7035c38e4c8d8d42a34768da5bf9db14e01ea13350befea75b89df0",
-  "size": 4643712,
+  "source_path": "run-203/metalio47/kiikoread-metalio47-2.0.0-rc118-koko148.bin",
+  "sha256": "60e68a27e09a7c9cfee09ff00935a8ff778dae847c84334c20110e1729251c89",
+  "size": 4644336,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko147 內測版\n深睡短按解鎖改為直接淡入原本的頁面，不再先整頁閃一下。",
-  "nonce": "koko147-beta-20261222-a1"
+  "notes": "2.0 koko148 內測版\n翻頁「速讀黑白」改名「快速」：字緣保留灰階不再鋸齒，翻頁更快；停下閱讀時補清殘影。",
+  "nonce": "koko148-beta-20261222-a1"
 }
