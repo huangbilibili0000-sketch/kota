@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi84",
+  "version": "2.0.0-rc110-kopi86",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi84.bin",
-  "sha256": "ee28a09502b4c6dd15261cb592340d20fbcfe933e3512b3e2e329c8a7c369856",
-  "notes": "設定 → 更新與恢復最下方新增「螢幕顯示設定」：低殘影模式移到這裡，並加入螢幕修復、DC 平衡。",
-  "size": 3565744
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi86.bin",
+  "sha256": "d0bfd3147e28ad942a6595c246f386afc361cc12bc08eecf4e64fe99cc7499a6",
+  "notes": "小紙 2.0 kopi86 內測版\n打開、收起閱讀設定時清掉面板殘影；頁尾舊頁碼殘影清乾淨。",
+  "size": 3565952
 }
