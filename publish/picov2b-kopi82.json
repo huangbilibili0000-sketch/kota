@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi82",
+  "bin": "Pico-update_2.0.0-rc110-kopi82.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-100/pico/kiikoread-pico-2.0.0-rc110-kopi82.bin",
+  "sha256": "1841304f2f92f862c070108f8ea164b387384b3c67a0c914bbccbc2a06410e4b",
+  "size": 3562544,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi82 內測版\n狀態列電量圖示改版：粗框電池、黑條依 % 連續填滿；充電時正中央大閃電加粗白邊，充到 100% 閃電消失。電量計算不變。",
+  "nonce": "kopi82-beta-20261222-a1"
+}
