@@ -66768,13 +66768,18 @@ index 904eb3d..104faf5 100644
 +/// restores the prior state so the user can retry.
 +esp_err_t pico_boot_clear_recovery_record(void);
 diff --git a/main/display.h b/main/display.h
-index a62cc26..e1f03e8 100644
+index a62cc26..d5a7be3 100644
 --- a/main/display.h
 +++ b/main/display.h
-@@ -50,6 +50,12 @@ void display_set_bulk_io(bool active);
+@@ -50,6 +50,17 @@ void display_set_bulk_io(bool active);
  
  /// 请求下一张完成绘制的画面整屏清理一次，用于解锁。/ Clean the next completed frame once after unlock.
  void display_request_full_refresh(void);
++#if KIIKO_BOARD_METALIO47
++/// koko149：畫好的底欄與面板上的不同（例如仍是檔案選取按鈕列），這次必須連底欄一起刷。
++/// The painted footer differs from the panel (for example a file-selection bar), so this pass must include it.
++bool display_navigation_stale(const EpdiyHighlevelState* hl);
++#endif
 +#if KIIKO_BOARD_METALIO47
 +/// koko64：解鎖首幀淡入（GL16 差分）取代 GC16 全刷，無黑條。
 +void display_request_fade_refresh(void);
@@ -66784,7 +66789,7 @@ index a62cc26..e1f03e8 100644
  enum EpdDrawError update_display_mode(EpdiyHighlevelState* hl, enum EpdDrawMode mode);
  /// 普通页面切换使用真实差分 GL16；未变化像素不进入 dirty map。
  /// True differential GL16 for ordinary page transitions; unchanged pixels stay clean.
-@@ -119,7 +125,17 @@ enum EpdDrawError update_display_full(EpdiyHighlevelState* hl);
+@@ -119,7 +130,12 @@ enum EpdDrawError update_display_full(EpdiyHighlevelState* hl);
  /// Panel repair: a blind full-screen drive that ignores the framebuffer, for the stripes a power
  /// cut in the middle of a refresh leaves behind.
  /// 返回最终整屏输出结果；失败时调用方不能报告成功。/ Return the final full-frame result; callers must not report success on failure.
@@ -66793,11 +66798,6 @@ index a62cc26..e1f03e8 100644
 +// koko29: panel repair removed on S31; DC balance keeps the shared clear machinery.
 +#else
  enum EpdDrawError display_panel_repair(EpdiyHighlevelState* hl);
-+#if KIIKO_BOARD_METALIO47
-+/// koko149：畫好的底欄與面板上的不同（例如仍是檔案選取按鈕列），這次必須連底欄一起刷。
-+/// The painted footer differs from the panel (for example a file-selection bar), so this pass must include it.
-+bool display_navigation_stale(const EpdiyHighlevelState* hl);
-+#endif
 +#endif
  /// 图片页清除旧光学状态，再驱动完整灰阶。/ Clear the prior optical state and drive the full gray ladder for images.
  enum EpdDrawError update_display_image_gray(EpdiyHighlevelState* hl);
