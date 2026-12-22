@@ -401,3 +401,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 鎖屏票根 erase_ticket_paper 差分後加整張票紙純推白 3×4 相（不轉黑），清資料上已白但實體有淡影的部分。
 - 低殘影模式副字改「殘影更少，但翻頁較慢、會定期閃一下」；波形與每 10 頁 GC16 未改。
 - 未實機驗證。
+
+## 無名 koko147（2026-12-22，Claude）：深睡喚醒不再整頁閃
+- 使用者回報：深睡短按解鎖先閃一下才開。根因：app_loop 首幀 resumed_from_lock 一律 APP_REDRAW_FULL（GC16 48 相）；且按鍵喚醒跳過等待，TF 未掛好時鎖圖來不及還原成 back_fb。
+- 修法：app_lock_boot_gate 按鍵喚醒時等 TF 最多 1.5 秒還原鎖圖；app_lock_boot_frame_known()＝前後帧等於面板鎖圖時，首幀改 display_request_fade_refresh＋PAGE（與淺睡解鎖同）。按鍵喚醒不再補推鎖屏圖。
+- 鎖圖存檔缺失/未標記、密碼鎖、異常重啟仍走全刷。未實機驗證。
