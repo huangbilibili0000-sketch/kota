@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko149",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko149.bin",
+  "version": "2.0.0-rc118-koko150",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko150.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-205/metalio47/kiikoread-metalio47-2.0.0-rc118-koko149.bin",
-  "sha256": "b70e49b8f8d62e18d93ead0bfcf4c0227db3e128a5a60c9306123b07695864ff",
-  "size": 4644624,
+  "source_path": "run-206/metalio47/kiikoread-metalio47-2.0.0-rc118-koko150.bin",
+  "sha256": "51accb84a5cace1bf21e93b22d8996ff99a7d4f3c5b34a42512d5883d3f2a1ff",
+  "size": 4644400,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko149 內測版\n檔案頁選取、刪除、移動完成後，最下面一排會恢復成首頁、書架、檔案、傳輸、設定。",
-  "nonce": "koko149-beta-20261222-a1"
+  "notes": "2.0 koko150 內測版\n深睡後按電源鍵解鎖，書頁改成直接淡入，不再先閃一下，也不跳「正在打開書籍」。",
+  "nonce": "koko150-beta-20261223-a1"
 }
