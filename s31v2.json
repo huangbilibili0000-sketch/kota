@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko139",
+  "version": "2.0.0-rc118-koko141",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko139.bin",
-  "sha256": "f98af87b69ee65cca9c5e2ede3cd0f236edd5d3e4cf120983a087cfd1c0ac8eb",
-  "notes": "2.0 koko139 內測版\n首頁照小紙：目前閱讀書名最多三行全部顯示；最近讀過只列三本。含 koko138 新電量圖示。",
-  "size": 4604464
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko141.bin",
+  "sha256": "9970f609f3fd4506653fbe3565a742e16aef6af125fa54ed01ab1dd2d413c470",
+  "notes": "2.0 koko141 內測版\n最近讀過三本等距（照小紙列高）；充電卡 99% 修正：4.25V 以上且電流收尾、或充電晶片回報完成，即顯示 100%。含 koko139 首頁書名三行。",
+  "size": 4604512
 }
