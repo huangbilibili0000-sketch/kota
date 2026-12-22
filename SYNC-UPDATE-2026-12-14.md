@@ -390,3 +390,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 辨認：BOM/UTF-16 → 跳過開頭純 ASCII（最多 1 MiB）取 64K 樣本 → UTF-8（容許少量壞字節）→ 比 Big5／GBK 常用字區與標點。無 BOM 的 UTF-16 先看換行/空格，避免 U+3000、「一」冒充反向 ASCII（無名舊版也會認錯）。
 - TXT_CACHE_VERSION 7→8：每本 TXT 首次開啟重建索引；UTF-8/GBK 的分段與目錄位置和舊版逐一相同，進度不變。快取 gbk 欄 2＝Big5。
 - 主機測試全過（合成檔），無真實 Big5 書與實機驗證。
+
+## 無名 koko146／小紙 kopi88（2026-12-22，Claude）：書架管理誤跳設定
+- 使用者回報：書架管理按最右「重新掃描」常跳到設定。根因：shelf_scan_interrupted 在 BULK 視圖掃描途中也呼叫 app_poll_main_navigation，把管理頁底部按鈕座標當成五格底欄（最右＝設定）。
+- 修法：app_book.c 新增 shelf_poll_navigation，只有屏上真的是五格底欄（main_page_visible 且 s_presented_view 為 SHELF 或 -1）才輪詢；app_loop.c 加 s_nav_foreign，按在頁面內容上的那次接觸換頁後不再算底欄；「重新掃描」在列表載入中也可按。
+- 未實機驗證。
