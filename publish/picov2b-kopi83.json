@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi83",
+  "bin": "Pico-update_2.0.0-rc110-kopi83.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-101/pico/kiikoread-pico-2.0.0-rc110-kopi83.bin",
+  "sha256": "ffa4677bf3ba2644e9cd09d1ae423ec13ba90167047084f46dd74d41ba5f75ee",
+  "size": 3562544,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi83 內測版\n關機睡眠頁「徹底關機」說明改為「完全斷電，短按電源鍵開機」。",
+  "nonce": "kopi83-beta-20261222-a1"
+}
