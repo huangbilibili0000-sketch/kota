@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko137",
+  "version": "2.0.0-rc118-koko138",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko137.bin",
-  "sha256": "ef37d97c4c2499113cb3d9c7aeb39649444d09237e804d59fc5228fb3ffd6883",
-  "notes": "2.0 koko137 內測版\n鎖屏不再真斷電：浅睡10分钟後（或鎖屏即）進深睡，短按電源鍵直接回到原頁；拿掉「保持浅睡」。電源選單關機仍是真斷電。",
-  "size": 4603888
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko138.bin",
+  "sha256": "f50e3be1f6d1a8f82eb46586745ea69ac69207cb970df3bb46f6fd090ffd2e07",
+  "notes": "2.0 koko138 內測版\n狀態列電量圖示改版：粗框電池、黑條依 % 連續填滿；充電時正中央大閃電加粗白邊，充到 100% 閃電消失。電量計算不變。",
+  "size": 4604368
 }
