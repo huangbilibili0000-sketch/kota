@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi89",
+  "bin": "Pico-update_2.0.0-rc110-kopi89.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-107/pico/kiikoread-pico-2.0.0-rc110-kopi89.bin",
+  "sha256": "00b94b96ebc845ee76cb690d4c27367178e9a889611f9a5afbb98960f2e08672",
+  "size": 3592048,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi89 內測版\n恢復翻頁速度，頁尾不再重複閃；鎖屏票根殘影加強清理；書架管理按重新掃描不再跳到設定。",
+  "nonce": "kopi89-beta-20261222-a1"
+}

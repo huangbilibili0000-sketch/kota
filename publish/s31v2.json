@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko145",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko145.bin",
+  "version": "2.0.0-rc118-koko146",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko146.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-199/metalio47/kiikoread-metalio47-2.0.0-rc118-koko145.bin",
-  "sha256": "2902e0832e45aab8bc8661a3b72b0d98603b844ebf97743708d1f0099529b177",
-  "size": 4643296,
+  "source_path": "run-201/metalio47/kiikoread-metalio47-2.0.0-rc118-koko146.bin",
+  "sha256": "2e1ef39573fa36f934be1597d75f25a837e25604a98f6c857e849f2cce472062",
+  "size": 4643536,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko145 內測版\nTXT 支援 Big5、GBK、UTF-16、UTF-8，自動辨認編碼。更新後每本 TXT 第一次打開會重新整理目錄，稍慢一點。",
-  "nonce": "koko145-beta-20261222-a1"
+  "notes": "2.0 koko146 內測版\n書架管理按「重新掃描」不再跳到設定，書還在載入時也能按。",
+  "nonce": "koko146-beta-20261222-a1"
 }
