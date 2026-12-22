@@ -426,3 +426,6 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 
 ## 無名 koko150（2026-12-23，Claude）
 - 深睡解鎖仍閃：koko147 的淡入請求只在走 PAGE 出口的頁生效；續讀書頁首幀 reader_entry 直接呼叫 update_display_full，繞過請求走 GC16。改：①update_display_full 有淡入請求時改走淡入（用過即清）；②續讀的書頁若排在恢復提示之後，補請求一次淡入，首幀指定 FULL（面板畫面未知）不改；③續讀不再推「正在打開書籍」提示框；④開機門禁等 TF 上限 1.5 → 3 秒。未實機驗證。
+
+## 正式版 kopi91／koko150（2026-12-23，Claude）
+- 使用者「2個都發布正式版」。小紙 run-109 pico-stable 上 picov2.json；無名 v2-koko150-stable.patch run-207 上 s31v2-stable.json。PATCH.txt 已回 v2-koko150.patch。下一號 kopi92／koko151。

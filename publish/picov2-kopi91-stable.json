@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi91",
+  "bin": "Pico-update_2.0.0-rc110-kopi91-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-109/pico-stable/kiikoread-pico-2.0.0-rc110-kopi91-stable.bin",
+  "sha256": "ec75682eb7a7a727690fe87429b1ad9b35ac9d00a8d1ea936f6361ccd20302cc",
+  "size": 3583440,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "stable_approved": true,
+  "notes": "小紙 2.0 kopi91 正式版\n新增「螢幕顯示設定」（低殘影模式、螢幕修復、DC 平衡）；深睡前自動平衡減少殘影；快速翻頁改善；TXT 自動辨認 Big5、GBK、UTF-16。",
+  "nonce": "kopi91-stable-20261223-a1"
+}
