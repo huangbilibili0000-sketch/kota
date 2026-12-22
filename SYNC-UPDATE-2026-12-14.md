@@ -395,3 +395,9 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 使用者回報：書架管理按最右「重新掃描」常跳到設定。根因：shelf_scan_interrupted 在 BULK 視圖掃描途中也呼叫 app_poll_main_navigation，把管理頁底部按鈕座標當成五格底欄（最右＝設定）。
 - 修法：app_book.c 新增 shelf_poll_navigation，只有屏上真的是五格底欄（main_page_visible 且 s_presented_view 為 SHELF 或 -1）才輪詢；app_loop.c 加 s_nav_foreign，按在頁面內容上的那次接觸換頁後不再算底欄；「重新掃描」在列表載入中也可按。
 - 未實機驗證。
+
+## 小紙 kopi89（2026-12-22，Claude；kopi88 只編譯未發布，內容併入）
+- 使用者影片：翻頁變慢、頁尾淡出淡入。根因＝kopi86 頁尾改整條 53 相柔和波形（每次翻頁後擋約半秒）。恢復跟手 DU 差分＋150ms，停下 0.6 秒後 reader_footer_polish 純推白 3×4 相。勿用 FULL_WAVEFORM DU（不推灰目標）。
+- 鎖屏票根 erase_ticket_paper 差分後加整張票紙純推白 3×4 相（不轉黑），清資料上已白但實體有淡影的部分。
+- 低殘影模式副字改「殘影更少，但翻頁較慢、會定期閃一下」；波形與每 10 頁 GC16 未改。
+- 未實機驗證。
