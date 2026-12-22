@@ -31,7 +31,7 @@ jobs:
           if [ -s ../kota/src2/PATCH.txt ]; then patch=../kota/src2/patches/$(tr -d ' \r\n' < ../kota/src2/PATCH.txt); else patch=$(ls ../kota/src2/patches/*.patch | sort -V | tail -1); fi
           echo "PATCH=$(basename "$patch")" >> "$GITHUB_ENV"
           git apply --binary "$patch"
-          git status --short | head -50
+          git status --short | head -50 || true
       - name: Build Metalio S31
         shell: bash
         working-directory: src
