@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko143",
+  "version": "2.0.0-rc118-koko144",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko143.bin",
-  "sha256": "add2c7ef54977d74b2f3a63c7958895c55ba1b329649e0847d23352ca8c277e8",
-  "notes": "2.0 koko143 內測版\n關機睡眠頁「徹底關機」說明改為「完全斷電，短按電源鍵開機」。",
-  "size": 4604496
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko144.bin",
+  "sha256": "49b2298e570155418d57df03e27b2f1973fd8dd850b111cc77d6679701282cb2",
+  "notes": "2.0 koko144 內測版\n開機進首頁照小紙：不再先閃「現在到書架正式開始讀一本書吧」，直接顯示目前閱讀的書名，封面隨後補上。",
+  "size": 4604688
 }
