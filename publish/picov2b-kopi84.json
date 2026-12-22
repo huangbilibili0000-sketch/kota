@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi84",
+  "bin": "Pico-update_2.0.0-rc110-kopi84.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-102/pico/kiikoread-pico-2.0.0-rc110-kopi84.bin",
+  "sha256": "ee28a09502b4c6dd15261cb592340d20fbcfe933e3512b3e2e329c8a7c369856",
+  "size": 3565744,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "設定 → 更新與恢復最下方新增「螢幕顯示設定」：低殘影模式移到這裡，並加入螢幕修復、DC 平衡。",
+  "nonce": "kopi84-beta-20261222-a1"
+}
