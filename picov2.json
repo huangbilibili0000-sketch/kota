@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi81",
+  "version": "2.0.0-rc110-kopi83",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi81-stable.bin",
-  "sha256": "edf7bc7a8049ab709e47483cf759e629cb869cccc8b23e60ac84225d8e563104",
-  "notes": "小紙 2.0 kopi81 正式版\n書架封面提速；系統字號改「>」選單（100%–250%）；檔案多選可重新命名，改完直接回目錄。",
-  "size": 3562080
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi83-stable.bin",
+  "sha256": "58e641b95635cdfb145a1c332264024a930acaa1b1d68171f36e7ad23f186484",
+  "notes": "小紙 2.0 kopi83 正式版\n新電量圖示（依%填條＋充電大閃電、100%消失）；關機睡眠「徹底關機」說明改為短按電源鍵開機。",
+  "size": 3562544
 }
