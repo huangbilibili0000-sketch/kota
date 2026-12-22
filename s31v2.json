@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko142",
+  "version": "2.0.0-rc118-koko143",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko142.bin",
-  "sha256": "54308168f3bdaeb0e63dd853a8018e688fac57a7e48391927cab4cc2874ee5bf",
-  "notes": "2.0 koko142 內測版\n關機睡眠照小紙：選項改為「徹底關機／先淺睡，10 分鐘後深睡」，只管電源選單的關機；鎖屏一律淺睡 10 分鐘後深睡，短按直接回原頁。",
-  "size": 4604448
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko143.bin",
+  "sha256": "add2c7ef54977d74b2f3a63c7958895c55ba1b329649e0847d23352ca8c277e8",
+  "notes": "2.0 koko143 內測版\n關機睡眠頁「徹底關機」說明改為「完全斷電，短按電源鍵開機」。",
+  "size": 4604496
 }
