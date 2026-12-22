@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi90",
+  "version": "2.0.0-rc110-kopi91",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi90.bin",
-  "sha256": "e5c82d6772c7ae62ccffcbd388854631cfb7c65c1ef8b4d2d0cb03bf9600ec74",
-  "notes": "小紙 2.0 kopi90 內測版\n「快速」翻頁改版：新字立刻出現，不再先變空白；停下閱讀時才補清殘影。\n開啟：閱讀設定 → 翻頁 → 快速。",
-  "size": 3582528
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi91.bin",
+  "sha256": "819042cea92e39eda0d4ee80f232304d271a5e57e4662584c9cd5a9eb3ea4bf1",
+  "notes": "小紙 2.0 kopi91 內測版\n改善殘影的底：停下補清不再推空白處；鎖屏約 10 分鐘、進深睡前自動平衡一次，螢幕會黑白閃一下。",
+  "size": 3583440
 }
