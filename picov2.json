@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi83",
+  "version": "2.0.0-rc110-kopi91",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi83-stable.bin",
-  "sha256": "58e641b95635cdfb145a1c332264024a930acaa1b1d68171f36e7ad23f186484",
-  "notes": "小紙 2.0 kopi83 正式版\n新電量圖示（依%填條＋充電大閃電、100%消失）；關機睡眠「徹底關機」說明改為短按電源鍵開機。",
-  "size": 3562544
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi91-stable.bin",
+  "sha256": "ec75682eb7a7a727690fe87429b1ad9b35ac9d00a8d1ea936f6361ccd20302cc",
+  "notes": "小紙 2.0 kopi91 正式版\n新增「螢幕顯示設定」（低殘影模式、螢幕修復、DC 平衡）；深睡前自動平衡減少殘影；快速翻頁改善；TXT 自動辨認 Big5、GBK、UTF-16。",
+  "size": 3583440
 }

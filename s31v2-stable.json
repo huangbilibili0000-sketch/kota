@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko144",
+  "version": "2.0.0-rc118-koko150",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko144-stable.bin",
-  "sha256": "204f45df64fb98d985715b326a998dc83d8c80d6bd0f612740cf261d4484eba0",
-  "notes": "2.0 koko144 正式版\n新電量圖示（依%填條＋充電大閃電、100%消失）；充電卡99%修正；首頁書名三行、最近讀過三本等距；開機首頁直接顯示目前閱讀；關機睡眠頁與行為照小紙，深睡短按直接回原頁。",
-  "size": 4604688
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko150-stable.bin",
+  "sha256": "3e89dab387697fa015062fc77e6faf1738acd8aaad9ca373dd43df15d53f0a69",
+  "notes": "2.0 koko150 正式版\n深睡解鎖改淡入；TXT 自動辨認 Big5、GBK、UTF-16；「速讀黑白」改名「快速」，字緣更平滑；底部選單列殘留修正；書架管理重新整理不再跳到設定。",
+  "size": 4644400
 }
