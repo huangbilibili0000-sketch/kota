@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko138",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko138.bin",
+  "version": "2.0.0-rc118-koko139",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko139.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-190/metalio47/kiikoread-metalio47-2.0.0-rc118-koko138.bin",
-  "sha256": "f50e3be1f6d1a8f82eb46586745ea69ac69207cb970df3bb46f6fd090ffd2e07",
-  "size": 4604368,
+  "source_path": "run-191/metalio47/kiikoread-metalio47-2.0.0-rc118-koko139.bin",
+  "sha256": "f98af87b69ee65cca9c5e2ede3cd0f236edd5d3e4cf120983a087cfd1c0ac8eb",
+  "size": 4604464,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko138 內測版\n狀態列電量圖示改版：粗框電池、黑條依 % 連續填滿；充電時正中央大閃電加粗白邊，充到 100% 閃電消失。電量計算不變。",
-  "nonce": "koko138-beta-20261222-a1"
+  "notes": "2.0 koko139 內測版\n首頁照小紙：目前閱讀書名最多三行全部顯示；最近讀過只列三本。含 koko138 新電量圖示。",
+  "nonce": "koko139-beta-20261222-a1"
 }
