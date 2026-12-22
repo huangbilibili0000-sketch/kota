@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi83",
+  "bin": "Pico-update_2.0.0-rc110-kopi83-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-101/pico-stable/kiikoread-pico-2.0.0-rc110-kopi83-stable.bin",
+  "sha256": "58e641b95635cdfb145a1c332264024a930acaa1b1d68171f36e7ad23f186484",
+  "size": 3562544,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "stable_approved": true,
+  "notes": "小紙 2.0 kopi83 正式版\n新電量圖示（依%填條＋充電大閃電、100%消失）；關機睡眠「徹底關機」說明改為短按電源鍵開機。",
+  "nonce": "kopi83-stable-20261222-a1"
+}
