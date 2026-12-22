@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi87",
+  "bin": "Pico-update_2.0.0-rc110-kopi87.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-105/pico/kiikoread-pico-2.0.0-rc110-kopi87.bin",
+  "sha256": "42f3667698e85676b4caf67dcf23d2aa99d12bb0f14974306c532db88414d6bd",
+  "size": 3592144,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi87 內測版\nTXT 支援 Big5、GBK、UTF-16、UTF-8，自動辨認編碼。更新後每本 TXT 第一次打開會重新整理目錄，稍慢一點。",
+  "nonce": "kopi87-beta-20261222-a1"
+}
