@@ -418,3 +418,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - display_reader_fast_text_waveform 改 20 相並補灰目標：端點用本板 DU，白→灰用本板已標定 0.40、黑→灰用淨白階梯；display.c 不再呼叫 display_reader_fast_text_prepare（原本把目標二值化＝鋸齒來源）。原 24 相尾端四相白推移到停下後補清。
 - app_book.c reader_idle_settle：翻頁後 900ms（排在 800ms 頁尾更新後）推 3×4 相，段間有觸控讓出。
 - 普通、水波紋、圖文頁、週期全刷未改。未實機驗證。
+
+## 小紙 kopi91／無名 koko149（2026-12-22，Claude）
+- 小紙底影：量表得知空白處每頁淨多白推（柔和 +13、kopi90 補清 +12），全刷淨值約 0 抵不掉。改法：①補清改 6 相，back 暫換成翻頁前畫面，只補剛黑變白／白變黑，等量抵銷，空白不推；頁尾同樣處理；②快速表灰邊來回淨值 +10→+5；③display.c s_dc_debt 記帳（柔和 +13、純推白 +4、面積夠大才算），鎖屏 10 分鐘進深睡前 display_dc_auto_balance 推回一半（20～150 幀）並重畫鎖屏圖；電量 <15%、密碼鎖不做，途中按鍵直接解鎖。普通模式波形未改，靠③還。
+- 無名底欄殘留舊按鈕列（檔案選取完成／切到設定）：黑白根頁與設定頁 PAGE 只刷到 UI_NAV_MARKER_SCAN_END。新增 display_navigation_stale（原 main_navigation_differs），底欄內容不同時連底欄一起刷；hl_update 根頁裁切同樣避開。
+- 無名 koko148 快速補清仍是單向推白，等小紙實機確認再改。未實機驗證。
