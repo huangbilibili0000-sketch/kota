@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi86",
+  "version": "2.0.0-rc110-kopi87",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi86.bin",
-  "sha256": "d0bfd3147e28ad942a6595c246f386afc361cc12bc08eecf4e64fe99cc7499a6",
-  "notes": "小紙 2.0 kopi86 內測版\n打開、收起閱讀設定時清掉面板殘影；頁尾舊頁碼殘影清乾淨。",
-  "size": 3565952
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi87.bin",
+  "sha256": "42f3667698e85676b4caf67dcf23d2aa99d12bb0f14974306c532db88414d6bd",
+  "notes": "小紙 2.0 kopi87 內測版\nTXT 支援 Big5、GBK、UTF-16、UTF-8，自動辨認編碼。更新後每本 TXT 第一次打開會重新整理目錄，稍慢一點。",
+  "size": 3592144
 }

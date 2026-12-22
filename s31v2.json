@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko144",
+  "version": "2.0.0-rc118-koko145",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko144.bin",
-  "sha256": "49b2298e570155418d57df03e27b2f1973fd8dd850b111cc77d6679701282cb2",
-  "notes": "2.0 koko144 內測版\n開機進首頁照小紙：不再先閃「現在到書架正式開始讀一本書吧」，直接顯示目前閱讀的書名，封面隨後補上。",
-  "size": 4604688
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko145.bin",
+  "sha256": "2902e0832e45aab8bc8661a3b72b0d98603b844ebf97743708d1f0099529b177",
+  "notes": "2.0 koko145 內測版\nTXT 支援 Big5、GBK、UTF-16、UTF-8，自動辨認編碼。更新後每本 TXT 第一次打開會重新整理目錄，稍慢一點。",
+  "size": 4643296
 }
