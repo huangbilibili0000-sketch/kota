@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko153",
+  "version": "2.0.0-rc118-koko155",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko153-stable.bin",
-  "sha256": "3bc8efa414eeedc8d9b8003da40bd5cf26c6fe4c1f1026c1b284b833ef07155e",
-  "notes": "2.0 koko153 正式版\n線上更新改為先存到記憶卡、核對後再安裝，避免寫入時卡住。深睡後按電源鍵，燈直接亮起，不再先閃一下。",
-  "size": 4646896
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko155-stable.bin",
+  "sha256": "f1c6c695b0e31164343945f2c34b0c5e551414c7f08e446b249a2a2c3d11320c",
+  "notes": "2.0 koko155 正式版\n「本機檢測」新增「電量日誌」：預設關閉，打開後把電量紀錄存到記憶卡，保留 7 天。",
+  "size": 4656624
 }
