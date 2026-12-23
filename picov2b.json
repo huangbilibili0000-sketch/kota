@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi91",
+  "version": "2.0.0-rc110-kopi92",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi91.bin",
-  "sha256": "819042cea92e39eda0d4ee80f232304d271a5e57e4662584c9cd5a9eb3ea4bf1",
-  "notes": "小紙 2.0 kopi91 內測版\n改善殘影的底：停下補清不再推空白處；鎖屏約 10 分鐘、進深睡前自動平衡一次，螢幕會黑白閃一下。",
-  "size": 3583440
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi92.bin",
+  "sha256": "6074303a39f981e0fa9affedd3fbc0e7371814ceaa4c41e5941087a5c2ae26b8",
+  "notes": "小紙 2.0 kopi92 內測版\n新增「豎排標點位置」：16 個符號可各自前後調 20px；豎排移到排版頁最下面，圖片濃淡、章節題頭移到閱讀顯示。",
+  "size": 3588272
 }

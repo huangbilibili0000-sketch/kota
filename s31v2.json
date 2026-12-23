@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko155",
+  "version": "2.0.0-rc118-koko156",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko155.bin",
-  "sha256": "54019afb4656323916d627bea5b4cc81576c0ee5b2f3d90c38eb6d71abc8c31b",
-  "notes": "2.0 koko155 內測版\n修正「本機檢測」的「電量日誌」開關按了沒反應。",
-  "size": 4656608
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko156.bin",
+  "sha256": "b39ee88cba9bd373d7b59af01f439468cb3e8dfb7cbead6e0a5c3fa6714041b6",
+  "notes": "2.0 koko156 內測版\n新增「豎排標點位置」：16 個符號可各自前後調 20px；豎排移到排版頁最下面，圖片濃淡、章節題頭移到閱讀顯示。",
+  "size": 4662272
 }
