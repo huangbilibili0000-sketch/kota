@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi92",
+  "bin": "Pico-update_2.0.0-rc110-kopi92.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-110/pico/kiikoread-pico-2.0.0-rc110-kopi92.bin",
+  "sha256": "6074303a39f981e0fa9affedd3fbc0e7371814ceaa4c41e5941087a5c2ae26b8",
+  "size": 3588272,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi92 內測版\n新增「豎排標點位置」：16 個符號可各自前後調 20px；豎排移到排版頁最下面，圖片濃淡、章節題頭移到閱讀顯示。",
+  "nonce": "kopi92-beta-20261224-a1"
+}

@@ -449,3 +449,11 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 
 ## 無名 koko155（2026-12-23，Claude）
 - 使用者影片：koko154 電量日誌開關按了沒反應。根因：可點範圍在 render 時記到全域，settings_drag_warm 閒置時以捲到底的位移重畫整頁建快取，把它清成 0。改成點擊時依 s_sleep_scroll 現算。
+
+## 無名 koko156／小紙 kopi92（2026-12-24，Claude）：豎排標點位置、閱讀設定重排
+- 使用者「發布」。內測：無名 run-220、小紙 run-110；正式版未動（koko155／kopi91）。src2/PATCH.txt 改為 v2-koko156.patch。下一號 koko157／kopi93。
+- 排版頁：第 3 排 簡轉繁｜開啟漢字讀音，第 4 排豎排整條（開啟時多「豎排標點位置」入口，面板頂端隨高度伸縮）。圖片濃淡、章節題頭移到閱讀顯示，離開回閱讀顯示。
+- 標點偏移：ttf_font.c vertical_punct_shift，只在 book_layout 豎排正文繪製前後開啟（ttf_vertical_punct_begin/end）；步進、分頁、字形快取、橫排、章節題頭、注音都不動。範圍 ±20，墨跡不推出正文上 4px／下 16px（可刷新範圍）。NVS bk_vpunct（16 bytes int8），預設全 0。
+- 對應表 ttf_vertical_punct_index：半形同類跟隨；“ ” 跟「」；U+2015、U+2500 跟 U+2014；U+2013 未歸類（等使用者決定）。
+- 調整中只改 RAM 並局刷子頁，停手 1.5 秒存檔，離開時書頁才套用。無名 reader_panel_fast_present：排版頁高度改變時改走整頁，避免留下舊頂端。
+- 電腦端：全 0 時豎排繪製與前版逐像素相同；未實機驗證。
