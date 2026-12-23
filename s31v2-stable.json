@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko151",
+  "version": "2.0.0-rc118-koko153",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko151-stable.bin",
-  "sha256": "6487c945642f53a56ad8fa70ac104f54f4d752da10d9d34c50cce4a1064d715c",
-  "notes": "2.0 koko151 正式版\n修正殘影變重：深睡解鎖仍然淡入，下一次換頁時補清潔一次；快速翻頁停下後的補清不再推空白處。",
-  "size": 4645088
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko153-stable.bin",
+  "sha256": "3bc8efa414eeedc8d9b8003da40bd5cf26c6fe4c1f1026c1b284b833ef07155e",
+  "notes": "2.0 koko153 正式版\n線上更新改為先存到記憶卡、核對後再安裝，避免寫入時卡住。深睡後按電源鍵，燈直接亮起，不再先閃一下。",
+  "size": 4646896
 }
