@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko150",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko150.bin",
+  "version": "2.0.0-rc118-koko151",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko151.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-206/metalio47/kiikoread-metalio47-2.0.0-rc118-koko150.bin",
-  "sha256": "51accb84a5cace1bf21e93b22d8996ff99a7d4f3c5b34a42512d5883d3f2a1ff",
-  "size": 4644400,
+  "source_path": "run-209/metalio47/kiikoread-metalio47-2.0.0-rc118-koko151.bin",
+  "sha256": "91ade044e82f3edcac8896f0b5bfb6b8eca2721419062d0beb95b49b0ee3db93",
+  "size": 4645088,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko150 內測版\n深睡後按電源鍵解鎖，書頁改成直接淡入，不再先閃一下，也不跳「正在打開書籍」。",
-  "nonce": "koko150-beta-20261223-a1"
+  "notes": "2.0 koko151 內測版\n修正殘影變重：深睡解鎖仍然淡入，下一次換頁時補清潔一次；快速翻頁停下後的補清不再推空白處。",
+  "nonce": "koko151-beta-20261223-a1"
 }
