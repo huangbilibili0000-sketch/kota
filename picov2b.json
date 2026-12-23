@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi92",
+  "version": "2.0.0-rc110-kopi93",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi92.bin",
-  "sha256": "6074303a39f981e0fa9affedd3fbc0e7371814ceaa4c41e5941087a5c2ae26b8",
-  "notes": "小紙 2.0 kopi92 內測版\n新增「豎排標點位置」：16 個符號可各自前後調 20px；豎排移到排版頁最下面，圖片濃淡、章節題頭移到閱讀顯示。",
-  "size": 3588272
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi93.bin",
+  "sha256": "d6b75ac86864012a4e29995998f0ea780ecbde68d28d9220c3cf0f4b55412604",
+  "notes": "小紙 2.0 kopi93 內測版\n豎排標點位置新增「全選」：16 個符號可一起前後移，彼此差距保留；也可全部重置。",
+  "size": 3589232
 }
