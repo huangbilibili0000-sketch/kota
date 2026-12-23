@@ -1,1 +1,1 @@
-v2-koko151.patch
+v2-koko151-stable.patch
