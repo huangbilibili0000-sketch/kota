@@ -441,3 +441,5 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 ## 無名 koko153（2026-12-23，Claude）
 - 使用者照片：koko151 線上更新下載 45% 被看門狗重開，「卡在：寫入閃存（153 秒沒反應）」，內部 45K/30K，外存 2710/2688K（放不下 4.6MB 整包副本，所以走純串流）。koko95 起邊下載邊寫 flash，偶發互卡（kopi/koko114、第 361 行同症狀），確切互等點仍未證實。
 - 改：有記憶卡時整包先存 /sdcard/.kiikoread/ota-download.bin（步驟碼 8）、SHA＋檔長通過、worker 結束並停 Wi-Fi 後，由 UI 任務 pico_online_install_card → pico_ota_install_progress 安裝（步驟碼 9，邊擦邊寫，每 10% 畫一次進度），看門狗續用；裝完刪檔重開。沒卡才走原串流。koko152 燈的修正包含在內。裝到 koko153 之後的下一次線上更新才會用新流程。未實機驗證。
+
+- koko153 正式版（2026-12-23）：使用者「發布正式版」。v2-koko153-stable.patch run-214 上 s31v2-stable.json；小紙正式版維持 kopi91。PATCH.txt 已回 v2-koko153.patch。下一號 kopi92／koko154。
