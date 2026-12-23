@@ -437,3 +437,7 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 
 ## 無名 koko152（2026-12-23，Claude）
 - 使用者說明：深睡解鎖「閃一下」指的是**前光**先亮一下再滅、再亮，不是螢幕刷新（koko147/150 修錯對象，淡入與補清保留）。根因：metalio_hw_init 先 gpio_hold_dis(6/7)，之後才設 LEDC（中間有 I2C、按鍵取樣與 80ms 等待），腳位懸空燈自亮；metalio_hold_for_deep_sleep 也用 gpio_reset_pin（上拉輸入）處理 6/7。改：metalio_frontlight_park（輸出低後才解保持），app_main 第一行、hw_init、進深睡三處使用；深睡按鍵喚醒且無密碼時，硬體初始化後立即開燈一次，不等 TF／鎖圖。bootloader 階段未改（OTA 不更新 bootloader）。未實機驗證。
+
+## 無名 koko153（2026-12-23，Claude）
+- 使用者照片：koko151 線上更新下載 45% 被看門狗重開，「卡在：寫入閃存（153 秒沒反應）」，內部 45K/30K，外存 2710/2688K（放不下 4.6MB 整包副本，所以走純串流）。koko95 起邊下載邊寫 flash，偶發互卡（kopi/koko114、第 361 行同症狀），確切互等點仍未證實。
+- 改：有記憶卡時整包先存 /sdcard/.kiikoread/ota-download.bin（步驟碼 8）、SHA＋檔長通過、worker 結束並停 Wi-Fi 後，由 UI 任務 pico_online_install_card → pico_ota_install_progress 安裝（步驟碼 9，邊擦邊寫，每 10% 畫一次進度），看門狗續用；裝完刪檔重開。沒卡才走原串流。koko152 燈的修正包含在內。裝到 koko153 之後的下一次線上更新才會用新流程。未實機驗證。
