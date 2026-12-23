@@ -434,3 +434,6 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 使用者照片：koko150 後設定頁殘影變重，形狀是封面大塊。推定原因：koko147/150 把深睡醒來的 GC16 改淡入，同時拿掉了那次整屏清潔。改：①醒來仍淡入，display_owe_wake_clean 記帳，下一次換頁（app_present PAGE→FULL）或書內下一次翻頁（s_reader_cleanup）補一次 GC16；②koko150 讓 update_display_full 一律遵守淡入，連淺睡解鎖後的全刷也被換掉，改成只有 display_request_resume_fade 適用；③快速翻頁補清由三趟單向推白（每頁空白淨 +12）改成 6 相等量、只推剛變色像素（同小紙 kopi91）。未實機驗證。
 
 - koko151 正式版（2026-12-23）：使用者「發布兩個正式版」。v2-koko151-stable.patch run-210 上 s31v2-stable.json；小紙正式版維持 kopi91（已是最新）。PATCH.txt 已回 v2-koko151.patch。下一號 kopi92／koko152。
+
+## 無名 koko152（2026-12-23，Claude）
+- 使用者說明：深睡解鎖「閃一下」指的是**前光**先亮一下再滅、再亮，不是螢幕刷新（koko147/150 修錯對象，淡入與補清保留）。根因：metalio_hw_init 先 gpio_hold_dis(6/7)，之後才設 LEDC（中間有 I2C、按鍵取樣與 80ms 等待），腳位懸空燈自亮；metalio_hold_for_deep_sleep 也用 gpio_reset_pin（上拉輸入）處理 6/7。改：metalio_frontlight_park（輸出低後才解保持），app_main 第一行、hw_init、進深睡三處使用；深睡按鍵喚醒且無密碼時，硬體初始化後立即開燈一次，不等 TF／鎖圖。bootloader 階段未改（OTA 不更新 bootloader）。未實機驗證。
