@@ -59350,7 +59350,7 @@ index 3cde31d..f873b1d 100644
  bool usb_storage_connected(void);
 diff --git a/main/battery_log.c b/main/battery_log.c
 new file mode 100644
-index 0000000..a8913f1
+index 0000000..0dac233
 --- /dev/null
 +++ b/main/battery_log.c
 @@ -0,0 +1,217 @@
@@ -59451,7 +59451,7 @@ index 0000000..a8913f1
 +    }
 +    closedir(dir);
 +    for (unsigned i = 0; i < count; ++i) {
-+        char path[48]; snprintf(path, sizeof(path), LOG_DIR "/%s", stale[i]);
++        char path[320]; snprintf(path, sizeof(path), LOG_DIR "/%s", stale[i]);
 +        (void)remove(path);
 +    }
 +}
@@ -59471,7 +59471,7 @@ index 0000000..a8913f1
 +        }
 +        if (!file || strcmp(name, open_name)) {
 +            if (file) { ok = fclose(file) == 0; file = NULL; if (!ok) break; done = i; }
-+            char path[64]; snprintf(path, sizeof(path), LOG_DIR "/%s", name);
++            char path[80]; snprintf(path, sizeof(path), LOG_DIR "/%s", name);
 +            struct stat st; const bool fresh = stat(path, &st) != 0 || !st.st_size;
 +            if (!s->epoch && !fresh && st.st_size > 256 * 1024) { (void)remove(path); }
 +            file = fopen(path, "ab");
