@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko156",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko156.bin",
+  "version": "2.0.0-rc118-koko157",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko157.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-220/metalio47/kiikoread-metalio47-2.0.0-rc118-koko156.bin",
-  "sha256": "b39ee88cba9bd373d7b59af01f439468cb3e8dfb7cbead6e0a5c3fa6714041b6",
-  "size": 4662272,
+  "source_path": "run-221/metalio47/kiikoread-metalio47-2.0.0-rc118-koko157.bin",
+  "sha256": "48a466b712e02e2d104453aeef42dd722825f9c347c3fe1b7545d1b5228d9138",
+  "size": 4664080,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko156 內測版\n新增「豎排標點位置」：16 個符號可各自前後調 20px；豎排移到排版頁最下面，圖片濃淡、章節題頭移到閱讀顯示。",
-  "nonce": "koko156-beta-20261224-a1"
+  "notes": "2.0 koko157 內測版\n豎排標點位置新增「全選」：16 個符號可一起前後移，彼此差距保留；也可全部重置。",
+  "nonce": "koko157-beta-20261224-a1"
 }
