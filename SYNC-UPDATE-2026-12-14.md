@@ -443,3 +443,6 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 改：有記憶卡時整包先存 /sdcard/.kiikoread/ota-download.bin（步驟碼 8）、SHA＋檔長通過、worker 結束並停 Wi-Fi 後，由 UI 任務 pico_online_install_card → pico_ota_install_progress 安裝（步驟碼 9，邊擦邊寫，每 10% 畫一次進度），看門狗續用；裝完刪檔重開。沒卡才走原串流。koko152 燈的修正包含在內。裝到 koko153 之後的下一次線上更新才會用新流程。未實機驗證。
 
 - koko153 正式版（2026-12-23）：使用者「發布正式版」。v2-koko153-stable.patch run-214 上 s31v2-stable.json；小紙正式版維持 kopi91。PATCH.txt 已回 v2-koko153.patch。下一號 kopi92／koko154。
+
+## 無名 koko154（2026-12-23，Claude）
+- 電量日誌（使用者同意，仿 Mogo 的「電量日誌」概念，自行實作）：main/battery_log.c。本機檢測最上面開關，預設關。使用中每分鐘一筆放 PSRAM，滿 5 筆且閒置 1.5 秒才附加到 /sdcard/battery-log/日期.csv（保留 7 天）；鎖屏前先寫檔，淺睡順著既有 5 分鐘維護喚醒取樣，不新增喚醒；深睡前最近 16 筆寄放 NVS（mt_batlog）。摘要：使用平均每小時掉 %（電流積分／2000 mAh）、鎖屏掉電、估計剩餘小時。充電中的區段不計。不做自動校準、不上傳。模擬測試過，未實機驗證。
