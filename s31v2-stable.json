@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko150",
+  "version": "2.0.0-rc118-koko151",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko150-stable.bin",
-  "sha256": "3e89dab387697fa015062fc77e6faf1738acd8aaad9ca373dd43df15d53f0a69",
-  "notes": "2.0 koko150 正式版\n深睡解鎖改淡入；TXT 自動辨認 Big5、GBK、UTF-16；「速讀黑白」改名「快速」，字緣更平滑；底部選單列殘留修正；書架管理重新整理不再跳到設定。",
-  "size": 4644400
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko151-stable.bin",
+  "sha256": "6487c945642f53a56ad8fa70ac104f54f4d752da10d9d34c50cce4a1064d715c",
+  "notes": "2.0 koko151 正式版\n修正殘影變重：深睡解鎖仍然淡入，下一次換頁時補清潔一次；快速翻頁停下後的補清不再推空白處。",
+  "size": 4645088
 }
