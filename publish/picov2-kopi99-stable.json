@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi99",
+  "bin": "Pico-update_2.0.0-rc110-kopi99-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-117/pico-stable/kiikoread-pico-2.0.0-rc110-kopi99-stable.bin",
+  "sha256": "fd4a22cbcf397107901a6720cb765788ab2d3dcdc70a24f370a9d48ce88ed48c",
+  "size": 3606704,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi99 正式版\n存多組 WiFi 時直接連最近用的那組，找不到才換下一組；本機檢測新增電量日誌（預設關閉）與上次 WiFi 連線各段花多久，並分成兩頁；調整省記憶體模式的門檻。",
+  "stable_approved": true,
+  "nonce": "kopi99-stable-20261224-a1"
+}

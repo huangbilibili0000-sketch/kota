@@ -550,3 +550,5 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - kopi99：wifi_init_lowmem 門檻 100K→90K，start 路徑 NO_MEM 才退回；本機檢測分兩頁（電量與 WiFi／睡眠紀錄）；新增 main/battery_log.c（小紙版：無電流讀數，用原始百分比淨變化；NVS rp_batlog；預設關閉；鎖屏取樣搭既有輪詢）。
 - 未實機驗證。留意小紙 OTA／Readest 下載時記憶體。
 - 使用者「內側」：無名 run-235、小紙 run-117，只上內測；正式版維持 koko167／kopi97。下一號 koko170／kopi100。
+- 使用者「發布正式版」（2026-12-24 15:22）：無名 koko169（run-236）、小紙 kopi99（run-117 pico-stable）上正式版；發布時實機驗證尚未回報。正式版與內測版版號相同。前一正式版 koko167（run-233）、kopi97（run-115）檔案仍在 builds 分支。
+- src2/PATCH.txt 目前指向 v2-koko169-stable.patch，下次編內測前要改回非 stable。

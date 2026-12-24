@@ -1,17 +1,17 @@
 {
   "manifest": "s31v2-stable.json",
-  "version": "2.0.0-rc118-koko167",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko167-stable.bin",
+  "version": "2.0.0-rc118-koko169",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko169-stable.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-233/metalio47/kiikoread-metalio47-2.0.0-rc118-koko167.bin",
-  "sha256": "abda933483b260a3b0430458a3807ece23aba58fc16ff6dcd0ce598154169ab5",
-  "size": 4670048,
+  "source_path": "run-236/metalio47/kiikoread-metalio47-2.0.0-rc118-koko169.bin",
+  "sha256": "cf20cf6b210501c1b749e669baad3dfe95040e85bea1def10c5ce91db19588e4",
+  "size": 4673696,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko167 正式版\n新書放進書籍目錄會自動上架，刪掉再放回算新書；第一次會把目錄裡的書全部上架。AI 快捷鍵介面改版；介面用語改為「直排」；解鎖、刪除檔案後的底欄殘影調整；減少內部記憶體用量。",
+  "notes": "2.0 koko169 正式版\n存多組 WiFi 時直接連最近用的那組，找不到才換下一組；本機檢測新增上次 WiFi 連線各段花多久。",
   "stable_approved": true,
-  "nonce": "koko167-stable-20261224-a1"
+  "nonce": "koko169-stable-20261224-a1"
 }
