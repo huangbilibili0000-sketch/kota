@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi94",
+  "version": "2.0.0-rc110-kopi95",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi94.bin",
-  "sha256": "3d0cfcafb72a29dfc398140f2893c395f8906fbe1ccdec93287de28600fa82a8",
-  "notes": "小紙 2.0 kopi94 內測版\n標點位置可調到 ±30px；減少設定頁留下的底影；頁尾與字緣加深。",
-  "size": 3589344
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi95.bin",
+  "sha256": "6f5e82ca6bbeacdfb04de78abcbb1fc7ef64d795c0e2e7de52b39d9745ffd350",
+  "notes": "小紙 2.0 kopi95 內測版\n短破折號「–」跟著「－」一起調整。切換分頁、解鎖、開關閱讀設定時清得更乾淨；解鎖後第一次換頁會閃一下。",
+  "size": 3590176
 }
