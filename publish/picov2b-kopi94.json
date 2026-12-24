@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi94",
+  "bin": "Pico-update_2.0.0-rc110-kopi94.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-112/pico/kiikoread-pico-2.0.0-rc110-kopi94.bin",
+  "sha256": "3d0cfcafb72a29dfc398140f2893c395f8906fbe1ccdec93287de28600fa82a8",
+  "size": 3589344,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi94 內測版\n標點位置可調到 ±30px；減少設定頁留下的底影；頁尾與字緣加深。",
+  "nonce": "kopi94-beta-20261224-a1"
+}
