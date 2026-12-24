@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi96",
+  "version": "2.0.0-rc110-kopi97",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi96-stable.bin",
-  "sha256": "28ce4a9b5e4884c497e46e11db5dc9b926c0acdab13b2d9f72a7b7ceb4a172ba",
-  "notes": "小紙 2.0 kopi96 正式版\n新增「豎排標點位置」，16 種標點可個別或全選調整；閱讀設定重新排列；切換分頁、鎖屏、開關閱讀設定時清得更乾淨；頁尾與字緣加深。",
-  "size": 3590448
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi97-stable.bin",
+  "sha256": "f56257a5e9ab90afdaa08aa050a3f390900624b130f00947c7ae30cb1da54e80",
+  "notes": "小紙 2.0 kopi97 正式版\n新書放進書籍目錄會自動上架，刪掉再放回算新書；第一次會把目錄裡的書全部上架。介面用語改為「直排」。",
+  "size": 3592928
 }
