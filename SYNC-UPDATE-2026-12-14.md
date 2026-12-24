@@ -536,3 +536,9 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 使用者「推」：無名 run-232，只上內測；正式版維持 koko162／kopi97。下一號 koko168／kopi98。
 - 使用者「正式版上」（2026-12-24 13:01）：無名 koko167 上正式版，run-233（4670048 B），只差 KOKO_OTA_CHANNEL_STABLE 1；發布時實機驗證尚未回報。目前正式版 koko167／kopi97，內測版相同。
 - src2/PATCH.txt 目前指向 v2-koko167-stable.patch，下次編內測前要改回非 stable。舊正式版 koko162／kopi96 仍在 builds 分支（run-227、run-114）。
+
+## 無名 koko168／小紙 kopi98（2026-12-24）：Wi-Fi 連線與本機檢測
+- 使用者：小紙按連線後很久才連上，以前（6x～8x）很快，存 3 組網路。比對：小紙 Wi-Fi 程式、設定、更新、藍牙 kopi53→97 完全相同，靜態內部記憶體 140656（kopi77）→135424（kopi97）。推測是 kopi14 的連線前掃描（兩組以上才會啟動），未證實。
+- kopi98：start 路徑直接連最近那組；連續兩次 NO_AP_FOUND 才在同一輪換下一組已確認的網路（wifi_try_next_saved），連上才 store_credentials；全都找不到回原本那組。最近那組是閱讀器熱點、以及背景對時仍照舊先掃描。
+- 兩台本機檢測新增上次連線各段耗時（read_pico_transfer_link_report，只在 RAM）。無名連線方式未改。小紙本機檢測頁行距 56→46。
+- 未實機驗證。小紙 kopi53 的省記憶體模式（內部 <100KB 關 AMPDU）尚未比照 koko110 改，看使用者回報的「省記憶體模式」再決定。
