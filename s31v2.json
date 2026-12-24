@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko163",
+  "version": "2.0.0-rc118-koko164",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko163.bin",
-  "sha256": "7a9eb3c9d847ad006140805764522d2c68fab9547577923d5563c981ad7ba179",
-  "notes": "2.0 koko163 內測版\n刪除檔案後、離開書架管理時清一次畫面，減少底欄殘影；解鎖時底欄也擦得更乾淨（待實機確認）。",
-  "size": 4666704
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko164.bin",
+  "sha256": "a827397c2e5c22a7ca66d658075c494cfc4bca26ddaefc520cf188c90a616eeb",
+  "notes": "2.0 koko164 內測版\nAI 快捷鍵介面改版：白底、四個圖示，字用系統字體並與下排同大。",
+  "size": 4666464
 }
