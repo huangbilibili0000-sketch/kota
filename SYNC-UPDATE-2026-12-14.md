@@ -542,3 +542,4 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - kopi98：start 路徑直接連最近那組；連續兩次 NO_AP_FOUND 才在同一輪換下一組已確認的網路（wifi_try_next_saved），連上才 store_credentials；全都找不到回原本那組。最近那組是閱讀器熱點、以及背景對時仍照舊先掃描。
 - 兩台本機檢測新增上次連線各段耗時（read_pico_transfer_link_report，只在 RAM）。無名連線方式未改。小紙本機檢測頁行距 56→46。
 - 未實機驗證。小紙 kopi53 的省記憶體模式（內部 <100KB 關 AMPDU）尚未比照 koko110 改，看使用者回報的「省記憶體模式」再決定。
+- 使用者「好發布內側」：無名 run-234、小紙 run-116，只上內測；正式版維持 koko167／kopi97。下一號 koko169／kopi99。
