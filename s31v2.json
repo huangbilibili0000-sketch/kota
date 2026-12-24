@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko167",
+  "version": "2.0.0-rc118-koko168",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko167.bin",
-  "sha256": "56931b606c55417e504711610fde3b690ba15bc6e71dbafe28e6ea256776a540",
-  "notes": "2.0 koko167 內測版\n修正解鎖後底欄留著票根影子（待實機確認）；每解鎖 3 次，下一次換頁或翻頁會徹底清一次。",
-  "size": 4670032
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko168.bin",
+  "sha256": "62d457abe04f5d6aa0d448e7271a5975cf937e6bef1c726aedd19ccb7f8a529e",
+  "notes": "2.0 koko168 內測版\n本機檢測新增上次 WiFi 連線各段花多久。",
+  "size": 4671952
 }

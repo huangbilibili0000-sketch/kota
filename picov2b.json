@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi97",
+  "version": "2.0.0-rc110-kopi98",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi97.bin",
-  "sha256": "469ef731814323d6f779a46db70e80da48851291369ce96cc7d8f9374d332a1a",
-  "notes": "小紙 2.0 kopi97 內測版\n新書放進書籍目錄會自動上架，刪掉再放回算新書；第一次會把目錄裡的書全部上架。介面用語改為「直排」。",
-  "size": 3592928
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi98.bin",
+  "sha256": "0a1bd98910527a02c3b8dd1996dd6671dcc7cfa45b99e35823b62d18e554da62",
+  "notes": "小紙 2.0 kopi98 內測版\n存多組 WiFi 時先直接連最近用的那組，找不到才換下一組；本機檢測新增上次 WiFi 連線各段花多久。",
+  "size": 3597408
 }
