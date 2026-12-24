@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko170",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko170.bin",
+  "version": "2.0.0-rc118-koko171",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko171.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-237/metalio47/kiikoread-metalio47-2.0.0-rc118-koko170.bin",
-  "sha256": "44e15331bc649108bcb546791c6f505f1f4694c5816eaeaf5ad25a8eb3ab58e5",
-  "size": 4675008,
+  "source_path": "run-238/metalio47/kiikoread-metalio47-2.0.0-rc118-koko171.bin",
+  "sha256": "e87dcf45b635f6bf652162a78656f4eae08fadc4e289f4db28ad7a2d2614b554",
+  "size": 4674992,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko170 內測版\n醒來後、頁面出現前的觸控與側鍵不再觸發切頁（針對熟睡醒來自動跳書架，待實機確認）；本機檢測記錄切頁來源。",
-  "nonce": "koko170-beta-20261224-a1"
+  "notes": "2.0 koko171 內測版\n每次解鎖後，第一次換頁或翻頁會全刷一次清掉殘影（原本解鎖 3 次才清一次）；解鎖當下仍是淡入不閃。",
+  "nonce": "koko171-beta-20261224-a1"
 }
