@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi97",
+  "bin": "Pico-update_2.0.0-rc110-kopi97.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-115/pico/kiikoread-pico-2.0.0-rc110-kopi97.bin",
+  "sha256": "469ef731814323d6f779a46db70e80da48851291369ce96cc7d8f9374d332a1a",
+  "size": 3592928,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi97 內測版\n新書放進書籍目錄會自動上架，刪掉再放回算新書；第一次會把目錄裡的書全部上架。介面用語改為「直排」。",
+  "nonce": "kopi97-beta-20261224-a1"
+}

@@ -513,3 +513,10 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 標題與「選擇短按功能」用 ui_text_box 23 級、框高 44，與閱讀工具列同規則；書內借 app_font_begin_ui_chrome 用系統字體，畫完還原（ui_kit 新增 ui_text_system_scale／ui_text_system_font 讀取狀態）。
 - tools/metalio_ai_host_test.py 的面板斷言仍是舊版面，未更新（該測試在修改前就編不過）。
 - 主機模擬：點擊對應、底圖還原、狀態還原通過；未實機驗證。
+
+## 無名 koko165／小紙 kopi97（2026-12-24，Claude）：新書自動上架、直排用語
+- 使用者「推」。內測：無名 run-230（4669520 B）、小紙 run-115（3592928 B）；正式版維持 koko162／kopi96。下一號 koko166／kopi98。
+- 使用者要求：台灣用語「直排」，介面與對他的說明都不用「豎排」。
+- 自動上架：新增 main/book/book_autoshelf.c（兩台相同），紀錄 <媒體>/.kiikoread/shelf-seen-v1＝上次完整掃描時卡上的書（路徑雜湊）。scan_shelf 掃到沒看過的書就加入 bookshelf-v1；看過但不在清單＝使用者移除，不加回。掃描中斷或不完整不寫入。
+- 第一次（沒有紀錄檔）全部上架，含以前移除過的（使用者選擇）。本機刪檔 book_store_delete → forget；改名／搬移 app_files → moved。沒用過的卡不再跳匯入提示；使用者自己清空書架仍會問。
+- 主機模擬 12 項通過；未實機驗證。
