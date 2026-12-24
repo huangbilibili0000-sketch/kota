@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi96",
+  "version": "2.0.0-rc110-kopi97",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi96.bin",
-  "sha256": "11627a20bc1fea950aaa70e36a0f7fd8e9468be0ef359a898876ed8481163bfa",
-  "notes": "小紙 2.0 kopi96 內測版\n鎖屏維持淡入不閃，票紙白底不再重複推白；鎖屏滿 10 分鐘後才清理票紙（待實機確認）。",
-  "size": 3590448
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi97.bin",
+  "sha256": "469ef731814323d6f779a46db70e80da48851291369ce96cc7d8f9374d332a1a",
+  "notes": "小紙 2.0 kopi97 內測版\n新書放進書籍目錄會自動上架，刪掉再放回算新書；第一次會把目錄裡的書全部上架。介面用語改為「直排」。",
+  "size": 3592928
 }

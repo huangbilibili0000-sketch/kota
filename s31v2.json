@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko164",
+  "version": "2.0.0-rc118-koko165",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko164.bin",
-  "sha256": "a827397c2e5c22a7ca66d658075c494cfc4bca26ddaefc520cf188c90a616eeb",
-  "notes": "2.0 koko164 內測版\nAI 快捷鍵介面改版：白底、四個圖示，字用系統字體並與下排同大。",
-  "size": 4666464
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko165.bin",
+  "sha256": "bee7d380156e88951772fb6de84d00cabf4d70e57190c91c825b5826e1d5e53e",
+  "notes": "2.0 koko165 內測版\n新書放進書籍目錄會自動上架，刪掉再放回算新書；第一次會把目錄裡的書全部上架。介面用語改為「直排」。",
+  "size": 4669520
 }
