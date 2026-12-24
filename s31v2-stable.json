@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko162",
+  "version": "2.0.0-rc118-koko167",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko162-stable.bin",
-  "sha256": "25defca08064e8235c1b87fff474adfe494fc44c6c1020ab8d4c15a95f4e30d3",
-  "notes": "2.0 koko162 正式版\n新增「豎排標點位置」，16 種標點可個別或全選調整；閱讀設定重新排列；切換分頁、鎖屏、解鎖、快速翻頁時清得更乾淨；頁尾與字緣加深。",
-  "size": 4666480
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko167-stable.bin",
+  "sha256": "abda933483b260a3b0430458a3807ece23aba58fc16ff6dcd0ce598154169ab5",
+  "notes": "2.0 koko167 正式版\n新書放進書籍目錄會自動上架，刪掉再放回算新書；第一次會把目錄裡的書全部上架。AI 快捷鍵介面改版；介面用語改為「直排」；解鎖、刪除檔案後的底欄殘影調整；減少內部記憶體用量。",
+  "size": 4670048
 }
