@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko159",
+  "version": "2.0.0-rc118-koko161",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko159.bin",
-  "sha256": "588b1b1f1413c2df5cd4bd2df8b160fcb150d10e02afb37a34d9dc27f33f6306",
-  "notes": "2.0 koko159 內測版\n短破折號「–」跟著「－」一起調整。切換分頁時清得更乾淨，減少前一頁的影子；並調整底欄整條變黑的問題（待實機確認）。",
-  "size": 4665440
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko161.bin",
+  "sha256": "24c5e78b9fbd6d4fe372f4f560f982e46ee33964d4f8eabb71042ab9f89575a2",
+  "notes": "2.0 koko161 內測版\n修正鎖屏票根陰影、進度條變太深；快速翻頁補回留白處的清理，減少前一頁字影（待實機確認）。",
+  "size": 4666160
 }

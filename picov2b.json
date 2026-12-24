@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi95",
+  "version": "2.0.0-rc110-kopi96",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi95.bin",
-  "sha256": "6f5e82ca6bbeacdfb04de78abcbb1fc7ef64d795c0e2e7de52b39d9745ffd350",
-  "notes": "小紙 2.0 kopi95 內測版\n短破折號「–」跟著「－」一起調整。切換分頁、解鎖、開關閱讀設定時清得更乾淨；解鎖後第一次換頁會閃一下。",
-  "size": 3590176
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi96.bin",
+  "sha256": "11627a20bc1fea950aaa70e36a0f7fd8e9468be0ef359a898876ed8481163bfa",
+  "notes": "小紙 2.0 kopi96 內測版\n鎖屏維持淡入不閃，票紙白底不再重複推白；鎖屏滿 10 分鐘後才清理票紙（待實機確認）。",
+  "size": 3590448
 }
