@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko166",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko166.bin",
+  "version": "2.0.0-rc118-koko167",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko167.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-231/metalio47/kiikoread-metalio47-2.0.0-rc118-koko166.bin",
-  "sha256": "1b853b1674932899c34560de5f3ecbfbb0a112ada0c7671d31a2fa4f22ca5efb",
-  "size": 4669520,
+  "source_path": "run-232/metalio47/kiikoread-metalio47-2.0.0-rc118-koko167.bin",
+  "sha256": "56931b606c55417e504711610fde3b690ba15bc6e71dbafe28e6ea256776a540",
+  "size": 4670032,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko166 內測版\n減少內部記憶體用量，希望縮短連線前的等待（待實機確認）。翻頁與鎖屏的刷新數值不變。",
-  "nonce": "koko166-beta-20261224-a1"
+  "notes": "2.0 koko167 內測版\n修正解鎖後底欄留著票根影子（待實機確認）；每解鎖 3 次，下一次換頁或翻頁會徹底清一次。",
+  "nonce": "koko167-beta-20261224-a1"
 }
