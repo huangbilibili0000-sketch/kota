@@ -534,3 +534,5 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 一般解鎖每 3 次欠一次清潔（display_request_unlock_fade），下一次換頁或翻頁做 GC16；淡入後 1.5 秒內不做。原本只有深睡醒來會欠。
 - 未實機驗證。若全刷後同位置仍有字＝面板累積淡影，再問使用者是否加回 DC 平衡。小紙維持 kopi97。
 - 使用者「推」：無名 run-232，只上內測；正式版維持 koko162／kopi97。下一號 koko168／kopi98。
+- 使用者「正式版上」（2026-12-24 13:01）：無名 koko167 上正式版，run-233（4670048 B），只差 KOKO_OTA_CHANNEL_STABLE 1；發布時實機驗證尚未回報。目前正式版 koko167／kopi97，內測版相同。
+- src2/PATCH.txt 目前指向 v2-koko167-stable.patch，下次編內測前要改回非 stable。舊正式版 koko162／kopi96 仍在 builds 分支（run-227、run-114）。
