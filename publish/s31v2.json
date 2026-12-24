@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko158",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko158.bin",
+  "version": "2.0.0-rc118-koko159",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko159.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-222/metalio47/kiikoread-metalio47-2.0.0-rc118-koko158.bin",
-  "sha256": "841f43b8ea5159c9b52fd25a5af54261937a29144cdec2706e064b7a652ed4f5",
-  "size": 4665200,
+  "source_path": "run-223/metalio47/kiikoread-metalio47-2.0.0-rc118-koko159.bin",
+  "sha256": "588b1b1f1413c2df5cd4bd2df8b160fcb150d10e02afb37a34d9dc27f33f6306",
+  "size": 4665440,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko158 內測版\n標點位置可調到 ±30px；減少設定頁留下的底影；頁尾與字緣加深。切換首頁、書架時不再重刷底欄。",
-  "nonce": "koko158-beta-20261224-a1"
+  "notes": "2.0 koko159 內測版\n短破折號「–」跟著「－」一起調整。切換分頁時清得更乾淨，減少前一頁的影子；並調整底欄整條變黑的問題（待實機確認）。",
+  "nonce": "koko159-beta-20261224-a1"
 }

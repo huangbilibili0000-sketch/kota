@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi95",
+  "bin": "Pico-update_2.0.0-rc110-kopi95.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-113/pico/kiikoread-pico-2.0.0-rc110-kopi95.bin",
+  "sha256": "6f5e82ca6bbeacdfb04de78abcbb1fc7ef64d795c0e2e7de52b39d9745ffd350",
+  "size": 3590176,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi95 內測版\n短破折號「–」跟著「－」一起調整。切換分頁、解鎖、開關閱讀設定時清得更乾淨；解鎖後第一次換頁會閃一下。",
+  "nonce": "kopi95-beta-20261224-a1"
+}
