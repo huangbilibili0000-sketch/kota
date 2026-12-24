@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi96",
+  "bin": "Pico-update_2.0.0-rc110-kopi96-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-114/pico-stable/kiikoread-pico-2.0.0-rc110-kopi96-stable.bin",
+  "sha256": "28ce4a9b5e4884c497e46e11db5dc9b926c0acdab13b2d9f72a7b7ceb4a172ba",
+  "size": 3590448,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi96 正式版\n新增「豎排標點位置」，16 種標點可個別或全選調整；閱讀設定重新排列；切換分頁、鎖屏、開關閱讀設定時清得更乾淨；頁尾與字緣加深。",
+  "stable_approved": true,
+  "nonce": "kopi96-stable-20261224-a1"
+}

@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko161",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko161.bin",
+  "version": "2.0.0-rc118-koko162",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko162.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-225/metalio47/kiikoread-metalio47-2.0.0-rc118-koko161.bin",
-  "sha256": "24c5e78b9fbd6d4fe372f4f560f982e46ee33964d4f8eabb71042ab9f89575a2",
-  "size": 4666160,
+  "source_path": "run-226/metalio47/kiikoread-metalio47-2.0.0-rc118-koko162.bin",
+  "sha256": "25b141912356813b1b884c8da9e8d585f051ef5dc26e9e5832a0c53e503d2ae2",
+  "size": 4666464,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko161 內測版\n修正鎖屏票根陰影、進度條變太深；快速翻頁補回留白處的清理，減少前一頁字影（待實機確認）。",
-  "nonce": "koko161-beta-20261224-a1"
+  "notes": "2.0 koko162 內測版\n鎖屏、解鎖時擦得更乾淨，仍是淡入不閃；鎖屏滿 5 分鐘後清理一次票紙。",
+  "nonce": "koko162-beta-20261224-a1"
 }

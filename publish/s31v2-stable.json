@@ -1,17 +1,17 @@
 {
   "manifest": "s31v2-stable.json",
-  "version": "2.0.0-rc118-koko155",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko155-stable.bin",
+  "version": "2.0.0-rc118-koko162",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko162-stable.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-219/metalio47/kiikoread-metalio47-2.0.0-rc118-koko155.bin",
-  "sha256": "f1c6c695b0e31164343945f2c34b0c5e551414c7f08e446b249a2a2c3d11320c",
-  "size": 4656624,
+  "source_path": "run-227/metalio47/kiikoread-metalio47-2.0.0-rc118-koko162.bin",
+  "sha256": "25defca08064e8235c1b87fff474adfe494fc44c6c1020ab8d4c15a95f4e30d3",
+  "size": 4666480,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko155 正式版\n「本機檢測」新增「電量日誌」：預設關閉，打開後把電量紀錄存到記憶卡，保留 7 天。",
+  "notes": "2.0 koko162 正式版\n新增「豎排標點位置」，16 種標點可個別或全選調整；閱讀設定重新排列；切換分頁、鎖屏、解鎖、快速翻頁時清得更乾淨；頁尾與字緣加深。",
   "stable_approved": true,
-  "nonce": "koko155-stable-20261223-a1"
+  "nonce": "koko162-stable-20261224-a1"
 }
