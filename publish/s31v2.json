@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko165",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko165.bin",
+  "version": "2.0.0-rc118-koko166",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko166.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-230/metalio47/kiikoread-metalio47-2.0.0-rc118-koko165.bin",
-  "sha256": "bee7d380156e88951772fb6de84d00cabf4d70e57190c91c825b5826e1d5e53e",
+  "source_path": "run-231/metalio47/kiikoread-metalio47-2.0.0-rc118-koko166.bin",
+  "sha256": "1b853b1674932899c34560de5f3ecbfbb0a112ada0c7671d31a2fa4f22ca5efb",
   "size": 4669520,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko165 內測版\n新書放進書籍目錄會自動上架，刪掉再放回算新書；第一次會把目錄裡的書全部上架。介面用語改為「直排」。",
-  "nonce": "koko165-beta-20261224-a1"
+  "notes": "2.0 koko166 內測版\n減少內部記憶體用量，希望縮短連線前的等待（待實機確認）。翻頁與鎖屏的刷新數值不變。",
+  "nonce": "koko166-beta-20261224-a1"
 }
