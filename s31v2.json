@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko168",
+  "version": "2.0.0-rc118-koko169",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko168.bin",
-  "sha256": "62d457abe04f5d6aa0d448e7271a5975cf937e6bef1c726aedd19ccb7f8a529e",
-  "notes": "2.0 koko168 內測版\n本機檢測新增上次 WiFi 連線各段花多久。",
-  "size": 4671952
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko169.bin",
+  "sha256": "037b9002a334d7b2738cbdb9bc7e0040dc6ba34193427c814674eda021be12cf",
+  "notes": "2.0 koko169 內測版\n存多組 WiFi 時直接連最近用的那組，找不到才換下一組，縮短連線時間。",
+  "size": 4673696
 }
