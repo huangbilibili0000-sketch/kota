@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko162",
+  "version": "2.0.0-rc118-koko163",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko162.bin",
-  "sha256": "25b141912356813b1b884c8da9e8d585f051ef5dc26e9e5832a0c53e503d2ae2",
-  "notes": "2.0 koko162 內測版\n鎖屏、解鎖時擦得更乾淨，仍是淡入不閃；鎖屏滿 5 分鐘後清理一次票紙。",
-  "size": 4666464
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko163.bin",
+  "sha256": "7a9eb3c9d847ad006140805764522d2c68fab9547577923d5563c981ad7ba179",
+  "notes": "2.0 koko163 內測版\n刪除檔案後、離開書架管理時清一次畫面，減少底欄殘影；解鎖時底欄也擦得更乾淨（待實機確認）。",
+  "size": 4666704
 }
