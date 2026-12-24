@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko169",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko169.bin",
+  "version": "2.0.0-rc118-koko170",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko170.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-235/metalio47/kiikoread-metalio47-2.0.0-rc118-koko169.bin",
-  "sha256": "037b9002a334d7b2738cbdb9bc7e0040dc6ba34193427c814674eda021be12cf",
-  "size": 4673696,
+  "source_path": "run-237/metalio47/kiikoread-metalio47-2.0.0-rc118-koko170.bin",
+  "sha256": "44e15331bc649108bcb546791c6f505f1f4694c5816eaeaf5ad25a8eb3ab58e5",
+  "size": 4675008,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko169 內測版\n存多組 WiFi 時直接連最近用的那組，找不到才換下一組，縮短連線時間。",
-  "nonce": "koko169-beta-20261224-a1"
+  "notes": "2.0 koko170 內測版\n醒來後、頁面出現前的觸控與側鍵不再觸發切頁（針對熟睡醒來自動跳書架，待實機確認）；本機檢測記錄切頁來源。",
+  "nonce": "koko170-beta-20261224-a1"
 }
