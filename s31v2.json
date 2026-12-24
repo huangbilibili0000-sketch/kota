@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko157",
+  "version": "2.0.0-rc118-koko158",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko157.bin",
-  "sha256": "48a466b712e02e2d104453aeef42dd722825f9c347c3fe1b7545d1b5228d9138",
-  "notes": "2.0 koko157 內測版\n豎排標點位置新增「全選」：16 個符號可一起前後移，彼此差距保留；也可全部重置。",
-  "size": 4664080
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko158.bin",
+  "sha256": "841f43b8ea5159c9b52fd25a5af54261937a29144cdec2706e064b7a652ed4f5",
+  "notes": "2.0 koko158 內測版\n標點位置可調到 ±30px；減少設定頁留下的底影；頁尾與字緣加深。切換首頁、書架時不再重刷底欄。",
+  "size": 4665200
 }
