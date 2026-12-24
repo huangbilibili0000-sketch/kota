@@ -520,3 +520,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 自動上架：新增 main/book/book_autoshelf.c（兩台相同），紀錄 <媒體>/.kiikoread/shelf-seen-v1＝上次完整掃描時卡上的書（路徑雜湊）。scan_shelf 掃到沒看過的書就加入 bookshelf-v1；看過但不在清單＝使用者移除，不加回。掃描中斷或不完整不寫入。
 - 第一次（沒有紀錄檔）全部上架，含以前移除過的（使用者選擇）。本機刪檔 book_store_delete → forget；改名／搬移 app_files → moved。沒用過的卡不再跳匯入提示；使用者自己清空書架仍會問。
 - 主機模擬 12 項通過；未實機驗證。
+
+## koko166（2026-12-24，只有無名）
+- 使用者回報無名按下連線後很久才連上。開 Wi-Fi 前內部記憶體低於 92KB 會先等，最多 4 秒；koko155→165 靜態內部記憶體多用約 1.9KB。
+- display_reader_waveform.c 的刷新表改放外部記憶體（READER_LUT_ATTR），數值不變；Wi-Fi、熱點、OTA 程式未改。
+- 原因尚未在實機證實。小紙維持 kopi97。
