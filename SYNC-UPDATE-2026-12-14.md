@@ -549,3 +549,4 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - koko169：無名比照 kopi98，直接連最近那組，找不到才換下一組。本機檢測用語改「軟體重啟」「代號」。
 - kopi99：wifi_init_lowmem 門檻 100K→90K，start 路徑 NO_MEM 才退回；本機檢測分兩頁（電量與 WiFi／睡眠紀錄）；新增 main/battery_log.c（小紙版：無電流讀數，用原始百分比淨變化；NVS rp_batlog；預設關閉；鎖屏取樣搭既有輪詢）。
 - 未實機驗證。留意小紙 OTA／Readest 下載時記憶體。
+- 使用者「內側」：無名 run-235、小紙 run-117，只上內測；正式版維持 koko167／kopi97。下一號 koko170／kopi100。

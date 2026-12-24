@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi99",
+  "bin": "Pico-update_2.0.0-rc110-kopi99.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-117/pico/kiikoread-pico-2.0.0-rc110-kopi99.bin",
+  "sha256": "c3ca5efe8de49c1416123873fe62fb950e08212191dc1ab91883592610d767af",
+  "size": 3606704,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi99 內測版\n本機檢測新增電量日誌（預設關閉），並分成兩頁；調整省記憶體模式的門檻，希望加快下載（待實機確認）。",
+  "nonce": "kopi99-beta-20261224-a1"
+}
