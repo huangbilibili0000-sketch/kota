@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi99",
+  "version": "2.0.0-rc110-kopi115",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi99-stable.bin",
-  "sha256": "fd4a22cbcf397107901a6720cb765788ab2d3dcdc70a24f370a9d48ce88ed48c",
-  "notes": "小紙 2.0 kopi99 正式版\n存多組 WiFi 時直接連最近用的那組，找不到才換下一組；本機檢測新增電量日誌（預設關閉）與上次 WiFi 連線各段花多久，並分成兩頁；調整省記憶體模式的門檻。",
-  "size": 3606704
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi115-stable.bin",
+  "sha256": "427f110f678cccca5395f53911fff33659e0617fe5b0136dba9717d943ebd11d",
+  "notes": "小紙 2.0 kopi115 正式版\n書內小字、粗體、斜體照原書顯示；殘影模式六選一；畫面顯示設定新增畫面電壓校正；閱讀設定重新排列；連上 WiFi 自動對時，離開連線頁自動關 WiFi。",
+  "size": 3629632
 }
