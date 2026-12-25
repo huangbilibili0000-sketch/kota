@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi100",
+  "version": "2.0.0-rc110-kopi102",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi100.bin",
-  "sha256": "59d2232ac859d9d860e990b9765fedc4393562eb5d04c88ac86ca799d1df0711",
-  "notes": "小紙 2.0 kopi100 內測版\n傳書網頁的檔案清單新增「下載」，可把記憶卡檔案存到手機；檔案頁點 CSV 可預覽（唯讀）。（待實機確認）",
-  "size": 3611920
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi102.bin",
+  "sha256": "d0f257c9d14897f52e67d8d70892352d3fcb9c414f283a0fc897226681bced8e",
+  "notes": "小紙 2.0 kopi102 內測版\n翻頁效果改成展開式選單，三種各附說明，翻頁速度不變。傳書網頁改成台灣繁體，拿掉簽名、桌布、上傳圖片三欄。（待實機確認）",
+  "size": 3607296
 }
