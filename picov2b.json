@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi102",
+  "version": "2.0.0-rc110-kopi103",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi102.bin",
-  "sha256": "d0f257c9d14897f52e67d8d70892352d3fcb9c414f283a0fc897226681bced8e",
-  "notes": "小紙 2.0 kopi102 內測版\n翻頁效果改成展開式選單，三種各附說明，翻頁速度不變。傳書網頁改成台灣繁體，拿掉簽名、桌布、上傳圖片三欄。（待實機確認）",
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi103.bin",
+  "sha256": "156159bde9119566a3c8b348a635c11d7bf8de3c1ad9a2db81a0de4a45557ac7",
+  "notes": "小紙 2.0 kopi103 內測版\n翻頁效果的選項與說明文字改成細線。（待實機確認）",
   "size": 3607296
 }
