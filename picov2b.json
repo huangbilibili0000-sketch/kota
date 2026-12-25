@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi110",
+  "version": "2.0.0-rc110-kopi111",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi110.bin",
-  "sha256": "7e9f0d17bcd0d7faa530a46c8448c5022c6e43455d348a71a924cea6adcfcdd2",
-  "notes": "小紙 2.0 kopi110 內測版\n自動對時修好，成功後畫面時間馬上更新，失敗會在「日期與時間」顯示原因。離開連線頁自動關 WiFi。閱讀設定重新排列；標準字型大小 60、段距 0%。點內文直接回到內文，「‹」碰到就返回。鎖屏和解鎖擦得更乾淨。（待實機確認）",
-  "size": 3612576
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi111.bin",
+  "sha256": "609f880684974eb2013af3a87b34a78774bb4b64944012461abb1a09f6cfb0ca",
+  "notes": "小紙 2.0 kopi111 內測版\n「螢幕顯示設定」的低殘影開關改成殘影模式下拉選單，六種可選，預設流暢，跟現在一樣。（待實機確認）",
+  "size": 3618448
 }
