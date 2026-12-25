@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi104",
+  "version": "2.0.0-rc110-kopi106",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi104.bin",
-  "sha256": "bed349429a8e107601097097bb6990d059e0ddff13688177d09e8949b5db0174",
-  "notes": "小紙 2.0 kopi104 內測版\n排版設定、文字設定、閱讀線改成細扁的「−／＋」膠囊，附恢復標準；閱讀線位置最多 ±20px。按鍵控制刪掉推薦設定。傳輸網頁可移動檔案。備份補記閱讀線、數字位置、上下頁邊距。（待實機確認）",
-  "size": 3607152
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi106.bin",
+  "sha256": "51028529b62143df357d0f8d19c09bbe45aec4a346413e6e600884d16f0ba180",
+  "notes": "小紙 2.0 kopi106 內測版\n新增觸控校正（設定→更新與恢復→螢幕顯示設定）。文字設定、排版設定、閱讀線的數值與說明放大，「−／＋」整塊都能按、碰到就算。閱讀線樣式改扁，拿掉儲存按鈕，以目前設定為準。分頁列加大能按的範圍，直排標點說明改細線。（待實機確認）",
+  "size": 3609680
 }
