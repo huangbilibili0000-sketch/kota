@@ -676,3 +676,4 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 ## 無名 koko192／小紙 kopi115（2026-12-25，Claude）：「最乾淨」可開抗鋸齒
 - app_settings_ghost_bw_text() 只剩「黑白字」；「最乾淨」照使用者的抗鋸齒設定，其餘（每 5 頁全刷、鎖屏兩次、解鎖一次）不變。選單說明同步。
 - 無名 run-259、小紙 run-136，只上內測；正式版維持 koko169／kopi99。下一號 koko193／kopi116。
+- 使用者「正式版 推上去」（2026-12-25 22:32）：無名 koko192（run-260，v2-koko192-stable.patch，只差 KOKO_OTA_CHANNEL_STABLE 1）、小紙 kopi115（run-136 pico-stable）上正式版；發布時實機驗證尚未回報。目前正式版 koko192／kopi115，跟內測版同號。前一正式版 koko169／kopi99。

@@ -1,17 +1,17 @@
 {
   "manifest": "s31v2-stable.json",
-  "version": "2.0.0-rc118-koko169",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko169-stable.bin",
+  "version": "2.0.0-rc118-koko192",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko192-stable.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-236/metalio47/kiikoread-metalio47-2.0.0-rc118-koko169.bin",
-  "sha256": "cf20cf6b210501c1b749e669baad3dfe95040e85bea1def10c5ce91db19588e4",
-  "size": 4673696,
+  "source_path": "run-260/metalio47/kiikoread-metalio47-2.0.0-rc118-koko192.bin",
+  "sha256": "e29b5ddb029381b1b048987ab8d0d8d905c8749bbc21603119e2edb5786d6091",
+  "size": 4699440,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko169 正式版\n存多組 WiFi 時直接連最近用的那組，找不到才換下一組；本機檢測新增上次 WiFi 連線各段花多久。",
+  "notes": "2.0 koko192 正式版\n書內小字、粗體、斜體照原書顯示；殘影模式六選一；新增畫面顯示設定；閱讀設定重新排列；連上 WiFi 自動對時，離開連線頁自動關 WiFi。",
   "stable_approved": true,
-  "nonce": "koko169-stable-20261224-a1"
+  "nonce": "koko192-stable-20261225-a1"
 }
