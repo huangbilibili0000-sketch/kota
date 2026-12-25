@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi103",
+  "version": "2.0.0-rc110-kopi104",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi103.bin",
-  "sha256": "156159bde9119566a3c8b348a635c11d7bf8de3c1ad9a2db81a0de4a45557ac7",
-  "notes": "小紙 2.0 kopi103 內測版\n翻頁效果的選項與說明文字改成細線。（待實機確認）",
-  "size": 3607296
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi104.bin",
+  "sha256": "bed349429a8e107601097097bb6990d059e0ddff13688177d09e8949b5db0174",
+  "notes": "小紙 2.0 kopi104 內測版\n排版設定、文字設定、閱讀線改成細扁的「−／＋」膠囊，附恢復標準；閱讀線位置最多 ±20px。按鍵控制刪掉推薦設定。傳輸網頁可移動檔案。備份補記閱讀線、數字位置、上下頁邊距。（待實機確認）",
+  "size": 3607152
 }

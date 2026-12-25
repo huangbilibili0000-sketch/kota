@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko180",
+  "version": "2.0.0-rc118-koko181",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko180.bin",
-  "sha256": "35f7fb445ac968ac065500c465a31e83fcea5b8e7cbfad7bf73e177d7740b428",
-  "notes": "2.0 koko180 內測版\n設定卡片與直排標點說明的間隔點改成置中的「．」。（待實機確認）",
-  "size": 4679024
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko181.bin",
+  "sha256": "b4260bc9626637aa1fb3335d98377ee46ab376ef94077ef0b1529f076b64f8f5",
+  "notes": "2.0 koko181 內測版\n新增直排數字位置。電源鍵翻頁字放大。排版設定、文字設定、閱讀線改成細扁的「−／＋」膠囊，附恢復標準；閱讀線位置最多 ±20px。按鍵控制刪掉推薦設定。傳輸網頁可移動檔案。備份補記閱讀線、數字位置、上下頁邊距。（待實機確認）",
+  "size": 4675152
 }
