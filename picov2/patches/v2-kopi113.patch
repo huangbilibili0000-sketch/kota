@@ -46443,7 +46443,7 @@ index 7c8ce7b..b1c7f70 100644
          if(s_volume_picker) {
 diff --git a/main/apps/ghost_mode_page.inc b/main/apps/ghost_mode_page.inc
 new file mode 100644
-index 0000000..bb5438e
+index 0000000..06840d0
 --- /dev/null
 +++ b/main/apps/ghost_mode_page.inc
 @@ -0,0 +1,52 @@
@@ -46454,7 +46454,7 @@ index 0000000..bb5438e
 +static const char *const s_ghost_names[APP_GHOST_COUNT] = {"流暢", "短刷補清", "黑白字", "票根清刷", "原廠", "最乾淨"};
 +static const char *const s_ghost_notes[APP_GHOST_COUNT] = {
 +    "你原本的設定，鎖屏不閃", "每 5 頁短刷一次，不轉黑", "字只用純黑純白，有鋸齒",
-+    "每 10 頁全刷，鎖屏閃票根", "每 15 頁全刷，鎖屏解鎖會閃", "黑白字，每 5 頁全刷，會閃"};
++    "每 10 頁全刷，鎖屏閃票根", "每 15 頁全刷，鎖屏解鎖會閃", "黑白字，每 5 頁全刷，會閃，最耗電"};
 +static EpdRect ghost_card(void) {
 +    return (EpdRect){36, GHOST_ROW_TOP, 612, GHOST_ROW_H + (s_ghost_open ? APP_GHOST_COUNT * GHOST_OPTION_H + 6 : 0)};
 +}
