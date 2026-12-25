@@ -1,0 +1,67 @@
+{
+  "board": "pico",
+  "target": "esp32s3",
+  "chip_id": 9,
+  "project": "Read_Pico",
+  "version": "2.0.0-rc110-kopi113",
+  "size": 3629408,
+  "sha256": "f058f53fa175a9f1666183b29de6fe85ed8e448c8fcc20ef983401adf4cea122",
+  "partitions": {
+    "nvs": [
+      1,
+      2,
+      36864,
+      20480
+    ],
+    "phy_init": [
+      1,
+      1,
+      57344,
+      4096
+    ],
+    "ota_0": [
+      0,
+      16,
+      65536,
+      4194304
+    ],
+    "storage": [
+      1,
+      129,
+      4259840,
+      5242880
+    ],
+    "ota_1": [
+      0,
+      17,
+      9502720,
+      4194304
+    ],
+    "otadata": [
+      1,
+      0,
+      13697024,
+      8192
+    ]
+  },
+  "bootloader_offset": 0,
+  "esptool_stub": true,
+  "free_app_bytes": 564896,
+  "experimental_pie_pixels": false,
+  "experimental_text_ripple": false,
+  "experimental_rc110_ripple": false,
+  "experimental_reader_panel37": false,
+  "experimental_shelf37": false,
+  "experimental_fast_reader_panels": false,
+  "experimental_du14": false,
+  "experimental_settings_short_motion": false,
+  "experimental_trimmed_waveform": false,
+  "experimental_main_clean": false,
+  "experimental_network_probe": false,
+  "local_transfer_start_test": false,
+  "experimental_early_power_key": false,
+  "requires_bootloader_update": false,
+  "built": true,
+  "device_flashed": false,
+  "published": false
+}
