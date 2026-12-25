@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko172",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko172.bin",
+  "version": "2.0.0-rc118-koko174",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko174.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-239/metalio47/kiikoread-metalio47-2.0.0-rc118-koko172.bin",
-  "sha256": "7d460049ba53dc538b31e4dcd771c84f664369bdb39515cab3f9187cb8ddeb30",
-  "size": 4675168,
+  "source_path": "run-241/metalio47/kiikoread-metalio47-2.0.0-rc118-koko174.bin",
+  "sha256": "68cb3445bfbe312d2e3db68b91d050b121e5613ce937772b278ae4404a09afdb",
+  "size": 4675760,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko172 內測版\n「快速」翻頁時，字的灰邊變回白色少推一些白，減少長期養出淡影；翻頁速度不變、不增加閃爍（待實機確認）。",
-  "nonce": "koko172-beta-20261225-a1"
+  "notes": "2.0 koko174 內測版\n翻頁效果改為水波紋、普通、快速、超快速四個按鈕。普通＝之前的快速；快速再快一點；超快速最快，字會先淡一點，停下約 1 秒後補深（待實機確認）。",
+  "nonce": "koko174-beta-20261225-a1"
 }
