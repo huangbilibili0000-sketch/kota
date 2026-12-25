@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko183",
+  "version": "2.0.0-rc118-koko186",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko183.bin",
-  "sha256": "2d8e575a1fd66691584ca38a168b3a7d61fb6d4559987c3438bd0d960c530c9b",
-  "notes": "2.0 koko183 內測版\n文字設定、排版設定、閱讀線的數值與說明放大，「−／＋」整塊都能按、碰到就算。閱讀線樣式改扁，拿掉儲存按鈕，以目前設定為準。閱讀設定的分頁列改用框線。（待實機確認）",
-  "size": 4673696
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko186.bin",
+  "sha256": "e3a5947b5a8e7b7331db6a9e5e8af0e660ea324ccc514f8cb4c87695671e61d0",
+  "notes": "2.0 koko186 內測版\n新增畫面電壓校正（設定→顯示），用來減輕殘影。閱讀線合成一個「線條位置調整」（直排左右、橫排上下），新增線條深淺。排版頁數字位置與縮排微調對調。打開 WiFi 連上網路後自動對時一次。（待實機確認）",
+  "size": 4677168
 }
