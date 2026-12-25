@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko186",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko186.bin",
+  "version": "2.0.0-rc118-koko187",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko187.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-253/metalio47/kiikoread-metalio47-2.0.0-rc118-koko186.bin",
-  "sha256": "e3a5947b5a8e7b7331db6a9e5e8af0e660ea324ccc514f8cb4c87695671e61d0",
-  "size": 4677168,
+  "source_path": "run-254/metalio47/kiikoread-metalio47-2.0.0-rc118-koko187.bin",
+  "sha256": "25b3436df1ec136591e8a2ee11f00c661d51bd9b0fedf67374ec702d0ba41aeb",
+  "size": 4680112,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko186 內測版\n新增畫面電壓校正（設定→顯示），用來減輕殘影。閱讀線合成一個「線條位置調整」（直排左右、橫排上下），新增線條深淺。排版頁數字位置與縮排微調對調。打開 WiFi 連上網路後自動對時一次。（待實機確認）",
-  "nonce": "koko186-beta-20261225-a1"
+  "notes": "2.0 koko187 內測版\n自動對時修好，成功後畫面時間馬上更新，失敗會在「日期與時間」顯示原因。離開連線頁自動關 WiFi。閱讀設定重新排列；標準字型大小 60、段距 0%。點內文直接回到內文，「‹」碰到就返回。鎖屏和解鎖擦得更乾淨。本機檢測改成兩頁、行距縮短。更新與恢復新增「清除殘影」。（待實機確認）",
+  "nonce": "koko187-beta-20261225-a1"
 }
