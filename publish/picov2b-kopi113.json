@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi113",
+  "bin": "Pico-update_2.0.0-rc110-kopi113.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-134/pico/kiikoread-pico-2.0.0-rc110-kopi113.bin",
+  "sha256": "f058f53fa175a9f1666183b29de6fe85ed8e448c8fcc20ef983401adf4cea122",
+  "size": 3629408,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi113 內測版\n書裡的小字、大字、粗體、斜體照原書顯示。「畫面顯示設定」改名並跟無名一樣，新增畫面電壓校正。有小字的書總頁數會變，閱讀位置保留。（待實機確認）",
+  "nonce": "kopi113-beta-20261225-a1"
+}

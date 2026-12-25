@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko188",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko188.bin",
+  "version": "2.0.0-rc118-koko190",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko190.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-255/metalio47/kiikoread-metalio47-2.0.0-rc118-koko188.bin",
-  "sha256": "11e73bcf4cb7f2081495cadb52c124e55809feefe6eee51c12da1f2c724c8c7d",
-  "size": 4690960,
+  "source_path": "run-257/metalio47/kiikoread-metalio47-2.0.0-rc118-koko190.bin",
+  "sha256": "4973fdb5789ae423554d62a4296cbadf0df4b69903faa9b96d27ff30ab57317c",
+  "size": 4698928,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko188 內測版\n「更新與恢復」新增「畫面顯示設定」：殘影模式六選一（預設流暢，跟現在一樣）、畫面修復、DC 平衡、觸控校正、畫面電壓校正。（待實機確認）",
-  "nonce": "koko188-beta-20261225-a1"
+  "notes": "2.0 koko190 內測版\n書裡的小字、大字、粗體、斜體照原書顯示，書內附的粗體、斜體字型檔也會用。有小字的書總頁數會變，閱讀位置保留。（待實機確認）",
+  "nonce": "koko190-beta-20261225-a1"
 }
