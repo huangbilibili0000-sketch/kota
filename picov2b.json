@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi109",
+  "version": "2.0.0-rc110-kopi110",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi109.bin",
-  "sha256": "3a5c5d44ad876ceb8dc589b317e7f132137a598f1910f11b2bb1c0da0bbb0cdf",
-  "notes": "小紙 2.0 kopi109 內測版\n閱讀線合成一個「線條位置調整」（直排左右、橫排上下），新增線條深淺。排版頁數字位置與縮排微調對調。打開 WiFi 連上網路後自動對時一次。（待實機確認）",
-  "size": 3611024
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi110.bin",
+  "sha256": "7e9f0d17bcd0d7faa530a46c8448c5022c6e43455d348a71a924cea6adcfcdd2",
+  "notes": "小紙 2.0 kopi110 內測版\n自動對時修好，成功後畫面時間馬上更新，失敗會在「日期與時間」顯示原因。離開連線頁自動關 WiFi。閱讀設定重新排列；標準字型大小 60、段距 0%。點內文直接回到內文，「‹」碰到就返回。鎖屏和解鎖擦得更乾淨。（待實機確認）",
+  "size": 3612576
 }
