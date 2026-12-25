@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko191",
+  "version": "2.0.0-rc118-koko192",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko191.bin",
-  "sha256": "522bf84c41997015299932add389bbcd392f767a562653f48af5bca969a0b459",
-  "notes": "2.0 koko191 內測版\n殘影模式「流暢」：每鎖屏 5 次，鎖屏約 8 秒後整個畫面清一次，減少影子累積。淡入淡出不變。（待實機確認）",
-  "size": 4699440
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko192.bin",
+  "sha256": "53b79d563001a8b325a1467dbf467c5850400f9c976659fc239d8af6033b52c7",
+  "notes": "2.0 koko192 內測版\n殘影模式「最乾淨」可以開抗鋸齒了，照你自己的抗鋸齒設定。「黑白字」維持純黑白。（待實機確認）",
+  "size": 4699424
 }

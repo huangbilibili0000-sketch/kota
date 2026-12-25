@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi114",
+  "version": "2.0.0-rc110-kopi115",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi114.bin",
-  "sha256": "5870e731e8465ebcc7550c979d9cae890a7df7ac382706ba73bdc52050a711eb",
-  "notes": "小紙 2.0 kopi114 內測版\n殘影模式「流暢」：每鎖屏 5 次，鎖屏約 8 秒後整個畫面清一次；解鎖後第一次翻頁連上下資訊列一起清。淡入淡出不變。（待實機確認）",
-  "size": 3629648
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi115.bin",
+  "sha256": "7f7762d666d2257d5009147de398e55ec73c3df4a7d93a08c67b776c49bcfbc1",
+  "notes": "小紙 2.0 kopi115 內測版\n殘影模式「最乾淨」可以開抗鋸齒了，照你自己的抗鋸齒設定。「黑白字」維持純黑白。（待實機確認）",
+  "size": 3629632
 }
