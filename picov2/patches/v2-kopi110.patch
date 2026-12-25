@@ -8180,10 +8180,10 @@ index 9e533e5..35e6265 100644
      .binary_ui = false,
 diff --git a/boards/pico/src/main/apps/app_readest.c b/boards/pico/src/main/apps/app_readest.c
 new file mode 100644
-index 0000000..2295c92
+index 0000000..34338bc
 --- /dev/null
 +++ b/boards/pico/src/main/apps/app_readest.c
-@@ -0,0 +1,1072 @@
+@@ -0,0 +1,1069 @@
 +/*
 + * SPDX-License-Identifier: Apache-2.0
 + *
@@ -9062,9 +9062,6 @@ index 0000000..2295c92
 +    for (int i = 0; i < 400 && busy(); ++i) vTaskDelay(pdMS_TO_TICKS(50));
 +}
 +
-+// 工作進行中不關 WiFi。/ Keep WiFi while a job runs.
-+bool app_readest_busy(void);
-+bool app_readest_busy(void) { return s_task != NULL; }
 +static void readest_exit(app_ctx_t *ctx) {
 +    (void)ctx;
 +    ui_keyboard_end();
