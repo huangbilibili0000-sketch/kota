@@ -61366,7 +61366,7 @@ index 01d0760..410cb72 100644
  unit+=r'''
  static void scan(app_ctx_t*c){bool t=false,u=false,k=false;s_count=0;scan_shelf_dir(c,books_directory_current(),false,0,0,&t,&u,&k);assert(!t&&!u&&!k);}
 diff --git a/tools/build_firmware.py b/tools/build_firmware.py
-index d97c673..6183bad 100644
+index d97c673..96cc12f 100644
 --- a/tools/build_firmware.py
 +++ b/tools/build_firmware.py
 @@ -210,6 +210,7 @@ def build_one(board, args):
@@ -61377,7 +61377,18 @@ index d97c673..6183bad 100644
                 '-DMETALIO_UI_GRAY22_EXPERIMENT=OFF',
                 '-DMETALIO_NETWORK_PROBE=' + ('ON' if board == 'metalio47' and args.s31_network_probe else 'OFF'),
                 '-DMETALIO_LOCAL_TRANSFER_START=' + ('ON' if board == 'metalio47' and getattr(args, 's31_transfer_startup_test', False) else 'OFF'),
-@@ -321,6 +322,7 @@ def main():
+@@ -293,7 +294,9 @@ def build_one(board, args):
+     with (work / 'build.log').open('w', encoding='utf-8', errors='replace') as log:
+         result = subprocess.run(command, cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT)
+     if result.returncode:
+-        print((work / 'build.log').read_text(errors='replace')[-8000:])
++        text = (work / 'build.log').read_text(errors='replace')
++        print(text[-8000:])
++        print('\n'.join(l for l in text.splitlines() if 'error:' in l or 'undefined reference' in l or 'FAILED' in l or 'overflow' in l)[-6000:])
+         raise RuntimeError(f'{board} build failed; see {work / "build.log"}')
+     result = export(build, args.output.resolve() / 'packages' / board, board)
+     print(json.dumps(result, ensure_ascii=False))
+@@ -321,6 +324,7 @@ def main():
      parser.add_argument('--s31-settings-short-motion', action='store_true', help='Local S31 settings-motion-only DU14; reader/other pages and idle white recovery stay unchanged')
      parser.add_argument('--s31-trimmed-waveform', action='store_true', help='Local S31 rollback to the trimmed 37-phase waveform; normal builds keep vendor full 48')
      parser.add_argument('--pico-main-clean', action='store_true', help='Local Pico root-switch erasure using its own LUTs within40 phases')
