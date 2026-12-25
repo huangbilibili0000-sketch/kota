@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi113",
+  "version": "2.0.0-rc110-kopi114",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi113.bin",
-  "sha256": "f058f53fa175a9f1666183b29de6fe85ed8e448c8fcc20ef983401adf4cea122",
-  "notes": "小紙 2.0 kopi113 內測版\n書裡的小字、大字、粗體、斜體照原書顯示。「畫面顯示設定」改名並跟無名一樣，新增畫面電壓校正。有小字的書總頁數會變，閱讀位置保留。（待實機確認）",
-  "size": 3629408
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi114.bin",
+  "sha256": "5870e731e8465ebcc7550c979d9cae890a7df7ac382706ba73bdc52050a711eb",
+  "notes": "小紙 2.0 kopi114 內測版\n殘影模式「流暢」：每鎖屏 5 次，鎖屏約 8 秒後整個畫面清一次；解鎖後第一次翻頁連上下資訊列一起清。淡入淡出不變。（待實機確認）",
+  "size": 3629648
 }

@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko190",
+  "version": "2.0.0-rc118-koko191",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko190.bin",
-  "sha256": "4973fdb5789ae423554d62a4296cbadf0df4b69903faa9b96d27ff30ab57317c",
-  "notes": "2.0 koko190 內測版\n書裡的小字、大字、粗體、斜體照原書顯示，書內附的粗體、斜體字型檔也會用。有小字的書總頁數會變，閱讀位置保留。（待實機確認）",
-  "size": 4698928
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko191.bin",
+  "sha256": "522bf84c41997015299932add389bbcd392f767a562653f48af5bca969a0b459",
+  "notes": "2.0 koko191 內測版\n殘影模式「流暢」：每鎖屏 5 次，鎖屏約 8 秒後整個畫面清一次，減少影子累積。淡入淡出不變。（待實機確認）",
+  "size": 4699440
 }
