@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko174",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko174.bin",
+  "version": "2.0.0-rc118-koko176",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko176.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-241/metalio47/kiikoread-metalio47-2.0.0-rc118-koko174.bin",
-  "sha256": "68cb3445bfbe312d2e3db68b91d050b121e5613ce937772b278ae4404a09afdb",
-  "size": 4675760,
+  "source_path": "run-243/metalio47/kiikoread-metalio47-2.0.0-rc118-koko176.bin",
+  "sha256": "6f266c9ec1e76154e8be2bf0deea931c6894cb46ebe5e1cf3be848e692975d12",
+  "size": 4683376,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko174 內測版\n翻頁效果改為水波紋、普通、快速、超快速四個按鈕。普通＝之前的快速；快速再快一點；超快速最快，字會先淡一點，停下約 1 秒後補深（待實機確認）。",
-  "nonce": "koko174-beta-20261225-a1"
+  "notes": "2.0 koko176 內測版\n翻頁效果改成展開式選單，四種各附說明。傳書網頁的檔案清單新增「下載」，可把記憶卡檔案存到手機；檔案頁點 CSV 可預覽（唯讀）。（待實機確認）",
+  "nonce": "koko176-beta-20261225-a1"
 }
