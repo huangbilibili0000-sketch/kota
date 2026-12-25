@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi114",
+  "bin": "Pico-update_2.0.0-rc110-kopi114.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-135/pico/kiikoread-pico-2.0.0-rc110-kopi114.bin",
+  "sha256": "5870e731e8465ebcc7550c979d9cae890a7df7ac382706ba73bdc52050a711eb",
+  "size": 3629648,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi114 內測版\n殘影模式「流暢」：每鎖屏 5 次，鎖屏約 8 秒後整個畫面清一次；解鎖後第一次翻頁連上下資訊列一起清。淡入淡出不變。（待實機確認）",
+  "nonce": "kopi114-beta-20261225-a1"
+}
