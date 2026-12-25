@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko176",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko176.bin",
+  "version": "2.0.0-rc118-koko179",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko179.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-243/metalio47/kiikoread-metalio47-2.0.0-rc118-koko176.bin",
-  "sha256": "6f266c9ec1e76154e8be2bf0deea931c6894cb46ebe5e1cf3be848e692975d12",
-  "size": 4683376,
+  "source_path": "run-246/metalio47/kiikoread-metalio47-2.0.0-rc118-koko179.bin",
+  "sha256": "72ddea3993d26c9d1685e518062449d843c49fc39a81430808eba1ee0124c1de",
+  "size": 4678912,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko176 內測版\n翻頁效果改成展開式選單，四種各附說明。傳書網頁的檔案清單新增「下載」，可把記憶卡檔案存到手機；檔案頁點 CSV 可預覽（唯讀）。（待實機確認）",
-  "nonce": "koko176-beta-20261225-a1"
+  "notes": "2.0 koko179 內測版\n超快速翻頁改約 0.1 秒，停下後補深。傳書網頁改成台灣繁體，拿掉簽名、桌布、上傳圖片三欄。電量日誌加記亮度、Wi-Fi 與鎖屏睡眠結果。（待實機確認）",
+  "nonce": "koko179-beta-20261225-a1"
 }
