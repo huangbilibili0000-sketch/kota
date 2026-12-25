@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko179",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko179.bin",
+  "version": "2.0.0-rc118-koko180",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko180.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-246/metalio47/kiikoread-metalio47-2.0.0-rc118-koko179.bin",
-  "sha256": "72ddea3993d26c9d1685e518062449d843c49fc39a81430808eba1ee0124c1de",
-  "size": 4678912,
+  "source_path": "run-247/metalio47/kiikoread-metalio47-2.0.0-rc118-koko180.bin",
+  "sha256": "35f7fb445ac968ac065500c465a31e83fcea5b8e7cbfad7bf73e177d7740b428",
+  "size": 4679024,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko179 內測版\n超快速翻頁改約 0.1 秒，停下後補深。傳書網頁改成台灣繁體，拿掉簽名、桌布、上傳圖片三欄。電量日誌加記亮度、Wi-Fi 與鎖屏睡眠結果。（待實機確認）",
-  "nonce": "koko179-beta-20261225-a1"
+  "notes": "2.0 koko180 內測版\n設定卡片與直排標點說明的間隔點改成置中的「．」。（待實機確認）",
+  "nonce": "koko180-beta-20261225-a1"
 }
