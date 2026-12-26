@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi115",
+  "version": "2.0.0-rc110-kopi117",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi115-stable.bin",
-  "sha256": "427f110f678cccca5395f53911fff33659e0617fe5b0136dba9717d943ebd11d",
-  "notes": "小紙 2.0 kopi115 正式版\n書內小字、粗體、斜體照原書顯示；殘影模式六選一；畫面顯示設定新增畫面電壓校正；閱讀設定重新排列；連上 WiFi 自動對時，離開連線頁自動關 WiFi。",
-  "size": 3629632
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi117-stable.bin",
+  "sha256": "1daa968656d1dbfbc72595611b472e5d8972e0ffe854ecd24a10a27c5c4fd56d",
+  "notes": "小紙 2.0 kopi117 正式版\n字型大小改「<< < > >>」，一次 10 或 1；直排新增數字及英文位置調整（±30px）；字間距改整條。",
+  "size": 3632736
 }

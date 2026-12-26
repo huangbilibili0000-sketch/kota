@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko192",
+  "version": "2.0.0-rc118-koko194",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko192-stable.bin",
-  "sha256": "e29b5ddb029381b1b048987ab8d0d8d905c8749bbc21603119e2edb5786d6091",
-  "notes": "2.0 koko192 正式版\n書內小字、粗體、斜體照原書顯示；殘影模式六選一；新增畫面顯示設定；閱讀設定重新排列；連上 WiFi 自動對時，離開連線頁自動關 WiFi。",
-  "size": 4699440
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko194-stable.bin",
+  "sha256": "f55f15009c7f44cfa2101c1766067c12da5631afc04347d1d978b5742300c058",
+  "notes": "2.0 koko194 正式版\n字型大小改「<< < > >>」，一次 10 或 1；直排新增數字及英文位置調整（±30px）；字間距改整條；修正本機檢測鎖屏掉電算錯，過夜紀錄含深睡時間。",
+  "size": 4704272
 }
