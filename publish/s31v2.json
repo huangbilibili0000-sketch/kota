@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko193",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko193.bin",
+  "version": "2.0.0-rc118-koko194",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko194.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-261/metalio47/kiikoread-metalio47-2.0.0-rc118-koko193.bin",
-  "sha256": "0f708b81c01e89ff5ba86ec840effa958500b0f08d7546ac978c7007c24b4c15",
-  "size": 4701056,
+  "source_path": "run-262/metalio47/kiikoread-metalio47-2.0.0-rc118-koko194.bin",
+  "sha256": "2dd82b514b2ebb28c916d94ac0712e95eadab66b0a45fc8cad226becf39987b0",
+  "size": 4704272,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko193 內測版\n文字設定：字型大小改「<< < > >>」，一次 10 或 1；下方卡片縮小，多露出內文。\n本機檢測：修正鎖屏掉電算錯（113%），舊累計歸零；過夜紀錄含深睡時間。（待實機確認）",
-  "nonce": "koko193-beta-20261226-a1"
+  "notes": "2.0 koko194 內測版\n直排卡新增「數字及英文位置調整」，數字、英文分開調 ±30px；兩個選項不再寫說明。\n排版設定的數字位置搬過去，原本的值保留；字間距改整條。（待實機確認）",
+  "nonce": "koko194-beta-20261226-a1"
 }
