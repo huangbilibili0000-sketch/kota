@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi116",
+  "version": "2.0.0-rc110-kopi117",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi116.bin",
-  "sha256": "a6be27a456719246d15d0583e04d09d156049e85e112b022d0ca526676ff9bc9",
-  "notes": "小紙 2.0 kopi116 內測版\n文字設定：字型大小改「<< < > >>」，一次 10 或 1；下方卡片縮小，多露出內文。（待實機確認）",
-  "size": 3630336
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi117.bin",
+  "sha256": "885a098a76e69b8bbac6d5c5aa886a94ea17b4433ddcbc945c951ac1b7b59840",
+  "notes": "小紙 2.0 kopi117 內測版\n直排卡新增「數字及英文位置調整」，數字、英文分開調 ±30px；兩個選項不再寫說明。\n排版設定的數字位置搬過去，原本的值保留；字間距改整條。（待實機確認）",
+  "size": 3632736
 }
