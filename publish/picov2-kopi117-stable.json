@@ -1,0 +1,17 @@
+{
+  "manifest": "picov2.json",
+  "version": "2.0.0-rc110-kopi117",
+  "bin": "Pico-update_2.0.0-rc110-kopi117-stable.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-138/pico-stable/kiikoread-pico-2.0.0-rc110-kopi117-stable.bin",
+  "sha256": "1daa968656d1dbfbc72595611b472e5d8972e0ffe854ecd24a10a27c5c4fd56d",
+  "size": 3632736,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi117 正式版\n字型大小改「<< < > >>」，一次 10 或 1；直排新增數字及英文位置調整（±30px）；字間距改整條。",
+  "stable_approved": true,
+  "nonce": "kopi117-stable-20261226-a1"
+}

@@ -692,3 +692,4 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 排版設定拿掉數字位置，字間距改整條（612 寬），其他不動。
 - 儲存：bk_vdigit（舊，夾到 ±14）＋bk_vdigit2（±30）配對，bk_vlatin 新增；舊值直接沿用。備份升 v30（PICOSETU），v28／v29 仍可讀；相容檔不變。
 - 主機測試過；實機未驗證。無名 run-262、小紙 run-138，只上內測；正式版維持 koko192／kopi115。下一號 koko195／kopi118。
+- 使用者「發布正式版」（2026-12-26 11:29）：無名 koko194（run-264，v2-koko194-stable.patch，只差 KOKO_OTA_CHANNEL_STABLE 1）、小紙 kopi117（run-138 pico-stable）上正式版；發布時實機驗證尚未回報。run-263 補丁是空的、編譯失敗，沒有發布。目前正式版 koko194／kopi117，跟內測同號。前一正式版 koko192／kopi115。
