@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko192",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko192.bin",
+  "version": "2.0.0-rc118-koko193",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko193.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-259/metalio47/kiikoread-metalio47-2.0.0-rc118-koko192.bin",
-  "sha256": "53b79d563001a8b325a1467dbf467c5850400f9c976659fc239d8af6033b52c7",
-  "size": 4699424,
+  "source_path": "run-261/metalio47/kiikoread-metalio47-2.0.0-rc118-koko193.bin",
+  "sha256": "0f708b81c01e89ff5ba86ec840effa958500b0f08d7546ac978c7007c24b4c15",
+  "size": 4701056,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko192 內測版\n殘影模式「最乾淨」可以開抗鋸齒了，照你自己的抗鋸齒設定。「黑白字」維持純黑白。（待實機確認）",
-  "nonce": "koko192-beta-20261225-a1"
+  "notes": "2.0 koko193 內測版\n文字設定：字型大小改「<< < > >>」，一次 10 或 1；下方卡片縮小，多露出內文。\n本機檢測：修正鎖屏掉電算錯（113%），舊累計歸零；過夜紀錄含深睡時間。（待實機確認）",
+  "nonce": "koko193-beta-20261226-a1"
 }

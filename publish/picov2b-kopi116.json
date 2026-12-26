@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi116",
+  "bin": "Pico-update_2.0.0-rc110-kopi116.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-137/pico/kiikoread-pico-2.0.0-rc110-kopi116.bin",
+  "sha256": "a6be27a456719246d15d0583e04d09d156049e85e112b022d0ca526676ff9bc9",
+  "size": 3630336,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi116 內測版\n文字設定：字型大小改「<< < > >>」，一次 10 或 1；下方卡片縮小，多露出內文。（待實機確認）",
+  "nonce": "kopi116-beta-20261226-a1"
+}
