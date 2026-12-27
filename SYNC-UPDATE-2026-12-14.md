@@ -693,3 +693,10 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 儲存：bk_vdigit（舊，夾到 ±14）＋bk_vdigit2（±30）配對，bk_vlatin 新增；舊值直接沿用。備份升 v30（PICOSETU），v28／v29 仍可讀；相容檔不變。
 - 主機測試過；實機未驗證。無名 run-262、小紙 run-138，只上內測；正式版維持 koko192／kopi115。下一號 koko195／kopi118。
 - 使用者「發布正式版」（2026-12-26 11:29）：無名 koko194（run-264，v2-koko194-stable.patch，只差 KOKO_OTA_CHANNEL_STABLE 1）、小紙 kopi117（run-138 pico-stable）上正式版；發布時實機驗證尚未回報。run-263 補丁是空的、編譯失敗，沒有發布。目前正式版 koko194／kopi117，跟內測同號。前一正式版 koko192／kopi115。
+
+## 無名 koko195（2026-12-27，Claude）：深睡關螢幕電（P05）試驗、過夜紀錄補電量
+- 實測基準（koko194）：無名鎖屏 22 時 59 分掉 4.0%（每天約 4.2%，平均約 3.5 mA）；小紙 62 時 37 分掉 1.8%。
+- 原廠睡眠會關 P05；koko45 為避開淺睡醒來的電源突波改成不關，koko137 起的深睡沿用。這版只在 esp_deep_sleep_start 前關 P05（metalio_deep_cut_display_rail），淺睡照舊。關掉後先確認共享喚醒線沒有跟著掉，掉了就恢復並停用。
+- 保險：NVS mt_slog/rail 0 閒置、1 已關電待確認、2 剛觸發、3 停用。開機原因不是深睡醒來／POWERON／SW／USB／JTAG 就停用，之後深睡維持供電。停用後沒有介面可重開，要清 rail 鍵。
+- app_sleep_log_t 後面加 soc_lock、soc_unlock、rail、spare；舊長度照讀。app_sleep_log_boot_tick 開機電量算好後收進紀錄。結束那行顯示「有關螢幕電」或「關螢幕電已自動停用」。
+- 主機測試過（正常、突波、電壓不足、喚醒線跟掉、I2C 失敗、舊紀錄）；實機未驗證。run-265，只上內測；正式版維持 koko194／kopi117，小紙沒有新版。下一號 koko196／kopi118。
