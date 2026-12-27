@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko195",
+  "version": "2.0.0-rc118-koko196",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko195.bin",
-  "sha256": "c93d8942294a6e1ffdd262c5b854761d8d6859d6b3798fe85b3ccc80ff8f5059",
-  "notes": "2.0 koko195 內測版\n深睡時關閉螢幕供電，試著減少鎖屏耗電；醒來若不穩會自動停用。\n過夜紀錄新增「電量 幾%→幾%」。（待實機確認）",
-  "size": 4705280
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko196.bin",
+  "sha256": "1457fcdcdcafecf2e725cf7e036ad552fe9059b215830f8f9a95f6fc374fbfd9",
+  "notes": "2.0 koko196 內測版\n拿掉 koko195 的深睡關螢幕供電，按一下解鎖恢復原本做法。\n開機途中因供電不穩重開時，照常使用記憶卡字體。\n過夜紀錄保留「電量 幾%→幾%」。（待實機確認）",
+  "size": 4704752
 }
