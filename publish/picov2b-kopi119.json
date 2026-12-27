@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi119",
+  "bin": "Pico-update_2.0.0-rc110-kopi119.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-140/pico/kiikoread-pico-2.0.0-rc110-kopi119.bin",
+  "sha256": "8ecdae2d72734bd05f3c0de4c9e6231162fef198a5d02b3cc614ffe26138f017",
+  "size": 3632240,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi119 內測版\n檔案頁：排序改下拉選單、搜尋改按鈕、刪除或改名後留在原頁。\n按更新時先對時再下載。本機檢測可看時鐘差幾秒。（待實機確認）",
+  "nonce": "kopi119-beta-20261227-a1"
+}
