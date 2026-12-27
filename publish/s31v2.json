@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko196",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko196.bin",
+  "version": "2.0.0-rc118-koko197",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko197.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-266/metalio47/kiikoread-metalio47-2.0.0-rc118-koko196.bin",
-  "sha256": "1457fcdcdcafecf2e725cf7e036ad552fe9059b215830f8f9a95f6fc374fbfd9",
-  "size": 4704752,
+  "source_path": "run-267/metalio47/kiikoread-metalio47-2.0.0-rc118-koko197.bin",
+  "sha256": "6d3ff016e4b3c8784708270ff8b77960e394cc62ec16b278a0394372661f7f06",
+  "size": 4703600,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko196 內測版\n拿掉 koko195 的深睡關螢幕供電，按一下解鎖恢復原本做法。\n開機途中因供電不穩重開時，照常使用記憶卡字體。\n過夜紀錄保留「電量 幾%→幾%」。（待實機確認）",
-  "nonce": "koko196-beta-20261227-a1"
+  "notes": "2.0 koko197 內測版\n點「檔案」直接看到儲存卡容量和記憶卡根目錄，不用再點一層。\n拿掉書籍、字體、桌布三格與「檔案」標題；搜尋、排序、選擇照舊。（待實機確認）",
+  "nonce": "koko197-beta-20261227-a1"
 }

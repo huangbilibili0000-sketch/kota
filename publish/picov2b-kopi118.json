@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi118",
+  "bin": "Pico-update_2.0.0-rc110-kopi118.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-139/pico/kiikoread-pico-2.0.0-rc110-kopi118.bin",
+  "sha256": "0c07d5f10cd4bc64ddff8901904ab48e2b41c20c415b29bed91ce58f60a5d74a",
+  "size": 3631344,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi118 內測版\n點「檔案」直接看到儲存卡容量和記憶卡根目錄，不用再點一層。\n拿掉書籍、字體、桌布三格與「檔案」標題；搜尋、排序、選擇照舊。（待實機確認）",
+  "nonce": "kopi118-beta-20261227-a1"
+}
