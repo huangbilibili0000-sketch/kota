@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi120",
+  "bin": "Pico-update_2.0.0-rc110-kopi120.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-141/pico/kiikoread-pico-2.0.0-rc110-kopi120.bin",
+  "sha256": "359de3c9133bb58c3f67e095ee44559c7efff36915cb74fccef684492f3adf07",
+  "size": 3632256,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi120 內測版\n底欄和閱讀頁上下欄改成白底，只留一條細線，減少鎖屏票根的影子。\n書架管理、檔案選取的工具列也改白。（待實機確認）",
+  "nonce": "kopi120-beta-20261227-a1"
+}
