@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi119",
+  "version": "2.0.0-rc110-kopi120",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi119.bin",
-  "sha256": "8ecdae2d72734bd05f3c0de4c9e6231162fef198a5d02b3cc614ffe26138f017",
-  "notes": "小紙 2.0 kopi119 內測版\n檔案頁：排序改下拉選單、搜尋改按鈕、刪除或改名後留在原頁。\n按更新時先對時再下載。本機檢測可看時鐘差幾秒。（待實機確認）",
-  "size": 3632240
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi120.bin",
+  "sha256": "359de3c9133bb58c3f67e095ee44559c7efff36915cb74fccef684492f3adf07",
+  "notes": "小紙 2.0 kopi120 內測版\n底欄和閱讀頁上下欄改成白底，只留一條細線，減少鎖屏票根的影子。\n書架管理、檔案選取的工具列也改白。（待實機確認）",
+  "size": 3632256
 }

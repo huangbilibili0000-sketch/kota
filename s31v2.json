@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko198",
+  "version": "2.0.0-rc118-koko199",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko198.bin",
-  "sha256": "9b0722c305eacd52584f49a8ee6b8988250cec3c8f93c26317a5f6ade24e44d2",
-  "notes": "2.0 koko198 內測版\n檔案頁：排序改下拉選單、搜尋改按鈕、刪除或改名後留在原頁。\n統一寫「記憶卡」。按更新時先對時再下載。（待實機確認）",
-  "size": 4703536
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko199.bin",
+  "sha256": "fed0e1a210bf296c2dbae005008c0c67a03cfd670fc271473fd1133e59bf947f",
+  "notes": "2.0 koko199 內測版\n底欄和閱讀頁上下欄改成白底，只留一條細線，減少鎖屏票根的影子。\n書架管理、檔案選取的工具列也改白。（待實機確認）",
+  "size": 4703552
 }
