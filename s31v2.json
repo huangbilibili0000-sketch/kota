@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko197",
+  "version": "2.0.0-rc118-koko198",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko197.bin",
-  "sha256": "6d3ff016e4b3c8784708270ff8b77960e394cc62ec16b278a0394372661f7f06",
-  "notes": "2.0 koko197 內測版\n點「檔案」直接看到儲存卡容量和記憶卡根目錄，不用再點一層。\n拿掉書籍、字體、桌布三格與「檔案」標題；搜尋、排序、選擇照舊。（待實機確認）",
-  "size": 4703600
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko198.bin",
+  "sha256": "9b0722c305eacd52584f49a8ee6b8988250cec3c8f93c26317a5f6ade24e44d2",
+  "notes": "2.0 koko198 內測版\n檔案頁：排序改下拉選單、搜尋改按鈕、刪除或改名後留在原頁。\n統一寫「記憶卡」。按更新時先對時再下載。（待實機確認）",
+  "size": 4703536
 }
