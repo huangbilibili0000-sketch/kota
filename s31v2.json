@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko194",
+  "version": "2.0.0-rc118-koko195",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko194.bin",
-  "sha256": "2dd82b514b2ebb28c916d94ac0712e95eadab66b0a45fc8cad226becf39987b0",
-  "notes": "2.0 koko194 內測版\n直排卡新增「數字及英文位置調整」，數字、英文分開調 ±30px；兩個選項不再寫說明。\n排版設定的數字位置搬過去，原本的值保留；字間距改整條。（待實機確認）",
-  "size": 4704272
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko195.bin",
+  "sha256": "c93d8942294a6e1ffdd262c5b854761d8d6859d6b3798fe85b3ccc80ff8f5059",
+  "notes": "2.0 koko195 內測版\n深睡時關閉螢幕供電，試著減少鎖屏耗電；醒來若不穩會自動停用。\n過夜紀錄新增「電量 幾%→幾%」。（待實機確認）",
+  "size": 4705280
 }
