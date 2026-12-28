@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi121",
+  "version": "2.0.0-rc110-kopi122",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi121.bin",
-  "sha256": "d9fd2574888b62888e0dd3e660c7b5c51155ef1e6acbbbf5d6a294e013783b31",
-  "notes": "小紙 2.0 kopi121 內測版\n閱讀頁選字型改成一排一個，一頁 7 個。\n下方加左右按鈕，頁數移到中間；上下滑動換頁保留。（待實機確認）",
-  "size": 3632416
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi122.bin",
+  "sha256": "8201d6e2617cede3b145c6a6226e374a425048f272d233aba857bf4069bdf3bc",
+  "notes": "小紙 2.0 kopi122 內測版\n字型清單換頁加快：名稱畫好存在記憶卡，第一次較慢，之後直接用。\n內建字型排第一個，ui-hanzi 不再列出（檔案請保留）。（待實機確認）",
+  "size": 3634880
 }
