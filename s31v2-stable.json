@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko194",
+  "version": "2.0.0-rc118-koko201",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko194-stable.bin",
-  "sha256": "f55f15009c7f44cfa2101c1766067c12da5631afc04347d1d978b5742300c058",
-  "notes": "2.0 koko194 正式版\n字型大小改「<< < > >>」，一次 10 或 1；直排新增數字及英文位置調整（±30px）；字間距改整條；修正本機檢測鎖屏掉電算錯，過夜紀錄含深睡時間。",
-  "size": 4704272
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko201-stable.bin",
+  "sha256": "5fc8f1843f3e00437a2442d84249043836867b397dc30783f305eb91612de105",
+  "notes": "2.0 koko201 正式版\n檔案頁直接看記憶卡，排序下拉、搜尋按鈕。\n底欄改白，減少殘影。字型清單一排一個、換頁加快，內建排第一。\n按更新時先對時再下載。",
+  "size": 4706384
 }
