@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi121",
+  "bin": "Pico-update_2.0.0-rc110-kopi121.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-142/pico/kiikoread-pico-2.0.0-rc110-kopi121.bin",
+  "sha256": "d9fd2574888b62888e0dd3e660c7b5c51155ef1e6acbbbf5d6a294e013783b31",
+  "size": 3632416,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi121 內測版\n閱讀頁選字型改成一排一個，一頁 7 個。\n下方加左右按鈕，頁數移到中間；上下滑動換頁保留。（待實機確認）",
+  "nonce": "kopi121-beta-20261228-a1"
+}
