@@ -51988,7 +51988,7 @@ index 2efb84f..31a8470 100644
  
  #include "metalio_cover_cache.h"
 diff --git a/main/book/book_cover_auto.c b/main/book/book_cover_auto.c
-index ab94f50..3f55153 100644
+index ab94f50..999146b 100644
 --- a/main/book/book_cover_auto.c
 +++ b/main/book/book_cover_auto.c
 @@ -2,8 +2,8 @@
@@ -52207,6 +52207,15 @@ index ab94f50..3f55153 100644
      return true;
  }
  
+@@ -179,7 +240,7 @@ bool book_auto_cover_render(const char *title, const char *author,
+     uint8_t *scratch = heap_caps_malloc(bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+     if (!scratch) return false;
+     memset(scratch, 0xff, bytes);
+-    cover_draw_t cover = {{scratch, width, height, stride}, title, author, true};
++    cover_draw_t cover = {.canvas = {scratch, width, height, stride}, .title = title, .author = author, .imported = true};
+     const char *path = cover_font_path();
+     bool drawn = false;
+     if (!ttf_font_path_is_builtin(path) && pico_boot_asset_allowed(path) &&
 @@ -191,17 +252,30 @@ bool book_auto_cover_render(const char *title, const char *author,
              draw_cover_text(&cover);
      }
