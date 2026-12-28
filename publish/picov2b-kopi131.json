@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi131",
+  "bin": "Pico-update_2.0.0-rc110-kopi131.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-157/pico/kiikoread-pico-2.0.0-rc110-kopi131.bin",
+  "sha256": "9669d641d9c6f4b4fa426326b079e525e56b03001ebe5dd4ff3d207a78bd0040",
+  "size": 3681008,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi131 內測版\n書架大圖示：先出小圖再換清楚的，離開再進來不用重讀，書封加淡陰影。\n更會找封面，讀不到會自動再試。\n書封設定可用自己的圖片（建議直式 600×800）。（待實機確認）",
+  "nonce": "kopi131-beta-20261228-a1"
+}

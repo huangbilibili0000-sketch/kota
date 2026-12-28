@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko209",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko209.bin",
+  "version": "2.0.0-rc118-koko210",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko210.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-284/metalio47/kiikoread-metalio47-2.0.0-rc118-koko209.bin",
-  "sha256": "8fdb555bd09f6db7833aff8e32626c86b887b1d488ad9f09b74e045bbbcbe587",
-  "size": 4739232,
+  "source_path": "run-287/metalio47/kiikoread-metalio47-2.0.0-rc118-koko210.bin",
+  "sha256": "cba0da3ffdd05e64654e24c597ac9601cd2bf9b8e95af5868690eec537da8c22",
+  "size": 4749504,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko209 內測版\n書封大圖示：修正有封面卻不顯示，切換和翻頁更順。\n切換圖例改成線條。\n下拉頁最右邊新增鎖屏按鈕。（待實機確認）",
-  "nonce": "koko209-beta-20261228-a1"
+  "notes": "2.0 koko210 內測版\n書架大圖示：先出小圖再換清楚的，離開再進來不用重讀，書封加淡陰影。\n更會找封面，讀不到會自動再試。\n書封設定可用自己的圖片（建議直式 600×800）。（待實機確認）",
+  "nonce": "koko210-beta-20261228-a1"
 }
