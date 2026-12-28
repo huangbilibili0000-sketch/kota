@@ -1,0 +1,52 @@
+{
+  "name": "kiikoread 墨水屏",
+  "version": "2.0.0-rc110-kopi128",
+  "board": "pico",
+  "experimental_pie_pixels": false,
+  "experimental_text_ripple": false,
+  "experimental_rc110_ripple": false,
+  "experimental_reader_panel37": false,
+  "experimental_shelf37": false,
+  "experimental_fast_reader_panels": false,
+  "experimental_du14": false,
+  "experimental_settings_short_motion": false,
+  "experimental_trimmed_waveform": false,
+  "experimental_main_clean": false,
+  "experimental_network_probe": false,
+  "local_transfer_start_test": false,
+  "experimental_early_power_key": false,
+  "requires_bootloader_update": false,
+  "project": "Read_Pico",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 0,
+          "size": 20128,
+          "sha256": "2be7eacf4db990a205895a6783009f0856749304b7d2e7fcd884d8728fe65e7a"
+        },
+        {
+          "path": "partitions.bin",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "edba9d92e5fc51c706c12f4b4a5d5d23728ba8fb0fbc00be654f1eccef404bda"
+        },
+        {
+          "path": "firmware.bin",
+          "offset": 65536,
+          "size": 3670016,
+          "sha256": "7702726c34ddee900e54d299aa038b6e033ec07ddc36e42d1e27fc258f91d8fb"
+        },
+        {
+          "path": "ota_data_initial.bin",
+          "offset": 13697024,
+          "size": 8192,
+          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+        }
+      ]
+    }
+  ]
+}
