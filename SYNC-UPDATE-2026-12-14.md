@@ -814,3 +814,6 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 書架大圖示陰影 6→10 px、五層。挑圖頁／桌布頁自動換行。
 - 更新與恢復新增「聲明」頁，系統升級頁加「修改自 kiiko，非官方，請勿商用」。
 - README 加聲明，補上原作者授權檔（LICENSE、licenses/、THIRD_PARTY_NOTICES.md）。
+
+## 正式版 koko211 / kopi132（2026-12-28）
+- 無名 run-289（KOKO_OTA_CHANNEL_STABLE 1），小紙 run-158 pico-stable。更新說明末行含聲明。

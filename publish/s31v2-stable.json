@@ -1,17 +1,17 @@
 {
   "manifest": "s31v2-stable.json",
-  "version": "2.0.0-rc118-koko201",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko201-stable.bin",
+  "version": "2.0.0-rc118-koko211",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko211-stable.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-272/metalio47/kiikoread-metalio47-2.0.0-rc118-koko201.bin",
-  "sha256": "5fc8f1843f3e00437a2442d84249043836867b397dc30783f305eb91612de105",
-  "size": 4706384,
+  "source_path": "run-289/metalio47/kiikoread-metalio47-2.0.0-rc118-koko211.bin",
+  "sha256": "20cdfbf3bd56b722bde9a31ed7413494dc78bae4652384959e2c191fe8da2cc1",
+  "size": 4751136,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko201 正式版\n檔案頁直接看記憶卡，排序下拉、搜尋按鈕。\n底欄改白，減少殘影。字型清單一排一個、換頁加快，內建排第一。\n按更新時先對時再下載。",
+  "notes": "2.0 koko211 正式版\n書架可切換大圖示，沒封面的書可選圖案、書名或自己的圖。\n註解改小字，點了跳出卡片。直排的英文、數字、標點更整齊。\n修改自 kiiko，非官方，請勿商用。",
   "stable_approved": true,
-  "nonce": "koko201-stable-20261228-a1"
+  "nonce": "koko211-stable-20261228-a1"
 }
