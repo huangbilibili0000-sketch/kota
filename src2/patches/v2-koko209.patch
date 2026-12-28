@@ -50897,7 +50897,7 @@ index 228862c..200af4f 100644
 +/// 不存就開熱點，對方拉到的是舊頁）。/ Flush current reader progress before hotspot/sync.
 +void app_book_flush_progress(void);
 diff --git a/main/app/app_loop.c b/main/app/app_loop.c
-index c544030..b572dad 100644
+index c544030..a0bd60a 100644
 --- a/main/app/app_loop.c
 +++ b/main/app/app_loop.c
 @@ -64,6 +64,9 @@
@@ -50954,6 +50954,31 @@ index c544030..b572dad 100644
  // 锁屏占用整屏后旧主页面底栏不再是物理基准；解锁第一帧必须完整绘制。
  // A lock screen replaces the old navigation baseline; the first unlocked frame must render complete navigation.
  static void main_lock_boundary(void) {
+@@ -188,11 +218,11 @@ static void quick_present(app_ctx_t *ctx, const app_desc_t *current, bool full)
+     if(full&&s_quick.open){
+         // 复用合成帧，只还原按压键；不重排底页或重算玻璃。/ Reuse the composed frame, restoring pressed keys without re-rendering or reblurring.
+ #if KIIKO_BOARD_METALIO47
+-        static const unsigned bits[]={1u,2u,0u,8u};
++        static const unsigned bits[]={1u,2u,0u,8u,0u};
+ #else
+         static const unsigned bits[]={1u,2u,0u,0u};
+ #endif
+-        for(int i=0;i<4;++i){
++        for(int i=0;i<UI_QUICK_KEYS;++i){
+             bool active=(status&bits[i])!=0,was_active=(s_quick_status&bits[i])!=0;
+             if(i==s_quick_pressed||active!=was_active){
+                 EpdRect dirty;(void)ui_quick_menu_draw_button(ctx->fb,i,active,false,&dirty);
+@@ -290,8 +320,8 @@ static void quick_buttons_present(app_ctx_t *ctx,const app_desc_t *current) {
+ #if KIIKO_BOARD_METALIO47
+     unsigned status=quick_status(),changed=(status^s_quick_status)&11u;
+     int pressed=ui_quick_menu_pressed(&s_quick);EpdRect dirty={0};
+-    static const unsigned bits[]={1u,2u,0u,8u};
+-    for(unsigned i=0;i<4;++i)if((changed&bits[i])||((pressed==(int)i)!=(s_quick_pressed==(int)i))) {
++    static const unsigned bits[]={1u,2u,0u,8u,0u};
++    for(unsigned i=0;i<UI_QUICK_KEYS;++i)if((changed&bits[i])||((pressed==(int)i)!=(s_quick_pressed==(int)i))) {
+         EpdRect r;if(ui_quick_menu_draw_button(ctx->fb,i,(status&bits[i])!=0,pressed==(int)i,&r))dirty=quick_join(dirty,r);
+ #else
+     unsigned status=quick_status();
 @@ -321,7 +351,7 @@ static void quick_buttons_present(app_ctx_t *ctx,const app_desc_t *current) {
          s_quick_slider_level[i]=level;
          if(value==s_quick_slider_drawn[i])continue;
@@ -51244,7 +51269,15 @@ index c544030..b572dad 100644
              vTaskDelay(pdMS_TO_TICKS(LOOP_TICK_MS));
              continue;
          }
-@@ -1358,6 +1504,25 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1346,6 +1492,7 @@ void app_loop_run(const app_loop_config_t* config) {
+                     else {ble_pt_cancel_recent();ble_pt_sync(false);}
+                 } else if (action == UI_QUICK_FULL) quick_dismiss(&ctx, current, true);
+ #if KIIKO_BOARD_METALIO47
++                else if(action==UI_QUICK_LOCK) quick_lock_requested=true; // 同短按電源鍵鎖屏 / same as a short power press
+                 else if(action==UI_QUICK_FRONTLIGHT) {
+                     metalio_frontlight_toggle();
+                 } else if(action==UI_QUICK_BRIGHTNESS || action==UI_QUICK_WARMTH) {
+@@ -1358,6 +1505,25 @@ void app_loop_run(const app_loop_config_t* config) {
                      s_quick_slider_dirty|=warm?2u:1u;
                  } else if(action==UI_QUICK_LIGHT_COMMIT) {
                      metalio_frontlight_commit();
@@ -51264,13 +51297,13 @@ index c544030..b572dad 100644
 +                    metalio_frontlight_preview_position(warm?metalio_frontlight_position(false):value,
 +                                                        warm?value:metalio_frontlight_position(true));
 +                    metalio_frontlight_commit();
-+                    s_quick.hit=warm?5:4;
++                    s_quick.hit=warm?11:10;
 +                    s_quick.slider_position=(int)npos;
 +                    s_quick_slider_dirty|=warm?2u:1u;
                  }
  #else
                  else if (action == UI_QUICK_LOCK) quick_lock_requested = true;
-@@ -1399,13 +1564,9 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1399,13 +1565,9 @@ void app_loop_run(const app_loop_config_t* config) {
                      if (menu_open) present_menu(&ctx, current, menu_leaf, &feedback);
                      else app_present(&ctx, current, APP_REDRAW_PAGE);
                  } else if (action == UI_POWER_ACTION_SHUTDOWN) {
@@ -51286,7 +51319,7 @@ index c544030..b572dad 100644
                      if (!staged_shutdown) {
                          power_dialog_open = false;
                          ui_power_dialog_end();
-@@ -1421,7 +1582,11 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1421,7 +1583,11 @@ void app_loop_run(const app_loop_config_t* config) {
                          enter_lock_and_sleep(ctx.hl, &s_lock_ignore_until_ms, ctx.acc, ctx.tp,
                                               current == &app_book && app_book_reader_body_visible());
                          (void)ble_pt_take_standby();
@@ -51298,7 +51331,7 @@ index c544030..b572dad 100644
                          ctx.now_ms = esp_timer_get_time() / 1000;
                          last_input_ms = ctx.now_ms;
                          poll_media(&ctx, current, &media_mounted, &media_invalidated);
-@@ -1480,6 +1645,7 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1480,6 +1646,7 @@ void app_loop_run(const app_loop_config_t* config) {
                  s_nav_contact_down=true;
  #if KIIKO_BOARD_METALIO47
                  (void)metalio_haptic_click();
@@ -51306,7 +51339,7 @@ index c544030..b572dad 100644
                  if(tab!=app_index_of(current)||!main_page_ready(&ctx,current)||ctx.request_app)ui_nav_request(&ctx,tab);
  #else
                  if(tab!=app_index_of(current)||!main_page_ready(&ctx,current)||ctx.request_app)ui_nav_request(&ctx,tab);
-@@ -1489,6 +1655,7 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1489,6 +1656,7 @@ void app_loop_run(const app_loop_config_t* config) {
                      click_present(&ctx,current,click_area);
              }
          }
@@ -51314,7 +51347,7 @@ index c544030..b572dad 100644
          if (err == ESP_OK && pressed && touch.count == 1 && !nav_press_owned && !power_input_owned &&
              !quick_input_owned && !menu_open && !usb_storage_active() &&
              ui_click_feedback_press(ctx.fb, touch.x, touch.y, &click_area))
-@@ -1627,7 +1794,11 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1627,7 +1795,11 @@ void app_loop_run(const app_loop_config_t* config) {
                          main_lock_boundary();
                          enter_lock_and_sleep(ctx.hl, &s_lock_ignore_until_ms, ctx.acc, ctx.tp, true);
                          (void)ble_pt_take_standby();
@@ -51326,7 +51359,7 @@ index c544030..b572dad 100644
                          ctx.now_ms = esp_timer_get_time() / 1000;
                          last_input_ms = ctx.now_ms;
                          const bool media_redraw = poll_media(&ctx, current, &media_mounted, &media_invalidated);
-@@ -1677,7 +1848,11 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1677,7 +1849,11 @@ void app_loop_run(const app_loop_config_t* config) {
                          enter_lock_and_sleep(ctx.hl, &s_lock_ignore_until_ms, ctx.acc, ctx.tp,
                                               !menu_open && current == &app_book && app_book_reader_body_visible());
                          (void)ble_pt_take_standby();
@@ -51338,7 +51371,7 @@ index c544030..b572dad 100644
                          ctx.now_ms = esp_timer_get_time() / 1000;
                          last_input_ms = ctx.now_ms;
                          const bool media_redraw = poll_media(&ctx, current, &media_mounted, &media_invalidated);
-@@ -1700,6 +1875,40 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1700,6 +1876,40 @@ void app_loop_run(const app_loop_config_t* config) {
              }
          }
  
@@ -51379,7 +51412,7 @@ index c544030..b572dad 100644
          // 设置里存的字体在 SD 卡上，开机时卡可能还没挂好，这里定期重试。
          // The saved font lives on the card; retry until the mount is ready.
          // The saved font lives on the card; retry until the mount is ready.
-@@ -1852,7 +2061,11 @@ void app_loop_run(const app_loop_config_t* config) {
+@@ -1852,7 +2062,11 @@ void app_loop_run(const app_loop_config_t* config) {
              enter_lock_and_sleep(ctx.hl, &s_lock_ignore_until_ms, ctx.acc, ctx.tp,
                                   !menu_open && current == &app_book && app_book_reader_body_visible());
              (void)ble_pt_take_standby();
@@ -86730,9 +86763,27 @@ index d38538b..20b7847 100644
 +    ui_text(fb, cx, 922, 26, "长按电源键开机", EPD_DRAW_ALIGN_CENTER, false);
  }
 diff --git a/main/ui/ui_quick_menu.c b/main/ui/ui_quick_menu.c
-index 6f08060..e2b095b 100644
+index 6f08060..28a9f91 100644
 --- a/main/ui/ui_quick_menu.c
 +++ b/main/ui/ui_quick_menu.c
+@@ -19,7 +19,7 @@
+ enum { KEY_SIDE=2*UI_QUICK_RADIUS, KEY_BYTES=KEY_SIDE*KEY_SIDE/2, TOP_BYTES=UI_LOCK_WIDTH*UI_QUICK_HEIGHT/2 };
+ static uint8_t *s_underlay,*s_key_pixels,*s_frame;
+ static int s_rotation;
+-static const ui_icon_t icons[]={UI_ICON_WIFI,UI_ICON_BLUETOOTH,UI_ICON_REFRESH_CW,UI_ICON_LIGHTBULB};
++static const ui_icon_t icons[]={UI_ICON_WIFI,UI_ICON_BLUETOOTH,UI_ICON_REFRESH_CW,UI_ICON_LIGHTBULB,UI_ICON_LOCK};
+ static EpdRect key_rect(unsigned i) { return (EpdRect){UI_QUICK_CENTER_X(i)-UI_QUICK_RADIUS,UI_QUICK_CENTER_Y(i)-UI_QUICK_RADIUS,KEY_SIDE,KEY_SIDE}; }
+ EpdRect ui_quick_button_rect(unsigned i) { return key_rect(i); }
+ void ui_quick_menu_end(void) { heap_caps_free(s_underlay);heap_caps_free(s_key_pixels);s_underlay=s_key_pixels=s_frame=NULL; }
+@@ -76,7 +76,7 @@ static void solid_key(uint8_t *fb,unsigned i) {
+     epd_draw_circle(UI_QUICK_CENTER_X(i),UI_QUICK_CENTER_Y(i),UI_QUICK_RADIUS-1,0x60,fb);
+ }
+ bool ui_quick_menu_draw_button(uint8_t *fb,unsigned i,bool enabled,bool pressed,EpdRect *dirty) {
+-    if(!fb||!dirty||i>=4)return false;
++    if(!fb||!dirty||i>=UI_QUICK_KEYS)return false;
+     EpdRect r=key_rect(i);int cx=UI_QUICK_CENTER_X(i),cy=UI_QUICK_CENTER_Y(i),rad=UI_QUICK_RADIUS;
+     if(s_key_pixels&&s_frame==fb&&s_rotation==epd_get_rotation())restore_tile(fb,r,s_key_pixels+i*KEY_BYTES);else solid_key(fb,i);
+     // 与Pico相同：启用只改变状态点，保留原玻璃底图和黑色图标。
 @@ -111,8 +111,7 @@ bool ui_quick_menu_draw_button(uint8_t *fb,int button,bool active,bool pressed,E
  #if KIIKO_BOARD_METALIO47
  void ui_quick_menu_draw_status(uint8_t *fb) { ui_fill_rect_fast((EpdRect){0,0,UI_LOCK_WIDTH,76},UI_GRAY_WHITE,fb);ui_nav_status(fb); }
@@ -86822,9 +86873,26 @@ index 6f08060..e2b095b 100644
  #if KIIKO_BOARD_METALIO47
  #else
  bool ui_quick_menu_restore(uint8_t *fb) {
-@@ -238,6 +225,14 @@ void ui_quick_menu_draw(uint8_t *fb,bool wifi,bool bluetooth,bool soften_text) {
-     if(s_key_pixels)for(unsigned i=0;i<4;++i)save_tile(fb,key_rect(i),s_key_pixels+i*KEY_BYTES);
-     for(unsigned i=0;i<4;++i){EpdRect dirty;ui_quick_menu_draw_button(fb,i,(i==0&&wifi)||(i==1&&bluetooth)||(i==3&&frontlight),false,&dirty);}
+@@ -210,7 +197,7 @@ void ui_quick_menu_draw(uint8_t *fb,bool wifi,bool bluetooth,bool soften_text) {
+     (void)soften_text;
+     EpdRect panel={18,88,UI_LOCK_WIDTH-36,280};
+     if(!s_underlay||!ui_glass_panel_frost(fb,panel,48,45,160,true)) { ui_fill_round_rect(fb,panel,48,0xe0);ui_draw_control_frame(fb,panel,48,0x60); }
+-    for(unsigned i=0;i<4;++i){if(s_underlay)restore_circle(fb,i);if(!s_underlay||!ui_glass_panel_frost(fb,key_rect(i),UI_QUICK_RADIUS,58,160,true))solid_key(fb,i);}
++    for(unsigned i=0;i<UI_QUICK_KEYS;++i){if(s_underlay)restore_circle(fb,i);if(!s_underlay||!ui_glass_panel_frost(fb,key_rect(i),UI_QUICK_RADIUS,58,160,true))solid_key(fb,i);}
+     // Allocate key snapshots after every glass workspace has been released.
+ #else
+     if(!fb||epd_rotated_display_width()<UI_LOCK_WIDTH||epd_rotated_display_height()<UI_QUICK_HEIGHT)return;
+@@ -233,11 +220,19 @@ void ui_quick_menu_draw(uint8_t *fb,bool wifi,bool bluetooth,bool soften_text) {
+     // 玻璃工作区已释放，再保存四圆键，峰值不叠加；不包含可变化的状态点和按压环。
+     // Release glass workspaces before saving four keys, excluding mutable badges and press rings from the baseline.
+ #endif
+-    s_key_pixels=heap_caps_malloc(4*KEY_BYTES,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
++    s_key_pixels=heap_caps_malloc(UI_QUICK_KEYS*KEY_BYTES,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+ #if KIIKO_BOARD_METALIO47
+-    if(s_key_pixels)for(unsigned i=0;i<4;++i)save_tile(fb,key_rect(i),s_key_pixels+i*KEY_BYTES);
+-    for(unsigned i=0;i<4;++i){EpdRect dirty;ui_quick_menu_draw_button(fb,i,(i==0&&wifi)||(i==1&&bluetooth)||(i==3&&frontlight),false,&dirty);}
++    if(s_key_pixels)for(unsigned i=0;i<UI_QUICK_KEYS;++i)save_tile(fb,key_rect(i),s_key_pixels+i*KEY_BYTES);
++    for(unsigned i=0;i<UI_QUICK_KEYS;++i){EpdRect dirty;ui_quick_menu_draw_button(fb,i,(i==0&&wifi)||(i==1&&bluetooth)||(i==3&&frontlight),false,&dirty);}
      ui_quick_menu_draw_slider(fb,false,ui_quick_brightness_position(brightness));ui_quick_menu_draw_slider(fb,true,warmth);
 +    // koko98：兩條橫條左右各一顆「－」「＋」圓鈕（橫條只顯示，不能觸控）。
 +    for(int w=0;w<2;++w)for(int plus=0;plus<2;++plus){
@@ -86838,20 +86906,23 @@ index 6f08060..e2b095b 100644
  #else
      if(s_key_pixels){
 diff --git a/main/ui/ui_quick_menu.h b/main/ui/ui_quick_menu.h
-index 5568bbd..5d1f4f5 100644
+index 5568bbd..1bf96ca 100644
 --- a/main/ui/ui_quick_menu.h
 +++ b/main/ui/ui_quick_menu.h
-@@ -13,16 +13,23 @@
+@@ -13,19 +13,29 @@
  #define UI_QUICK_SWIPE_PX 72
  #if KIIKO_BOARD_METALIO47
  #define UI_QUICK_HEIGHT 384
 -#define UI_QUICK_CENTER_X(i) (100 + ((i) % 2) * 144)
 -#define UI_QUICK_CENTER_Y(i) (152 + ((i) / 2) * 132)
 +// 照 koko102：四个圆键排成一列，下面两条横向滑块。/ As koko102: four keys in one row above two horizontal sliders.
-+#define UI_QUICK_CENTER_X(i) (150 + (i) * 128)
++// koko209：最右邊加鎖屏，五顆等距。/ Five evenly spaced keys, lock at the far right.
++#define UI_QUICK_KEYS 5
++#define UI_QUICK_CENTER_X(i) (114 + (i) * 114)
 +#define UI_QUICK_CENTER_Y(i) 152
  #define UI_QUICK_RADIUS 48
- #define UI_QUICK_HIT_RADIUS 58
+-#define UI_QUICK_HIT_RADIUS 58
++#define UI_QUICK_HIT_RADIUS 57
  #define UI_QUICK_FILL_DARK 0x44
 -#define UI_QUICK_SLIDER_X(warmth) ((warmth) ? 514 : 368)
 -#define UI_QUICK_SLIDER_WIDTH 116
@@ -86872,9 +86943,16 @@ index 5568bbd..5d1f4f5 100644
  #include "ui_quick_brightness.h"
  #else
  #define UI_QUICK_HEIGHT 264
-@@ -36,6 +43,8 @@ typedef enum {
++#define UI_QUICK_KEYS 4
+ #define UI_QUICK_CIRCLE_Y 156
+ #define UI_QUICK_RADIUS 54
+ #define UI_QUICK_HIT_RADIUS 66
+@@ -34,8 +44,10 @@
+ typedef enum {
+     UI_QUICK_NONE, UI_QUICK_OPEN, UI_QUICK_CLOSE,
  #if KIIKO_BOARD_METALIO47
-     UI_QUICK_WIFI, UI_QUICK_BLUETOOTH, UI_QUICK_FULL, UI_QUICK_FRONTLIGHT,
+-    UI_QUICK_WIFI, UI_QUICK_BLUETOOTH, UI_QUICK_FULL, UI_QUICK_FRONTLIGHT,
++    UI_QUICK_WIFI, UI_QUICK_BLUETOOTH, UI_QUICK_FULL, UI_QUICK_FRONTLIGHT, UI_QUICK_LOCK,
      UI_QUICK_BRIGHTNESS, UI_QUICK_WARMTH, UI_QUICK_LIGHT_COMMIT,
 +    // koko98：亮度/色溫改左「－」右「＋」按鈕，每次 10%（0–100 共 11 檔），橫條不再觸控。
 +    UI_QUICK_BRIGHT_DOWN, UI_QUICK_BRIGHT_UP, UI_QUICK_WARM_DOWN, UI_QUICK_WARM_UP,
@@ -86882,10 +86960,10 @@ index 5568bbd..5d1f4f5 100644
      UI_QUICK_WIFI, UI_QUICK_BLUETOOTH, UI_QUICK_FULL, UI_QUICK_LOCK,
  #endif
 diff --git a/main/ui/ui_quick_menu_input.c b/main/ui/ui_quick_menu_input.c
-index 4994ea4..43bc1d8 100644
+index 4994ea4..d863d42 100644
 --- a/main/ui/ui_quick_menu_input.c
 +++ b/main/ui/ui_quick_menu_input.c
-@@ -39,14 +39,6 @@ static void dismiss(ui_quick_menu_t *menu, ui_quick_action_t *action) {
+@@ -39,15 +39,7 @@ static void dismiss(ui_quick_menu_t *menu, ui_quick_action_t *action) {
  }
  
  static int hit_test(int x, int y) {
@@ -86897,9 +86975,11 @@ index 4994ea4..43bc1d8 100644
 -    }
 -#else
 -#endif
-     for (int i = 0; i < 4; ++i) {
+-    for (int i = 0; i < 4; ++i) {
++    for (int i = 0; i < UI_QUICK_KEYS; ++i) {
  #if KIIKO_BOARD_METALIO47
          const int dx = x - UI_QUICK_CENTER_X(i), dy = y - UI_QUICK_CENTER_Y(i);
+ #else
 @@ -55,13 +47,26 @@ static int hit_test(int x, int y) {
  #endif
          if (dx * dx + dy * dy <= UI_QUICK_HIT_RADIUS * UI_QUICK_HIT_RADIUS) return i;
@@ -86931,23 +87011,27 @@ index 4994ea4..43bc1d8 100644
  #else
  #endif
  }
-@@ -97,8 +102,8 @@ bool ui_quick_menu_feed(ui_quick_menu_t *menu, const app_ctx_t *ctx, bool allowe
+@@ -97,10 +102,10 @@ bool ui_quick_menu_feed(ui_quick_menu_t *menu, const app_ctx_t *ctx, bool allowe
          menu->started_ms = ctx->now_ms;
          menu->hit = hit_test(x, y);
  #if KIIKO_BOARD_METALIO47
 -        if(menu->open && menu->hit>=4) {
 -            menu->slider_position=slider_position(y);
-+        if(menu->open && (menu->hit==4 || menu->hit==5)) {  // koko98：已無 4/5，保留舊路徑不觸發
+-            menu->slider_value=((menu->hit==4?ui_quick_brightness_value(menu->slider_position):(unsigned)menu->slider_position)*100+UI_QUICK_SLIDER_RANGE/2)/UI_QUICK_SLIDER_RANGE;
+-            *action=menu->hit==4?UI_QUICK_BRIGHTNESS:UI_QUICK_WARMTH;
++        if(menu->open && (menu->hit==10 || menu->hit==11)) {  // koko98：已無滑塊觸控（原 4/5，現改 10/11），保留舊路徑不觸發
 +            menu->slider_position=slider_position(x);
-             menu->slider_value=((menu->hit==4?ui_quick_brightness_value(menu->slider_position):(unsigned)menu->slider_position)*100+UI_QUICK_SLIDER_RANGE/2)/UI_QUICK_SLIDER_RANGE;
-             *action=menu->hit==4?UI_QUICK_BRIGHTNESS:UI_QUICK_WARMTH;
++            menu->slider_value=((menu->hit==10?ui_quick_brightness_value(menu->slider_position):(unsigned)menu->slider_position)*100+UI_QUICK_SLIDER_RANGE/2)/UI_QUICK_SLIDER_RANGE;
++            *action=menu->hit==10?UI_QUICK_BRIGHTNESS:UI_QUICK_WARMTH;
              return true;
-@@ -110,12 +115,12 @@ bool ui_quick_menu_feed(ui_quick_menu_t *menu, const app_ctx_t *ctx, bool allowe
+         }
+ #else
+@@ -110,16 +115,16 @@ bool ui_quick_menu_feed(ui_quick_menu_t *menu, const app_ctx_t *ctx, bool allowe
  #if KIIKO_BOARD_METALIO47
      // 滑块一旦捕获，整段拖动归它所有，越界或上滑不能切页。
      // Captured sliders own the complete drag, including movement outside the track.
 -    if(menu->open && menu->hit>=4) {
-+    if(menu->open && (menu->hit==4 || menu->hit==5)) {
++    if(menu->open && (menu->hit==10 || menu->hit==11)) {
          if(ctx->released) {
              menu->tracking=false;
              *action=UI_QUICK_LIGHT_COMMIT;
@@ -86956,15 +87040,30 @@ index 4994ea4..43bc1d8 100644
 +            int position=slider_position(x);
              if(position!=menu->slider_position) {
                  menu->slider_position=position;
-                 menu->slider_value=((menu->hit==4?ui_quick_brightness_value(position):(unsigned)position)*100+UI_QUICK_SLIDER_RANGE/2)/UI_QUICK_SLIDER_RANGE;
+-                menu->slider_value=((menu->hit==4?ui_quick_brightness_value(position):(unsigned)position)*100+UI_QUICK_SLIDER_RANGE/2)/UI_QUICK_SLIDER_RANGE;
+-                *action=menu->hit==4?UI_QUICK_BRIGHTNESS:UI_QUICK_WARMTH;
++                menu->slider_value=((menu->hit==10?ui_quick_brightness_value(position):(unsigned)position)*100+UI_QUICK_SLIDER_RANGE/2)/UI_QUICK_SLIDER_RANGE;
++                *action=menu->hit==10?UI_QUICK_BRIGHTNESS:UI_QUICK_WARMTH;
+             }
+         }
+         return true;
 @@ -147,6 +152,8 @@ bool ui_quick_menu_feed(ui_quick_menu_t *menu, const app_ctx_t *ctx, bool allowe
                  static const ui_quick_action_t actions[] = {
  #if KIIKO_BOARD_METALIO47
                      UI_QUICK_WIFI, UI_QUICK_BLUETOOTH, UI_QUICK_FULL, UI_QUICK_FRONTLIGHT,
-+                    UI_QUICK_NONE, UI_QUICK_NONE,
++                    UI_QUICK_LOCK, UI_QUICK_NONE,
 +                    UI_QUICK_BRIGHT_DOWN, UI_QUICK_BRIGHT_UP, UI_QUICK_WARM_DOWN, UI_QUICK_WARM_UP,
  #else
                      UI_QUICK_WIFI, UI_QUICK_BLUETOOTH, UI_QUICK_FULL, UI_QUICK_LOCK,
+ #endif
+@@ -164,7 +171,7 @@ bool ui_quick_menu_feed(ui_quick_menu_t *menu, const app_ctx_t *ctx, bool allowe
+ 
+ // Only a stationary held circle can show press feedback; sliders own their entire drag.
+ int ui_quick_menu_pressed(const ui_quick_menu_t *menu) {
+-    return menu&&menu->open&&menu->tracking&&!menu->swallow&&!menu->moved&&menu->hit>=0&&menu->hit<4 ? menu->hit : -1;
++    return menu&&menu->open&&menu->tracking&&!menu->swallow&&!menu->moved&&menu->hit>=0&&menu->hit<UI_QUICK_KEYS ? menu->hit : -1;
+ }
+ #else
  #endif
 diff --git a/main/ui/ui_reader_layout.h b/main/ui/ui_reader_layout.h
 index c2f22b1..a836790 100644
