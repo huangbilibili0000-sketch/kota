@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko206",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko206.bin",
+  "version": "2.0.0-rc118-koko207",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko207.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-280/metalio47/kiikoread-metalio47-2.0.0-rc118-koko206.bin",
-  "sha256": "904a50d865d1f32899654601383da7dea7f6ca8b858aba960a97b2666391f89e",
-  "size": 4719088,
+  "source_path": "run-281/metalio47/kiikoread-metalio47-2.0.0-rc118-koko207.bin",
+  "sha256": "931db12f6783ea2bf37631ca346421f7b5d371082149abe6914469f590589a5d",
+  "size": 4736800,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko206 內測版\n沒有封面的書：書架改成狐狸圖。\n首頁、鎖屏票根改成白底書名，書名最多十個字。\n有封面的書不變。（待實機確認）",
-  "nonce": "koko206-beta-20261228-a1"
+  "notes": "2.0 koko207 內測版\n個性化功能新增「書封設定」：沒有封面的書可選書名文字或 Logo 圖案，預設圖案。\n首頁、書架、鎖屏票根一起換。（待實機確認）",
+  "nonce": "koko207-beta-20261228-a1"
 }
