@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi123",
+  "bin": "Pico-update_2.0.0-rc110-kopi123.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-145/pico/kiikoread-pico-2.0.0-rc110-kopi123.bin",
+  "sha256": "b3ed7661467acaf585e791ff37782bc9afe0437c5f4d23ea7b0f4f1a2259ba17",
+  "size": 3637008,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi123 內測版\n時鐘自動校正：對時兩次、隔 6 小時以上後開始。\n剛充電不會太早跳 100%。\n鎖屏掉電改看電壓算，累積 6 小時後顯示。（待實機確認）",
+  "nonce": "kopi123-beta-20261228-a1"
+}
