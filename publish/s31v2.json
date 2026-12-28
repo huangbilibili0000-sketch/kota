@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko205",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko205.bin",
+  "version": "2.0.0-rc118-koko206",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko206.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-277/metalio47/kiikoread-metalio47-2.0.0-rc118-koko205.bin",
-  "sha256": "7fc38a97cff95bcdc1e0ed8a31671ff9e680ec003da4dffe547cbdb0af73566c",
-  "size": 4714448,
+  "source_path": "run-280/metalio47/kiikoread-metalio47-2.0.0-rc118-koko206.bin",
+  "sha256": "904a50d865d1f32899654601383da7dea7f6ca8b858aba960a97b2666391f89e",
+  "size": 4719088,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko205 內測版\n直排【】不黏字、[3] 置中，1998年12月立著排。\n標點位置加【】，長註解有左右按鈕。\n新書更快上架，清潔時還清累積的灰底。\n電壓校正頁改用翻頁刷法。（待實機確認）",
-  "nonce": "koko205-beta-20261228-a1"
+  "notes": "2.0 koko206 內測版\n沒有封面的書：書架改成狐狸圖。\n首頁、鎖屏票根改成白底書名，書名最多十個字。\n有封面的書不變。（待實機確認）",
+  "nonce": "koko206-beta-20261228-a1"
 }

@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi127",
+  "bin": "Pico-update_2.0.0-rc110-kopi127.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-151/pico/kiikoread-pico-2.0.0-rc110-kopi127.bin",
+  "sha256": "7d58b593a0ea29a068640691e4ee12b581243fde3a6e3113b2432e6e66b2cb0f",
+  "size": 3652320,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi127 內測版\n沒有封面的書：書架改成狐狸圖。\n首頁、鎖屏票根改成白底書名，書名最多十個字。\n鎖屏沒讀到封面會自動再試一次。（待實機確認）",
+  "nonce": "kopi127-beta-20261228-a1"
+}
