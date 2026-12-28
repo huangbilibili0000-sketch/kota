@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko200",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko200.bin",
+  "version": "2.0.0-rc118-koko201",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko201.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-270/metalio47/kiikoread-metalio47-2.0.0-rc118-koko200.bin",
-  "sha256": "3556758e2e6447b2c7cc353af7a0776c61b1e87f278c56d2f20a491998825a63",
-  "size": 4703184,
+  "source_path": "run-271/metalio47/kiikoread-metalio47-2.0.0-rc118-koko201.bin",
+  "sha256": "c1b9a15110b0b098993d04e08c2481e645df902c4c8361e16fa045dd485fd763",
+  "size": 4706368,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko200 內測版\n閱讀頁選字型改成一排一個，一頁 7 個。\n下方加左右按鈕，頁數移到中間；上下滑動換頁保留。（待實機確認）",
-  "nonce": "koko200-beta-20261228-a1"
+  "notes": "2.0 koko201 內測版\n字型清單換頁加快：名稱畫好存在記憶卡，第一次較慢，之後直接用。\n內建字型排第一個，ui-hanzi 不再列出（檔案請保留）。（待實機確認）",
+  "nonce": "koko201-beta-20261228-a1"
 }

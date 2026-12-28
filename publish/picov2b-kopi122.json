@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi122",
+  "bin": "Pico-update_2.0.0-rc110-kopi122.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-144/pico/kiikoread-pico-2.0.0-rc110-kopi122.bin",
+  "sha256": "8201d6e2617cede3b145c6a6226e374a425048f272d233aba857bf4069bdf3bc",
+  "size": 3634880,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi122 內測版\n字型清單換頁加快：名稱畫好存在記憶卡，第一次較慢，之後直接用。\n內建字型排第一個，ui-hanzi 不再列出（檔案請保留）。（待實機確認）",
+  "nonce": "kopi122-beta-20261228-a1"
+}
