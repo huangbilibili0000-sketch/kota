@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi125",
+  "bin": "Pico-update_2.0.0-rc110-kopi125.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-147/pico/kiikoread-pico-2.0.0-rc110-kopi125.bin",
+  "sha256": "1d90cbd261f6fe7f668d417fe18a17cacfe9f372791d3813458684e1b5af9533",
+  "size": 3644400,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi125 內測版\n註號改小字，點了跳出註解卡片，長註解可翻頁。\n直排英文、網址、數字加符號整串橫躺，不切斷。\n圖片放大取消。（待實機確認）",
+  "nonce": "kopi125-beta-20261228-a1"
+}
