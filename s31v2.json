@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko208",
+  "version": "2.0.0-rc118-koko209",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko208.bin",
-  "sha256": "9f1b1a7d3ff20cf1c0b7b61e9ddb24add675c00476f228cb794de9842e0ad929",
-  "notes": "2.0 koko208 內測版\n書架右上新增切換圖例：併排／書封大圖示（一頁 9 本，只有書封），會記住上次的模式。\n沒有封面的書在大圖示會在圖案下方加書名。（待實機確認）",
-  "size": 4737328
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko209.bin",
+  "sha256": "8fdb555bd09f6db7833aff8e32626c86b887b1d488ad9f09b74e045bbbcbe587",
+  "notes": "2.0 koko209 內測版\n書封大圖示：修正有封面卻不顯示，切換和翻頁更順。\n切換圖例改成線條。\n下拉頁最右邊新增鎖屏按鈕。（待實機確認）",
+  "size": 4739232
 }

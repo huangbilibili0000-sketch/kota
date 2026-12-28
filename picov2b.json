@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi129",
+  "version": "2.0.0-rc110-kopi130",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi129.bin",
-  "sha256": "c949693761c2d21f898a9283588ec4164f13e4c56db183b44177f1457811ddc3",
-  "notes": "小紙 2.0 kopi129 內測版\n書架右上新增切換圖例：併排／書封大圖示（一頁 9 本，只有書封），會記住上次的模式。\n沒有封面的書在大圖示會在圖案下方加書名。（待實機確認）",
-  "size": 3670864
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi130.bin",
+  "sha256": "cdbb23cecd5ee11f0363acab1bca2ab79ad3f4a539a310aaec6c1747b1d34f2d",
+  "notes": "小紙 2.0 kopi130 內測版\n書封大圖示：修正有封面卻不顯示，切換和翻頁更順。\n切換圖例改成線條。（待實機確認）",
+  "size": 3672912
 }
