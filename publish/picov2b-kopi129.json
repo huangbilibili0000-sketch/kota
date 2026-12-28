@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi129",
+  "bin": "Pico-update_2.0.0-rc110-kopi129.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-153/pico/kiikoread-pico-2.0.0-rc110-kopi129.bin",
+  "sha256": "c949693761c2d21f898a9283588ec4164f13e4c56db183b44177f1457811ddc3",
+  "size": 3670864,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi129 內測版\n書架右上新增切換圖例：併排／書封大圖示（一頁 9 本，只有書封），會記住上次的模式。\n沒有封面的書在大圖示會在圖案下方加書名。（待實機確認）",
+  "nonce": "kopi129-beta-20261228-a1"
+}
