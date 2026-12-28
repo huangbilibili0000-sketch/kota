@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi133",
+  "bin": "Pico-update_2.0.0-rc110-kopi133.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-161/pico/kiikoread-pico-2.0.0-rc110-kopi133.bin",
+  "sha256": "f1d5cd054562952a664341a9ebd6bf4cb0b927f0e08d0972e877d77ec9305f06",
+  "size": 3640656,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi133 內測版\n書封選擇圖片：可用按鈕或滑動換頁。\n修正部分圖片無法加入，處理時會顯示提示。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi133-beta-20261229-a1"
+}

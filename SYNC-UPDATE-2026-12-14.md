@@ -817,3 +817,9 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 
 ## 正式版 koko211 / kopi132（2026-12-28）
 - 無名 run-289（KOKO_OTA_CHANNEL_STABLE 1），小紙 run-158 pico-stable。更新說明末行含聲明。
+
+## koko212 / kopi133（內測，2026-12-29）
+- 書封「選擇圖片」：一頁 7 張、左右按鈕＋頁數、上下滑動（koko211 漏在 AREA 重繪名單，頁碼變了畫面沒更新）。匯入改看檔頭判斷 PNG、排除 XTH、寫完整才換掉原圖、先顯示「圖片處理中…」。
+- 無名「關機睡眠」第三項「保持淺睡」（NVS lock_keep；舊 shutdown=2 視同先淺後深）。電源選單關機仍照 10 分鐘深睡；低於 10% 時 10 分鐘後深睡。
+- logo 點陣共用一份（IMAO_SPLASH_LOGO_DEFINE），兩台各省約 41 KB。
+- workflow Size report：排除 bootloader／stable，找到不只一份就停，寫 source.txt。
