@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi127",
+  "version": "2.0.0-rc110-kopi128",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi127.bin",
-  "sha256": "7d58b593a0ea29a068640691e4ee12b581243fde3a6e3113b2432e6e66b2cb0f",
-  "notes": "小紙 2.0 kopi127 內測版\n沒有封面的書：書架改成狐狸圖。\n首頁、鎖屏票根改成白底書名，書名最多十個字。\n鎖屏沒讀到封面會自動再試一次。（待實機確認）",
-  "size": 3652320
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi128.bin",
+  "sha256": "7702726c34ddee900e54d299aa038b6e033ec07ddc36e42d1e27fc258f91d8fb",
+  "notes": "小紙 2.0 kopi128 內測版\n個性化功能新增「書封設定」：沒有封面的書可選書名文字或 Logo 圖案，預設圖案。\n修正充電數字卡在 88%。（待實機確認）",
+  "size": 3670016
 }
