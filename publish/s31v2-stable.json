@@ -1,17 +1,17 @@
 {
   "manifest": "s31v2-stable.json",
-  "version": "2.0.0-rc118-koko194",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko194-stable.bin",
+  "version": "2.0.0-rc118-koko201",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko201-stable.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-264/metalio47/kiikoread-metalio47-2.0.0-rc118-koko194.bin",
-  "sha256": "f55f15009c7f44cfa2101c1766067c12da5631afc04347d1d978b5742300c058",
-  "size": 4704272,
+  "source_path": "run-272/metalio47/kiikoread-metalio47-2.0.0-rc118-koko201.bin",
+  "sha256": "5fc8f1843f3e00437a2442d84249043836867b397dc30783f305eb91612de105",
+  "size": 4706384,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko194 正式版\n字型大小改「<< < > >>」，一次 10 或 1；直排新增數字及英文位置調整（±30px）；字間距改整條；修正本機檢測鎖屏掉電算錯，過夜紀錄含深睡時間。",
+  "notes": "2.0 koko201 正式版\n檔案頁直接看記憶卡，排序下拉、搜尋按鈕。\n底欄改白，減少殘影。字型清單一排一個、換頁加快，內建排第一。\n按更新時先對時再下載。",
   "stable_approved": true,
-  "nonce": "koko194-stable-20261226-a1"
+  "nonce": "koko201-stable-20261228-a1"
 }

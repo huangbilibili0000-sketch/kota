@@ -741,3 +741,6 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 小紙不再為了預覽切換正文字型（改借用槽），正文字形快取保留。
 - 內建字型固定第一（無名閱讀頁原本沒有，補上）；ttf_font_scan 略過 ui-hanzi.ttf，補字仍照固定路徑開檔。
 - 主機模擬過；實機速度未量。run-271／run-144（小紙 run-143 編譯失敗）；正式版維持 koko194／kopi117。下一號 koko202／kopi123。
+
+## 正式版 koko201／kopi122（2026-12-28）
+- 使用者：「正式版上」。無名 run-272（v2-koko201-stable.patch，只改 KOKO_OTA_CHANNEL_STABLE 0→1）；小紙 run-144 pico-stable。src2/PATCH.txt 已改回 v2-koko201.patch。
