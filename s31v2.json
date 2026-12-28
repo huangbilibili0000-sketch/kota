@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko204",
+  "version": "2.0.0-rc118-koko205",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko204.bin",
-  "sha256": "f6cafcc99faa32846602e0b86af0f120ee6e80d4844be0d3f4682ac9217900b9",
-  "notes": "2.0 koko204 內測版\n註號改小字，點了跳出註解卡片，長註解可翻頁。\n直排英文、網址、數字加符號整串橫躺，不切斷。\n圖片放大取消。字加深。（待實機確認）",
-  "size": 4711952
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko205.bin",
+  "sha256": "7fc38a97cff95bcdc1e0ed8a31671ff9e680ec003da4dffe547cbdb0af73566c",
+  "notes": "2.0 koko205 內測版\n直排【】不黏字、[3] 置中，1998年12月立著排。\n標點位置加【】，長註解有左右按鈕。\n新書更快上架，清潔時還清累積的灰底。\n電壓校正頁改用翻頁刷法。（待實機確認）",
+  "size": 4714448
 }
