@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko199",
+  "version": "2.0.0-rc118-koko200",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko199.bin",
-  "sha256": "fed0e1a210bf296c2dbae005008c0c67a03cfd670fc271473fd1133e59bf947f",
-  "notes": "2.0 koko199 內測版\n底欄和閱讀頁上下欄改成白底，只留一條細線，減少鎖屏票根的影子。\n書架管理、檔案選取的工具列也改白。（待實機確認）",
-  "size": 4703552
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko200.bin",
+  "sha256": "3556758e2e6447b2c7cc353af7a0776c61b1e87f278c56d2f20a491998825a63",
+  "notes": "2.0 koko200 內測版\n閱讀頁選字型改成一排一個，一頁 7 個。\n下方加左右按鈕，頁數移到中間；上下滑動換頁保留。（待實機確認）",
+  "size": 4703184
 }
