@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi122",
+  "version": "2.0.0-rc110-kopi132",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi122-stable.bin",
-  "sha256": "3d74cbc9fb95f56b64eeaea3191eb9b5501e56a2386c33a4b5194d5f4ba542a6",
-  "notes": "小紙 2.0 kopi122 正式版\n檔案頁直接看記憶卡，排序下拉、搜尋按鈕。\n底欄改白，減少殘影。字型清單一排一個、換頁加快，內建排第一。\n按更新時先對時再下載。",
-  "size": 3634880
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi132-stable.bin",
+  "sha256": "6e51a3b0fbe70070a89027506962b2de3af7a9604951b5a158cc207283c67029",
+  "notes": "小紙 2.0 kopi132 正式版\n書架可切換大圖示，沒封面的書可選圖案、書名或自己的圖。\n註解改小字，點了跳出卡片。直排的英文、數字、標點更整齊。\n修改自 kiiko，非官方，請勿商用。",
+  "size": 3682448
 }
