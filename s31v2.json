@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko210",
+  "version": "2.0.0-rc118-koko211",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko210.bin",
-  "sha256": "cba0da3ffdd05e64654e24c597ac9601cd2bf9b8e95af5868690eec537da8c22",
-  "notes": "2.0 koko210 內測版\n書架大圖示：先出小圖再換清楚的，離開再進來不用重讀，書封加淡陰影。\n更會找封面，讀不到會自動再試。\n書封設定可用自己的圖片（建議直式 600×800）。（待實機確認）",
-  "size": 4749504
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko211.bin",
+  "sha256": "56fb7f7e3c778f23cba268a7b80bc2d602138605adfceeac2073a0d2ca39beaa",
+  "notes": "2.0 koko211 內測版\n有封面卻顯示狐狸的書會重新檢查，第一次開書架較慢。\n大封面更容易讀到，書封陰影加深。\n更新與恢復新增「聲明」。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 4751120
 }

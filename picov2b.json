@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi131",
+  "version": "2.0.0-rc110-kopi132",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi131.bin",
-  "sha256": "9669d641d9c6f4b4fa426326b079e525e56b03001ebe5dd4ff3d207a78bd0040",
-  "notes": "小紙 2.0 kopi131 內測版\n書架大圖示：先出小圖再換清楚的，離開再進來不用重讀，書封加淡陰影。\n更會找封面，讀不到會自動再試。\n書封設定可用自己的圖片（建議直式 600×800）。（待實機確認）",
-  "size": 3681008
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi132.bin",
+  "sha256": "0261c5161d9ecf495f4e256b7af07d51619e69890fb129e2a507a6e95981fe46",
+  "notes": "小紙 2.0 kopi132 內測版\n有封面卻顯示狐狸的書會重新檢查，第一次開書架較慢。\n大封面更容易讀到，書封陰影加深。\n更新與恢復新增「聲明」。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3682448
 }
