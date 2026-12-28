@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi130",
+  "bin": "Pico-update_2.0.0-rc110-kopi130.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-154/pico/kiikoread-pico-2.0.0-rc110-kopi130.bin",
+  "sha256": "cdbb23cecd5ee11f0363acab1bca2ab79ad3f4a539a310aaec6c1747b1d34f2d",
+  "size": 3672912,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi130 內測版\n書封大圖示：修正有封面卻不顯示，切換和翻頁更順。\n切換圖例改成線條。（待實機確認）",
+  "nonce": "kopi130-beta-20261228-a1"
+}
