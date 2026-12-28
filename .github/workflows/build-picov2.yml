@@ -6,7 +6,7 @@ on:
     branches: [size-analysis]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -53,7 +53,11 @@ jobs:
           python -m esp_idf_size --format json --files "$map" > "$RUNNER_TEMP/size/files.json" || true
           python -m esp_idf_size --format text --archives "$map" > "$RUNNER_TEMP/size/archives.txt" || true
           ls -la "$RUNNER_TEMP/size"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pico-size
-          path: ${{ runner.temp }}/size
+      - name: Save size report on this temporary branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd kota; mkdir -p size; cp "$RUNNER_TEMP"/size/* size/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add size; git commit -q -m "Pico size report"; git push -q origin HEAD:size-analysis
