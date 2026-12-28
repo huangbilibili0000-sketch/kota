@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi124",
+  "version": "2.0.0-rc110-kopi125",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi124.bin",
-  "sha256": "4e5f6801e902fd390ef1465755117c33456112fa75881ef2cf7fb013ef266b7c",
-  "notes": "小紙 2.0 kopi124 內測版\n註號改小字，點了跳出註解卡片。\n直排英文、網址的標點和數字跟著橫躺，單字不切斷。\n圖片放大取消。（待實機確認）",
-  "size": 3643536
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi125.bin",
+  "sha256": "1d90cbd261f6fe7f668d417fe18a17cacfe9f372791d3813458684e1b5af9533",
+  "notes": "小紙 2.0 kopi125 內測版\n註號改小字，點了跳出註解卡片，長註解可翻頁。\n直排英文、網址、數字加符號整串橫躺，不切斷。\n圖片放大取消。（待實機確認）",
+  "size": 3644400
 }

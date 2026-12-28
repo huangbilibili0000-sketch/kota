@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko203",
+  "version": "2.0.0-rc118-koko204",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko203.bin",
-  "sha256": "e8512d72f43ea59280676a6b5e812c6f7e8eab8104cd26048617190c16723910",
-  "notes": "2.0 koko203 內測版\n註號改小字，點了跳出註解卡片。\n直排英文、網址的標點和數字跟著橫躺，單字不切斷。\n圖片放大取消。字加深。（待實機確認）",
-  "size": 4711152
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko204.bin",
+  "sha256": "f6cafcc99faa32846602e0b86af0f120ee6e80d4844be0d3f4682ac9217900b9",
+  "notes": "2.0 koko204 內測版\n註號改小字，點了跳出註解卡片，長註解可翻頁。\n直排英文、網址、數字加符號整串橫躺，不切斷。\n圖片放大取消。字加深。（待實機確認）",
+  "size": 4711952
 }
