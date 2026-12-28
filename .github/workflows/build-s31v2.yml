@@ -43,12 +43,17 @@ jobs:
             --s31-settings-short-motion --s31-early-power-key --s31-rc110-ripple
           ls -la build/boards/packages
       - name: Size report
+        continue-on-error: true
         shell: bash
         working-directory: src
         run: |
           . "$IDF_PATH/export.sh"
           mkdir -p "$RUNNER_TEMP/size"
-          map=$(find build -name "*.map" -size +100k | head -1); echo "map: $map"
+          mapfile -t maps < <(find build -name "*.map" -size +100k ! -path "*bootloader*" ! -path "*boards-stable*" | sort)
+          printf 'map candidate: %s\n' "${maps[@]}"
+          if [ "${#maps[@]}" -ne 1 ]; then echo "expected one firmware map, found ${#maps[@]}"; exit 1; fi
+          map="${maps[0]}"
+          { echo "board: metalio47"; echo "map: $map"; cat "$GITHUB_WORKSPACE"/kota/src2/PATCH.txt; } > "$RUNNER_TEMP/size/source.txt"
           gzip -c "$map" > "$RUNNER_TEMP/size/firmware.map.gz"
           python -m esp_idf_size --format json --archives "$map" > "$RUNNER_TEMP/size/archives.json" || true
           python -m esp_idf_size --format json --files "$map" > "$RUNNER_TEMP/size/files.json" || true
