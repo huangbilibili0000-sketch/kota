@@ -1,13 +1,12 @@
-name: build-picov2
+name: pico-size-analysis
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: ['picov2/patches/*.patch', '.github/workflows/build-picov2.yml']
+    branches: [size-analysis]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -42,49 +41,19 @@ jobs:
             --idf-pico "$IDF_PATH" --python "$(command -v python)" \
             --output build/boards
           ls -la build/boards/packages
-      - name: Build Pico stable channel (same version, picov2.json)
-        shell: bash
-        working-directory: src
-        run: |
-          . "$IDF_PATH/export.sh"
-          # 同序號兩渠道：內測（上一步，picov2b.json）＋正式（picov2.json），正式版檔名加 -stable。
-          python tools/build_firmware.py --board pico --picov2-channel stable \
-            --idf-pico "$IDF_PATH" --python "$(command -v python)" \
-            --output build/boards-stable
-          mkdir -p build/boards/packages/pico-stable
-          for f in build/boards-stable/packages/pico/kiikoread-pico-*.bin; do
-            b=$(basename "$f" .bin); cp "$f" "build/boards/packages/pico-stable/${b}-stable.bin"
-          done
-          ls -la build/boards/packages/pico-stable
       - name: Size report
         shell: bash
         working-directory: src
         run: |
           . "$IDF_PATH/export.sh"
           mkdir -p "$RUNNER_TEMP/size"
-          map=$(find build -name "*.map" -size +100k | head -1); echo "map: $map"
+          map=$(find build -name "*.map" -size +100k ! -path "*bootloader*" -printf "%s %p\n" | sort -rn | head -1 | cut -d" " -f2-); echo "map: $map"
           gzip -c "$map" > "$RUNNER_TEMP/size/firmware.map.gz"
           python -m esp_idf_size --format json --archives "$map" > "$RUNNER_TEMP/size/archives.json" || true
           python -m esp_idf_size --format json --files "$map" > "$RUNNER_TEMP/size/files.json" || true
           python -m esp_idf_size --format text --archives "$map" > "$RUNNER_TEMP/size/archives.txt" || true
           ls -la "$RUNNER_TEMP/size"
-      - name: Push packages to picov2-builds branch
-        shell: bash
-        run: |
-          set -euo pipefail
-          out="$RUNNER_TEMP/out"; mkdir -p "$out/run-${GITHUB_RUN_NUMBER}"
-          cp -r src/build/boards/packages/. "$out/run-${GITHUB_RUN_NUMBER}/"
-          cp -r "$RUNNER_TEMP/size" "$out/run-${GITHUB_RUN_NUMBER}/size"
-          (cd "$out/run-${GITHUB_RUN_NUMBER}" && sha256sum $(find . -type f | sort) > SHA256SUMS.txt && echo "$PATCH" > PATCH.txt)
-          cd kota
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code origin picov2-builds >/dev/null 2>&1; then
-            git fetch -q origin picov2-builds && git checkout -q picov2-builds
-          else
-            git checkout -q --orphan picov2-builds && git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          fi
-          cp -r "$out/run-${GITHUB_RUN_NUMBER}" .
-          git add "run-${GITHUB_RUN_NUMBER}"
-          git commit -q -m "build run ${GITHUB_RUN_NUMBER} ($PATCH)"
-          git push -q origin picov2-builds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pico-size
+          path: ${{ runner.temp }}/size
