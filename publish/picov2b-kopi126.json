@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi126",
+  "bin": "Pico-update_2.0.0-rc110-kopi126.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-148/pico/kiikoread-pico-2.0.0-rc110-kopi126.bin",
+  "sha256": "8680166d7ca5bac4c807e3f090f3676fe4dd76e94a84688529358e028e036e62",
+  "size": 3647568,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi126 內測版\n修正內文區變灰，增加「超快速」翻頁。\n直排 [3]、冒號置中，1998年12月立著排，標點位置加【】。\n長註解有左右按鈕，新書更快上架。\n（待實機確認）",
+  "nonce": "kopi126-beta-20261228-a1"
+}
