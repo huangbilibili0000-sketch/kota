@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi132",
+  "bin": "Pico-update_2.0.0-rc110-kopi132.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-158/pico/kiikoread-pico-2.0.0-rc110-kopi132.bin",
+  "sha256": "0261c5161d9ecf495f4e256b7af07d51619e69890fb129e2a507a6e95981fe46",
+  "size": 3682448,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi132 內測版\n有封面卻顯示狐狸的書會重新檢查，第一次開書架較慢。\n大封面更容易讀到，書封陰影加深。\n更新與恢復新增「聲明」。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi132-beta-20261228-a1"
+}
