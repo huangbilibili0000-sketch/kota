@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi122",
+  "version": "2.0.0-rc110-kopi123",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi122.bin",
-  "sha256": "8201d6e2617cede3b145c6a6226e374a425048f272d233aba857bf4069bdf3bc",
-  "notes": "小紙 2.0 kopi122 內測版\n字型清單換頁加快：名稱畫好存在記憶卡，第一次較慢，之後直接用。\n內建字型排第一個，ui-hanzi 不再列出（檔案請保留）。（待實機確認）",
-  "size": 3634880
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi123.bin",
+  "sha256": "b3ed7661467acaf585e791ff37782bc9afe0437c5f4d23ea7b0f4f1a2259ba17",
+  "notes": "小紙 2.0 kopi123 內測版\n時鐘自動校正：對時兩次、隔 6 小時以上後開始。\n剛充電不會太早跳 100%。\n鎖屏掉電改看電壓算，累積 6 小時後顯示。（待實機確認）",
+  "size": 3637008
 }
