@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi126",
+  "version": "2.0.0-rc110-kopi127",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi126.bin",
-  "sha256": "8680166d7ca5bac4c807e3f090f3676fe4dd76e94a84688529358e028e036e62",
-  "notes": "小紙 2.0 kopi126 內測版\n修正內文區變灰，增加「超快速」翻頁。\n直排 [3]、冒號置中，1998年12月立著排，標點位置加【】。\n長註解有左右按鈕，新書更快上架。\n（待實機確認）",
-  "size": 3647568
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi127.bin",
+  "sha256": "7d58b593a0ea29a068640691e4ee12b581243fde3a6e3113b2432e6e66b2cb0f",
+  "notes": "小紙 2.0 kopi127 內測版\n沒有封面的書：書架改成狐狸圖。\n首頁、鎖屏票根改成白底書名，書名最多十個字。\n鎖屏沒讀到封面會自動再試一次。（待實機確認）",
+  "size": 3652320
 }
