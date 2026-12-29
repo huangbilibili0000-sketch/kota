@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi137",
+  "bin": "Pico-update_2.0.0-rc110-kopi137.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-167/pico/kiikoread-pico-2.0.0-rc110-kopi137.bin",
+  "sha256": "c3ea197201eb50e32cf52e343f89d93a14e4a7714c5f557bc3b2a7a0048e95f9",
+  "size": 3746016,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi137 內測版\n立體書架：木紋、層板和書的影子加深。\n書的斜邊修順，書背只留書名、去掉作者。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi137-beta-20261229-a1"
+}
