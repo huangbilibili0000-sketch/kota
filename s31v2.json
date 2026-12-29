@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko213",
+  "version": "2.0.0-rc118-koko214",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko213.bin",
-  "sha256": "4c370db2e5b24bf9634cfe93a7061e674e457d23d3de4d0890fc4522f1f21bf5",
-  "notes": "2.0 koko213 內測版\n直排橫躺的英文、數字往左 5px，對齊中文。\n長按電源鍵選關機，一律完全斷電。\n圖片處理中的字放大。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 4710288
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko214.bin",
+  "sha256": "d7b47c54226c02c27e90a1b1a93f482ed16bb61835d223db78076e9d6876b420",
+  "notes": "2.0 koko214 內測版\n直排新增「數字左右調整」「英文左右調整」。\n原本數字上下的 −2px 改當標準 0px。\n原本兩項改名為上下調整，框變扁。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 4712688
 }
