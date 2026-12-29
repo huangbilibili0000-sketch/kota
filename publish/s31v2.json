@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko223",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko223.bin",
+  "version": "2.0.0-rc118-koko224",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko224.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-306/metalio47/kiikoread-metalio47-2.0.0-rc118-koko223.bin",
-  "sha256": "00722ea2d21a2c6ffe7681bd95eab7ea6cdec6df6f19ca8d5d706a33b54cbcdb",
-  "size": 4815904,
+  "source_path": "run-308/metalio47/kiikoread-metalio47-2.0.0-rc118-koko224.bin",
+  "sha256": "ce38d6372df7b88e32c96dbf1680ecaf5cb259ce82cedd4171c39df4b356c885",
+  "size": 4815936,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko223 內測版\n看書清殘影只閃一下，不再整片黑一秒多。\n深色封面變清楚，不再糊。封面會重新讀一次。\n鎖屏約 8 秒後會清一次畫面。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "nonce": "koko223-beta-20261229-a1"
+  "notes": "2.0 koko224 內測版\n鎖屏後不再突然閃，也不再連閃。\n清殘影、出錯重刷都只閃一下。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "koko224-beta-20261229-a1"
 }

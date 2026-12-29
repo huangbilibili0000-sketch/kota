@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi143",
+  "bin": "Pico-update_2.0.0-rc110-kopi143.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-175/pico/kiikoread-pico-2.0.0-rc110-kopi143.bin",
+  "sha256": "5f932262535c617f4195391eb8f5d34702eee49e224743f3cfa8b9d779ac980e",
+  "size": 3746560,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi143 內測版\n鎖屏後不再突然閃，也不再連閃。\n清殘影、出錯重刷都只閃一下。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi143-beta-20261229-a1"
+}
