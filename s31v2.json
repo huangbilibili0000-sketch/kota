@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko219",
+  "version": "2.0.0-rc118-koko220",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko219.bin",
-  "sha256": "367c4304cf1b3f71dea894ad1fea9c7f0c74ccc0e51f0266c9d8f158c3f2effa",
-  "notes": "2.0 koko219 內測版\n無名：深色封面的暗處看得清楚了。\n立體書架：層板下的陰影改自然、狐狸不再疊到書名。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 4815376
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko220.bin",
+  "sha256": "f1864ffab84dfc880e709d33214318b2a30bf7d1c3598fee67113e4872d3aeb6",
+  "notes": "2.0 koko220 內測版\n修正有些封面整張變黑，封面會全部重新讀一次。\n每一頁書架第一次打開會比較慢，之後正常。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 4815616
 }
