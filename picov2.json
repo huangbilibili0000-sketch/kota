@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi132",
+  "version": "2.0.0-rc110-kopi135",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi132-stable.bin",
-  "sha256": "6e51a3b0fbe70070a89027506962b2de3af7a9604951b5a158cc207283c67029",
-  "notes": "小紙 2.0 kopi132 正式版\n書架可切換大圖示，沒封面的書可選圖案、書名或自己的圖。\n註解改小字，點了跳出卡片。直排的英文、數字、標點更整齊。\n修改自 kiiko，非官方，請勿商用。",
-  "size": 3682448
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi135-stable.bin",
+  "sha256": "a892f8e19c2841896c295fa7f854088804c518b8f8c6d422f076833065f328de",
+  "notes": "小紙 2.0 kopi135 正式版\n直排的數字、英文可以上下左右調整位置。\n書封可以選自己的圖片，選圖頁可換頁。\n修改自 kiiko，非官方，請勿商用。",
+  "size": 3642512
 }
