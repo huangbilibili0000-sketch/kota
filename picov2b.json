@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi142",
+  "version": "2.0.0-rc110-kopi143",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi142.bin",
-  "sha256": "de3d091415d9bfa0ad9b6f7233c0f1c60336039640e8f0609e0200cc1c9081d6",
-  "notes": "小紙 2.0 kopi142 內測版\n看書清殘影只閃一下，不再整片黑一秒多。\n鎖屏約 8 秒後會清一次畫面。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3746624
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi143.bin",
+  "sha256": "5f932262535c617f4195391eb8f5d34702eee49e224743f3cfa8b9d779ac980e",
+  "notes": "小紙 2.0 kopi143 內測版\n鎖屏後不再突然閃，也不再連閃。\n清殘影、出錯重刷都只閃一下。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3746560
 }
