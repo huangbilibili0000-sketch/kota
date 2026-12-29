@@ -814,7 +814,7 @@ index 65c9232..4ee3a78 100644
      });
  }
 diff --git a/boards/pico/src/main/apps/app_book.c b/boards/pico/src/main/apps/app_book.c
-index 4625a9b..b593f1e 100644
+index 4625a9b..e4aef54 100644
 --- a/boards/pico/src/main/apps/app_book.c
 +++ b/boards/pico/src/main/apps/app_book.c
 @@ -70,8 +70,10 @@
@@ -3853,7 +3853,7 @@ index 4625a9b..b593f1e 100644
      const int64_t frame_minute=ui_nav_clock_minute();
 -    if (redraw == APP_REDRAW_PAGE || redraw == APP_REDRAW_FULL) render(ctx, ctx->fb);
 +    // 立體書架換頁：先推白色的書，再推封面。/ Bookcase pages push white books first, then the covers.
-+    const bool solid_white = solid_needs_white(redraw, s_view == SHELF && s_shelf_page_pending);
++    const bool solid_white = s_view == SHELF && solid_needs_white(redraw, s_view == SHELF && s_shelf_page_pending);
 +    if (redraw == APP_REDRAW_PAGE || redraw == APP_REDRAW_FULL || (solid_white && !s_solid_blank_drawn)) {
 +        s_solid_blank = solid_white; render(ctx, ctx->fb); s_solid_blank = false;
 +    }
