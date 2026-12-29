@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi135",
+  "version": "2.0.0-rc110-kopi136",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi135.bin",
-  "sha256": "73fe3f34f580418606af829b168acd9dcfde421a49acdb443f8fd90db76f4be7",
-  "notes": "小紙 2.0 kopi135 內測版\n直排新增「數字左右調整」「英文左右調整」。\n原本兩項改名為上下調整，框變扁。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3642512
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi136.bin",
+  "sha256": "d2d21c628d7efbfdf8419af1effdcd968343ad8990950d1aa6df4d434e88d69a",
+  "notes": "小紙 2.0 kopi136 內測版\n個性化新增「書架樣式」：平面感、立體感。\n立體感是淺色木櫃，書封斜放、有書背；只有大圖示會變。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3742752
 }

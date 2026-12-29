@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko214",
+  "version": "2.0.0-rc118-koko215",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko214.bin",
-  "sha256": "d7b47c54226c02c27e90a1b1a93f482ed16bb61835d223db78076e9d6876b420",
-  "notes": "2.0 koko214 內測版\n直排新增「數字左右調整」「英文左右調整」。\n原本數字上下的 −2px 改當標準 0px。\n原本兩項改名為上下調整，框變扁。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 4712688
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko215.bin",
+  "sha256": "4eb0b7b6210247c576448e7e7c1b6af1e311b87796d3255f97694e97e831623f",
+  "notes": "2.0 koko215 內測版\n個性化新增「書架樣式」：平面感、立體感。\n立體感是淺色木櫃，書封斜放、有書背；只有大圖示會變。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 4812288
 }
