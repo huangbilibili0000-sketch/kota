@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi143",
+  "version": "2.0.0-rc110-kopi144",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi143-stable.bin",
-  "sha256": "6de2f173eb36f0d33885db6dc5445b8dee5b1ac7b20c9666e541cadf9fa7484b",
-  "notes": "小紙 2.0 kopi143 正式版\n書架可選「立體感」木櫃（個性化→書架樣式）。\n清殘影只閃一下，不再黑一秒多。\n修改自 kiiko，非官方，請勿商用。",
-  "size": 3746560
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi144-stable.bin",
+  "sha256": "66c4cb7bf9581aa4930f74ddc78162f0c85df1d39ddab802138a134491fd8a3f",
+  "notes": "小紙 2.0 kopi144 正式版\n很黑的封面，鎖屏票根和立體感書架看得清楚了。\n書架可選「立體感」木櫃（個性化→書架樣式）。\n清殘影只閃一下，不再黑一秒多。\n修改自 kiiko，非官方，請勿商用。",
+  "size": 3746816
 }
