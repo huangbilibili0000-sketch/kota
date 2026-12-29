@@ -1,0 +1,3 @@
+board: metalio47
+map: build/boards/metalio47/build/Kiikoread_Metalio_S31.map
+v2-koko213.patch
