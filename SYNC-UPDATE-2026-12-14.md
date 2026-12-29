@@ -880,3 +880,9 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 根因：漸進式 JPEG 在主解碼器記憶體不足時落到 jpegdec_gray_fallback（1/2、1/4），JPEGDEC 對漸進式每格只給一點，結果「每格一點其餘全黑」卻回報成功並進快取。改成漸進式只走 lowzag 與固定 1/8。
 - metalio_jpeg.c 還原成 koko217（彩色封面恢復硬解）；ui_cover_gray 同 koko217；只有八成以上落在 0～1 階且幾乎沒有亮部的封面才提亮。
 - COVER_CACHE_SCHEMA 7、BOOK_SHELF_ARTWORK_VERSION 9。未經實機確認。
+
+## 2026-12-29 koko223 / kopi142（內測）
+- 兩台：看書時的定期清潔不再還推力帳（原本每次多全黑最多 80 相，整片黑一秒多），只跑一次平常的 GC16；欠帳達 40 下時改在鎖屏約 8 秒後還，每趟 80、最多三趟（無密碼鎖、電量 15% 以上）。拿掉「欠太多就提早清」。
+- 無名：漸進式 JPEG 主解碼器的外部記憶體保留由 2 MiB 改 640 KiB；lowzag 配置失敗時逐檔縮小；只剩 1/8 粗圖時先顯示但不寫快取。COVER_CACHE_SCHEMA 8、BOOK_SHELF_ARTWORK_VERSION 10。
+- 小紙：書架整頁快取的鍵加入圖片濃淡。
+- 測試樁 list_cover_cache_host_test.py 在發版後補上（只改測試）。未經實機確認。
