@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi135",
+  "version": "2.0.0-rc110-kopi143",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi135-stable.bin",
-  "sha256": "a892f8e19c2841896c295fa7f854088804c518b8f8c6d422f076833065f328de",
-  "notes": "小紙 2.0 kopi135 正式版\n直排的數字、英文可以上下左右調整位置。\n書封可以選自己的圖片，選圖頁可換頁。\n修改自 kiiko，非官方，請勿商用。",
-  "size": 3642512
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi143-stable.bin",
+  "sha256": "6de2f173eb36f0d33885db6dc5445b8dee5b1ac7b20c9666e541cadf9fa7484b",
+  "notes": "小紙 2.0 kopi143 正式版\n書架可選「立體感」木櫃（個性化→書架樣式）。\n清殘影只閃一下，不再黑一秒多。\n修改自 kiiko，非官方，請勿商用。",
+  "size": 3746560
 }
