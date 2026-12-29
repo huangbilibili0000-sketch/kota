@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi138",
+  "bin": "Pico-update_2.0.0-rc110-kopi138.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-168/pico/kiikoread-pico-2.0.0-rc110-kopi138.bin",
+  "sha256": "5a613a98ca1ab78414d2f9ba7f171098270eb9a51d3f784d1b984e775be3aef4",
+  "size": 3746272,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi138 內測版\n進立體書架時先清一次畫面，減少上一頁的白影。\n立體書架的木紋和影子調淡一階。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi138-beta-20261229-a1"
+}
