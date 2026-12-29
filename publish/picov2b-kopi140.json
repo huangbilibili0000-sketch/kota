@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi140",
+  "bin": "Pico-update_2.0.0-rc110-kopi140.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-171/pico/kiikoread-pico-2.0.0-rc110-kopi140.bin",
+  "sha256": "a49f769ed5009ad9041983afdf54791daea22859c9f88f89107e84ac939cd3e3",
+  "size": 3746512,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi140 內測版\n立體書架：換頁先變白再放封面，減少殘影。\n後牆木紋拿掉，只留陰影。\n從立體書架鎖屏約 8 秒後會清一次畫面。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi140-beta-20261229-a1"
+}
