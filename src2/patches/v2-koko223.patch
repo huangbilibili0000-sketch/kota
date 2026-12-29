@@ -71344,7 +71344,7 @@ index 0000000..cca74f2
 +/// 掃描中斷或不完整：丟掉這次結果。/ Drop an interrupted or incomplete scan.
 +void book_autoshelf_abort(void);
 diff --git a/main/book/book_cover.c b/main/book/book_cover.c
-index 15cea42..26c60e6 100644
+index 15cea42..890ae99 100644
 --- a/main/book/book_cover.c
 +++ b/main/book/book_cover.c
 @@ -11,6 +11,7 @@
@@ -71363,7 +71363,55 @@ index 15cea42..26c60e6 100644
  #include "esp_heap_caps.h"
  #ifdef ESP_PLATFORM
  #include "esp_log.h"
-@@ -524,9 +526,13 @@ static bool jpeg_gray(const uint8_t *data, size_t size, unsigned out_width,
+@@ -414,8 +416,8 @@ static void lowzag_psram_free(void *ctx, void *ptr) {
+ // Progressive JPEG: lowzag picks among 1/1..1/8 for "sharp enough and it fits" instead of
+ // JPEGDEC's fixed 1/8. The ladder runs 1/1 -> 1/8 (quality first): an output at least 3/4 of the
+ // target is accepted, and at most 3x the target so a 176x240 cover does not decode a whole frame.
+-static bool lowzag_gray(const uint8_t *data, size_t size, unsigned out_width, unsigned out_height,
+-                        uint8_t *out) {
++static bool lowzag_gray_from(const uint8_t *data, size_t size, unsigned out_width, unsigned out_height,
++                             uint8_t *out, int *from) {
+     if (!data || !size || !out || !out_width || !out_height) return false;
+     int source_w = 0, source_h = 0;
+     if (lowzag_probe(data, size, &source_w, &source_h) != LOWZAG_OK) return false;
+@@ -442,7 +444,7 @@ static bool lowzag_gray(const uint8_t *data, size_t size, unsigned out_width, un
+     for (int pass = 0; pass < 2 && !chosen_scale; ++pass) {
+         // pass 0 要清晰度；pass 1 只要求装得下，宁可粗一点也不留 1/8 兜底。
+         // Pass 0 demands sharpness; pass 1 only demands it fits, rather than dropping to 1/8.
+-        for (int d = 1; d <= 8; d <<= 1) {
++        for (int d = *from; d <= 8; d <<= 1) {
+             const int ow = (source_w + d - 1) / d;
+             const int oh = (source_h + d - 1) / d;
+             if (pass == 0 && ((int64_t)ow < min_w || (int64_t)oh < min_h ||
+@@ -463,6 +465,7 @@ static bool lowzag_gray(const uint8_t *data, size_t size, unsigned out_width, un
+         }
+     }
+     if (!chosen_scale) return false;
++    *from = chosen_scale * 2; // 這一檔失敗時，下次從更省的開始 / a failure resumes at the next cheaper scale
+ 
+     // 缩小图 → 显示尺寸的裁剪与双线性映射，边收边画。
+     // Crop and bilinear mapping from the reduced image to the display size, painted as rows arrive.
+@@ -508,9 +511,19 @@ static bool lowzag_gray(const uint8_t *data, size_t size, unsigned out_width, un
+     free(ymap);
+     return ok;
+ }
++// 估計放得下、實際配置失敗（記憶體零碎）時往下一檔再試，不要直接掉到 1/8。/ Step down a scale when allocation fails instead of dropping to 1/8.
++static bool lowzag_gray(const uint8_t *data, size_t size, unsigned out_width, unsigned out_height, uint8_t *out) {
++    for (int from = 1; from <= 8;) {
++        const int before = from;
++        if (lowzag_gray_from(data, size, out_width, out_height, out, &from)) return true;
++        if (from == before) return false;
++    }
++    return false;
++}
+ 
+ #endif
+ 
++static _Thread_local bool s_jpeg_coarse; // 只剩 1/8 可用、比要的還小 / only an undersized 1/8 plane was available
+ static bool jpeg_gray(const uint8_t *data, size_t size, unsigned out_width,
+                       unsigned out_height, uint8_t *out) {
+     if (size > UINT32_MAX) return false;
+@@ -524,15 +537,20 @@ static bool jpeg_gray(const uint8_t *data, size_t size, unsigned out_width,
      // 1/2..1/8 小平面兜底（占地远小于整幅系数/位图），再考虑其它解码器。
      // User2026-11-05: oversized/progressive S31 covers can exhaust the full-frame decoder; try
      // JPEGDEC's 1/2..1/8 plane first, which needs far less memory than coefficients or a bitmap.
@@ -71379,17 +71427,25 @@ index 15cea42..26c60e6 100644
  #endif
  #endif
      if (have_frame && sof == 0xC2) {
-@@ -919,7 +925,8 @@ bool book_image_grayscale(const uint8_t *data, size_t size, bool png,
+ #ifdef KIIKO_USE_LOWZAG
+         if(lowzag_gray(data,size,out_width,out_height,out))return true;
+ #endif
++        s_jpeg_coarse = frame_width / 8 < out_width;
+         return jpegdec_gray(data, size, frame_width, frame_height, out_width, out_height, out);
+     }
+     esp_jpeg_image_cfg_t cfg = { .indata = (uint8_t *)data, .indata_size = (uint32_t)size,
+@@ -919,7 +937,9 @@ bool book_image_grayscale(const uint8_t *data, size_t size, bool png,
  // 下次重新解码真封面；默认封面只在本机内存里复用，不再落盘。
  // User2026-11-05: older builds cached the generated default cover as if it were real. Schema 4
  // invalidates those entries so the real cover is retried; the default cover stays in RAM only.
 -#define COVER_CACHE_SCHEMA 5u
++// 8：7 裡漸進式封面可能是 1/8 放大的糊圖。/ 7 may hold blurry enlarged 1/8 planes.
 +// 7：作廢漸進式解壞的封面（只剩點）與 koko220 軟解的灰階。/ Drops progressive covers cached as dots and the koko220 software grays.
-+#define COVER_CACHE_SCHEMA 7u
++#define COVER_CACHE_SCHEMA 8u
  
  typedef struct {
      uint32_t magic, schema, template_version, width, height;
-@@ -945,47 +952,132 @@ static void cover_cache_identity(const char *source, const char *title, const ch
+@@ -945,47 +965,132 @@ static void cover_cache_identity(const char *source, const char *title, const ch
          text_hash = (text_hash ^ font_key) * UINT64_C(1099511628211);
      *header = (cover_cache_header_t){
          .magic = COVER_CACHE_MAGIC, .schema = COVER_CACHE_SCHEMA,
@@ -71544,7 +71600,7 @@ index 15cea42..26c60e6 100644
      if (!file) return false;
      cover_cache_header_t found;
      bool ok = fread(&found, 1, sizeof(found), file) == sizeof(found) &&
-@@ -997,13 +1089,14 @@ static bool cover_cache_read(const char *path, const cover_cache_header_t *expec
+@@ -997,13 +1102,14 @@ static bool cover_cache_read(const char *path, const cover_cache_header_t *expec
                fread(out, 1, BOOK_COVER_W * BOOK_COVER_H, file) == BOOK_COVER_W * BOOK_COVER_H &&
                fgetc(file) == EOF;
      fclose(file);
@@ -71561,7 +71617,7 @@ index 15cea42..26c60e6 100644
      char temp[128];
      if (snprintf(temp, sizeof(temp), "%s.tmp", path) >= (int)sizeof(temp)) return;
      FILE *file = fopen(temp, "wb");
-@@ -1018,6 +1111,148 @@ static void cover_cache_write(const char *path, const cover_cache_header_t *head
+@@ -1018,6 +1124,148 @@ static void cover_cache_write(const char *path, const cover_cache_header_t *head
      remove(temp);
  }
  
@@ -71710,7 +71766,7 @@ index 15cea42..26c60e6 100644
  static bool book_cover_load_gray_impl(const char *path, const char *title, const char *author,
                            uint8_t out[BOOK_COVER_W * BOOK_COVER_H],
                            bool allow_decode, bool *pending, bool allow_auto, bool *auto_cache) {
-@@ -1044,30 +1279,22 @@ static bool book_cover_load_gray_impl(const char *path, const char *title, const
+@@ -1044,30 +1292,23 @@ static bool book_cover_load_gray_impl(const char *path, const char *title, const
      bool cache_result = true;
      const char *ext = strrchr(path, '.');
      if (ext && !strcasecmp(ext, ".epub")) {
@@ -71740,7 +71796,7 @@ index 15cea42..26c60e6 100644
 +        unsigned thumb_w = 0, thumb_h = 0;
 +        uint8_t *thumb = cover_cached_thumb(path, title, author, &thumb_w, &thumb_h);
 +        esp_err_t err = ESP_ERR_NOT_FOUND;
-+        s_cover_blurry = false;
++        s_cover_blurry = s_jpeg_coarse = false;
 +        if (thumb || !no_art_known(&key)) {
 +            good = cover_decode_epub(path, title, &key, BOOK_COVER_W, BOOK_COVER_H, out, &err);
 +            if (err == ESP_ERR_NOT_FOUND && !thumb && (err = no_art_confirm(path, title)) == ESP_ERR_NOT_FOUND) no_art_remember(&key);
@@ -71748,6 +71804,7 @@ index 15cea42..26c60e6 100644
 -        free(data);
 -        if (err != ESP_OK && err != ESP_ERR_NOT_FOUND) cache_result = false;
 +        if (!good && (thumb || err != ESP_ERR_NOT_FOUND)) cache_result = false;
++        if (good && s_jpeg_coarse) { cache_result = false; s_cover_blurry = true; } // 糊的先頂著、不存，記憶體夠時再讀清楚的 / show it, never cache it
 +        if (!good && thumb) { // 先用小圖頂著，不寫進任何快取 / stand in with the thumbnail, never cached
 +            good = jpegdec_plane_gray(thumb, thumb_w, thumb_h, BOOK_COVER_W, BOOK_COVER_H, out);
 +            s_cover_blurry = good;
@@ -71756,7 +71813,7 @@ index 15cea42..26c60e6 100644
      }
      if (!good && !allow_auto) { if(pending)*pending=true;if(auto_cache)*auto_cache=cache_result;return false; }
      if (!good) { good = book_auto_cover_render(title, author, BOOK_COVER_W, BOOK_COVER_H, out); auto_used = good; }
-@@ -1124,19 +1351,8 @@ static bool book_cover_load_list_gray_sized_impl(const char *path, const char *t
+@@ -1124,19 +1365,8 @@ static bool book_cover_load_list_gray_sized_impl(const char *path, const char *t
      }
      if(!list_cache_path(cache_path,sizeof(cache_path),limit_w,limit_h))return false;
      FILE *file = fopen(cache_path, "rb");
@@ -71778,7 +71835,7 @@ index 15cea42..26c60e6 100644
      if (file) {
          cover_cache_header_t found;
          bool good = fread(&found, 1, sizeof(found), file) == sizeof(found) &&
-@@ -1161,10 +1377,36 @@ static bool book_cover_load_list_gray_sized_impl(const char *path, const char *t
+@@ -1161,10 +1391,36 @@ static bool book_cover_load_list_gray_sized_impl(const char *path, const char *t
      if(compact&&heap_caps_get_free_size(MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT)>=BOOK_COVER_W*BOOK_COVER_H+1536u*1024u){
          uint8_t *legacy=heap_caps_malloc(BOOK_COVER_W*BOOK_COVER_H,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
          unsigned lw=0,lh=0;bool pending=false;
@@ -71818,7 +71875,7 @@ index 15cea42..26c60e6 100644
              good=true;
          }
          free(legacy);
-@@ -1172,15 +1414,23 @@ static bool book_cover_load_list_gray_sized_impl(const char *path, const char *t
+@@ -1172,15 +1428,23 @@ static bool book_cover_load_list_gray_sized_impl(const char *path, const char *t
      const char *ext = strrchr(path, '.');
      if (!good && ext && !strcasecmp(ext, ".epub")) {
          uint8_t *data = NULL; size_t size = 0; bool png = false;
@@ -71846,7 +71903,7 @@ index 15cea42..26c60e6 100644
              if(compact){*width=limit_w;*height=limit_h;}
              else if ((uint64_t)sw*BOOK_COVER_H > (uint64_t)sh*BOOK_COVER_W) {
                  *width = BOOK_COVER_W; *height = ((uint64_t)sh*BOOK_COVER_W + sw/2)/sw;
-@@ -1209,8 +1459,7 @@ static bool book_cover_load_list_gray_sized_impl(const char *path, const char *t
+@@ -1209,8 +1473,7 @@ static bool book_cover_load_list_gray_sized_impl(const char *path, const char *t
          // Persist dimensions and pixels atomically; one small image, never a whole-page decode workspace.
          key.width = *width; key.height = *height;
          char temp[128];
@@ -71856,7 +71913,7 @@ index 15cea42..26c60e6 100644
              snprintf(temp,sizeof(temp),"%s.tmp",cache_path)<(int)sizeof(temp)) {
              file = fopen(temp,"wb");
              if (file) {
-@@ -1297,8 +1546,7 @@ static bool fast_cover_key(const char *source, const char *title, const char *au
+@@ -1297,8 +1560,7 @@ static bool fast_cover_key(const char *source, const char *title, const char *au
      if (!title || !*title) return false;
      memset(header, 0, sizeof(*header));
      if (!cover_cache_key(source, title, author, path, 120, &header->source)) return false;
@@ -71866,7 +71923,7 @@ index 15cea42..26c60e6 100644
      header->revision = FAST_COVER_REVISION; header->width = key.width; header->height = key.height;
      header->stride = key.stride; header->contrast = key.contrast; header->phase = key.phase;
      return true;
-@@ -1398,18 +1646,9 @@ bool book_cover_fast_cache_read(const char *source, const char *title, const cha
+@@ -1398,18 +1660,9 @@ bool book_cover_fast_cache_read(const char *source, const char *title, const cha
      metalio_cover_key_t ram = finished_fast_ram_key(&expected);
      metalio_cover_meta_t meta;
      if (metalio_cover_cache_get(&ram, out, bytes, &meta)) { *white_edge = meta.white_edge; return true; }
@@ -71887,7 +71944,7 @@ index 15cea42..26c60e6 100644
      if (!file) return false;
      bool ok = fread(&found, 1, sizeof(found), file) == sizeof(found) &&
          found.source.magic == expected.source.magic && found.source.schema == expected.source.schema &&
-@@ -1436,8 +1675,7 @@ static void fast_cache_write(const char *source,const char *title,const char *au
+@@ -1436,8 +1689,7 @@ static void fast_cache_write(const char *source,const char *title,const char *au
      metalio_cover_key_t ram = finished_fast_ram_key(&header);
      (void)metalio_cover_cache_put(&ram, out, (size_t)key.stride * key.height,
          (metalio_cover_meta_t){key.width, key.height, white_edge});
@@ -71897,7 +71954,7 @@ index 15cea42..26c60e6 100644
      if (snprintf(temp, sizeof(temp), "%s.tmp", path) >= (int)sizeof(temp)) return;
      header.white_edge = white_edge;
      const size_t bytes = (size_t)key.stride * key.height;
-@@ -1445,7 +1683,13 @@ static void fast_cache_write(const char *source,const char *title,const char *au
+@@ -1445,7 +1697,13 @@ static void fast_cache_write(const char *source,const char *title,const char *au
      FILE *file = fopen(temp, "wb"); if (!file) return;
      bool ok = fwrite(&header, 1, sizeof(header), file) == sizeof(header) && fwrite(out, 1, bytes, file) == bytes;
      if (fclose(file)) ok = false;
@@ -71912,7 +71969,7 @@ index 15cea42..26c60e6 100644
      (void)remove(temp);
  }
  
-@@ -1592,7 +1836,7 @@ bool book_image_file_grayscale(const char *path, bool png, unsigned width, unsig
+@@ -1592,7 +1850,7 @@ bool book_image_file_grayscale(const char *path, bool png, unsigned width, unsig
  #ifdef ESP_PLATFORM
              ok=metalio_jpeg_gray(NULL,(size_t)st.st_size,file,width,height,out);
              if(ok){fclose(file);return true;}
@@ -71921,7 +71978,7 @@ index 15cea42..26c60e6 100644
              clearerr(file);
              if(fseek(file,0,SEEK_SET)){fclose(file);return false;}
  #endif
-@@ -1742,6 +1986,43 @@ int book_cover_load_io(const char *p,const char *t,const char *a,uint8_t *out,bo
+@@ -1742,6 +2000,43 @@ int book_cover_load_io(const char *p,const char *t,const char *a,uint8_t *out,bo
                      book_cover_load_gray_impl(p,t,a,out,true,&automatic,false,auto_cache);
      return ready?1:automatic?0:-1;
  }
@@ -71965,7 +72022,7 @@ index 15cea42..26c60e6 100644
  bool book_cover_list_cache_dimensions(const char *p,const char *t,const char *a,unsigned *w,unsigned *h) {
      char canonical[256],path[120];cover_cache_header_t key,found;
      if(book_title_from_path(p,canonical,sizeof(canonical)))t=canonical;
-@@ -1811,8 +2092,7 @@ void book_cover_store_sized(const char *path,const char *title,const char *autho
+@@ -1811,8 +2106,7 @@ void book_cover_store_sized(const char *path,const char *title,const char *autho
      metalio_cover_key_t ram=ram_key(&key,1);ram.field[7]=((uint64_t)width<<32)|height;
      metalio_cover_cache_put(&ram,pixels,bytes,(metalio_cover_meta_t){width,height,false});
  #endif
@@ -79984,7 +80041,7 @@ index 0000000..e0e9d26
 +5,66,89,96,42,123,133,178,215,84,184,179,180,222,23,98,255,15,
 +};
 diff --git a/main/book/book_shelf_page_cache.h b/main/book/book_shelf_page_cache.h
-index f6bc500..20664bb 100644
+index f6bc500..de46084 100644
 --- a/main/book/book_shelf_page_cache.h
 +++ b/main/book/book_shelf_page_cache.h
 @@ -13,7 +13,7 @@
@@ -79992,7 +80049,7 @@ index f6bc500..20664bb 100644
  // User2026-11-11: 4 discards pages that froze generated default covers; only all-real pages are
  // captured from now on.
 -#define BOOK_SHELF_ARTWORK_VERSION 4u
-+#define BOOK_SHELF_ARTWORK_VERSION 9u
++#define BOOK_SHELF_ARTWORK_VERSION 10u
  typedef struct { uint64_t v[2]; } book_shelf_page_key_t;
  typedef struct {
      EpdRect area, covers[BOOK_SHELF_PAGE_COVERS];
@@ -82294,6 +82351,58 @@ index 2f49760..9a9a2ad 100644
 +size_t metalio_cover_cache_yield(size_t bytes);
  void metalio_cover_cache_clear(void);
  metalio_cover_stats_t metalio_cover_cache_stats(void);
+diff --git a/main/book/metalio_jpeg.c b/main/book/metalio_jpeg.c
+index 03bb679..e13a427 100644
+--- a/main/book/metalio_jpeg.c
++++ b/main/book/metalio_jpeg.c
+@@ -78,6 +78,16 @@ static size_t jpeg_budget(void) {
+     size_t n=heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+     return n>JPEG_RESERVE?n-JPEG_RESERVE:0;
+ }
++// koko223：漸進式軟解自己有上限，也能把係數暫存到記憶卡，不必像硬解那樣先留 2 MiB。實機外部記憶體只剩 1.6 MiB 時
++// 一開始就被擋掉，封面只好用 1/8 解析度放大，整張糊掉。
++// The progressive decoder is capped and can spill coefficients to the card, so it needs no 2 MiB reserve. With 1.6 MiB
++// free on the device it was refused outright and covers came from an enlarged 1/8 plane.
++#define JPEG_SOFT_RESERVE (640u*1024u)
++#define JPEG_SOFT_CODEC (512u*1024u)
++static size_t jpeg_soft_budget(void) {
++    size_t n=heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
++    return n>JPEG_SOFT_RESERVE?n-JPEG_SOFT_RESERVE:0;
++}
+ static bool jpeg_budget_ok(size_t bytes) {
+     return bytes<=JPEG_WORK_MAX && bytes<=jpeg_budget() &&
+         bytes<=heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM);
+@@ -142,7 +152,7 @@ static void jpeg_soft_skip(j_decompress_ptr jpeg,long count) {
+ 
+ static void jpeg_soft_quiet(j_common_ptr p) { (void)p; }
+ static void *jpeg_soft_alloc(jpeg_soft_t *s, size_t n) {
+-    if (n > JPEG_PROGRESSIVE_WORK_MAX-s->work_bytes || n+512u*1024u>jpeg_budget() || !jpeg_budget_ok(n)) ERREXIT(&s->jpeg,JERR_OUT_OF_MEMORY);
++    if (n > JPEG_PROGRESSIVE_WORK_MAX-s->work_bytes || n>jpeg_soft_budget() || n>heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM)) ERREXIT(&s->jpeg,JERR_OUT_OF_MEMORY);
+     void *p=heap_caps_malloc(n,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+     if (!p) ERREXIT(&s->jpeg,JERR_OUT_OF_MEMORY);
+     s->work_bytes += n;
+@@ -185,7 +195,7 @@ static void jpeg_band_realize(j_common_ptr p) {
+         uint64_t n=(uint64_t)s->bands[i].width*s->bands[i].height*sizeof(JBLOCK);
+         total+=n; if(n>largest)largest=n;
+     }
+-    bool resident=largest+65536u<=heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM) && total+65536u<=JPEG_PROGRESSIVE_WORK_MAX-s->work_bytes && total+65536u<=jpeg_budget();
++    bool resident=largest+65536u<=heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM) && total+65536u<=JPEG_PROGRESSIVE_WORK_MAX-s->work_bytes && total+65536u+JPEG_SOFT_CODEC<=jpeg_soft_budget();
+     for(unsigned i=0;i<s->band_count;++i) {
+         jpeg_soft_check(s);
+         jpeg_band_t *b=&s->bands[i];
+@@ -315,9 +325,9 @@ static bool jpeg_progressive(const uint8_t *data,size_t size,FILE *file,unsigned
+     }
+     s->jpeg.scale_num=1;s->jpeg.scale_denom=scale;s->jpeg.out_color_space=JCS_GRAYSCALE;
+     jpeg_calc_output_dimensions(&s->jpeg);
+-    // 512KiB预留给库内部控制/行缓冲；另保留系统2MiB，不挤占字体与显示。
+-    // Reserve 512KiB for codec control/rows and a separate system 2MiB for fonts/display.
+-    if(jpeg_budget()<(size_t)dw*dh+(size_t)s->jpeg.output_width*2+dw*sizeof(uint64_t)+512u*1024u)goto done;
++    // 512KiB预留给库内部控制/行缓冲；另保留系统640KiB，不挤占字体与显示。
++    // Reserve 512KiB for codec control/rows and a separate system 640KiB for fonts/display.
++    if(jpeg_soft_budget()<(size_t)dw*dh+(size_t)s->jpeg.output_width*2+dw*sizeof(uint64_t)+512u*1024u)goto done;
+     s->gray=jpeg_soft_alloc(s,(size_t)dw*dh);
+     s->scan_rows=jpeg_soft_alloc(s,(size_t)s->jpeg.output_width*2);
+     s->sums=jpeg_soft_alloc(s,(size_t)dw*sizeof(*s->sums));
 diff --git a/main/boot_state.c b/main/boot_state.c
 index 8ddbf85..89f2c93 100644
 --- a/main/boot_state.c
