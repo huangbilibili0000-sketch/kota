@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi136",
+  "version": "2.0.0-rc110-kopi137",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi136.bin",
-  "sha256": "d2d21c628d7efbfdf8419af1effdcd968343ad8990950d1aa6df4d434e88d69a",
-  "notes": "小紙 2.0 kopi136 內測版\n個性化新增「書架樣式」：平面感、立體感。\n立體感是淺色木櫃，書封斜放、有書背；只有大圖示會變。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3742752
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi137.bin",
+  "sha256": "c3ea197201eb50e32cf52e343f89d93a14e4a7714c5f557bc3b2a7a0048e95f9",
+  "notes": "小紙 2.0 kopi137 內測版\n立體書架：木紋、層板和書的影子加深。\n書的斜邊修順，書背只留書名、去掉作者。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3746016
 }

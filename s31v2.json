@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko215",
+  "version": "2.0.0-rc118-koko216",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko215.bin",
-  "sha256": "4eb0b7b6210247c576448e7e7c1b6af1e311b87796d3255f97694e97e831623f",
-  "notes": "2.0 koko215 內測版\n個性化新增「書架樣式」：平面感、立體感。\n立體感是淺色木櫃，書封斜放、有書背；只有大圖示會變。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 4812288
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko216.bin",
+  "sha256": "fabb872c954f5ca4d524ceb441c5f90fd56186d8923dd48099f7aeb5d956229e",
+  "notes": "2.0 koko216 內測版\n立體書架：木紋、層板和書的影子加深。\n書的斜邊修順，書背只留書名、去掉作者。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 4814128
 }
