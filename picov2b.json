@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi133",
+  "version": "2.0.0-rc110-kopi134",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi133.bin",
-  "sha256": "f1d5cd054562952a664341a9ebd6bf4cb0b927f0e08d0972e877d77ec9305f06",
-  "notes": "小紙 2.0 kopi133 內測版\n書封選擇圖片：可用按鈕或滑動換頁。\n修正部分圖片無法加入，處理時會顯示提示。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3640656
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi134.bin",
+  "sha256": "e7d3d864f7eef3227582e1068e6d121c70d4fc08bed2fc4bd357a4016beefcaa",
+  "notes": "小紙 2.0 kopi134 內測版\n直排橫躺的英文、數字往左 5px，對齊中文。\n圖片處理中的字放大。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3640704
 }
