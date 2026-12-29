@@ -865,3 +865,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 無名 ui_cover_gray：64 以下改用小紙曲線並四捨五入，128 以上不變（深色封面不再全黑）。
 - 立體書架：層板下的灰帶與橫線拿掉，改成往下淡出的陰影；替代封面照平面尺寸排版後縮小。
 - BOOK_SHELF_ARTWORK_VERSION 6→7。未經實機確認。
+
+## 2026-12-29 koko220（內測，只有無名）
+- metalio_jpeg.c：252×344 以內的彩色 JPEG 不走硬解，改軟體直接取亮度（實機硬解灰階疑似紅藍對調）；結果幾乎全黑時改用 JPEGDEC 再解。
+- COVER_CACHE_SCHEMA 5→6、BOOK_SHELF_ARTWORK_VERSION 7→8，舊封面快取作廢。
+- tools/metalio_jpeg_host_test.py 的 8×8 彩色硬解斷言已不適用，待更新（本機沒有 libjpeg，未跑）。未經實機確認。
