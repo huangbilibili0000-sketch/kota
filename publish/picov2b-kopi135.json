@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi135",
+  "bin": "Pico-update_2.0.0-rc110-kopi135.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-165/pico/kiikoread-pico-2.0.0-rc110-kopi135.bin",
+  "sha256": "73fe3f34f580418606af829b168acd9dcfde421a49acdb443f8fd90db76f4be7",
+  "size": 3642512,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi135 內測版\n直排新增「數字左右調整」「英文左右調整」。\n原本兩項改名為上下調整，框變扁。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi135-beta-20261229-a1"
+}
