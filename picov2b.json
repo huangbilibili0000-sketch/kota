@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi139",
+  "version": "2.0.0-rc110-kopi140",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi139.bin",
-  "sha256": "fd4f4f60de28a5cb6b088a3303d750335955586f2b8a73dd074ed87e9b2eaad0",
-  "notes": "小紙 2.0 kopi139 內測版\n立體書架：後牆改白底加木紋線，減少殘影。\n層板角落補滿、書的影子變窄。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3746112
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi140.bin",
+  "sha256": "a49f769ed5009ad9041983afdf54791daea22859c9f88f89107e84ac939cd3e3",
+  "notes": "小紙 2.0 kopi140 內測版\n立體書架：換頁先變白再放封面，減少殘影。\n後牆木紋拿掉，只留陰影。\n從立體書架鎖屏約 8 秒後會清一次畫面。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3746512
 }
