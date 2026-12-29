@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko216",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko216.bin",
+  "version": "2.0.0-rc118-koko217",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko217.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-297/metalio47/kiikoread-metalio47-2.0.0-rc118-koko216.bin",
-  "sha256": "fabb872c954f5ca4d524ceb441c5f90fd56186d8923dd48099f7aeb5d956229e",
-  "size": 4814128,
+  "source_path": "run-298/metalio47/kiikoread-metalio47-2.0.0-rc118-koko217.bin",
+  "sha256": "55f04f3f3c5f89dd04ec9f8650ee845d70b26490cc60eca7d9fd79ad2ffda58f",
+  "size": 4814144,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko216 內測版\n立體書架：木紋、層板和書的影子加深。\n書的斜邊修順，書背只留書名、去掉作者。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "nonce": "koko216-beta-20261229-a1"
+  "notes": "2.0 koko217 內測版\n立體書架：後牆改白底加木紋線，減少殘影。\n層板角落補滿、書的影子變窄。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "koko217-beta-20261229-a1"
 }

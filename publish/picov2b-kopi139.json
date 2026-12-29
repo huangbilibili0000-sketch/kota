@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi139",
+  "bin": "Pico-update_2.0.0-rc110-kopi139.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-169/pico/kiikoread-pico-2.0.0-rc110-kopi139.bin",
+  "sha256": "fd4f4f60de28a5cb6b088a3303d750335955586f2b8a73dd074ed87e9b2eaad0",
+  "size": 3746112,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi139 內測版\n立體書架：後牆改白底加木紋線，減少殘影。\n層板角落補滿、書的影子變窄。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi139-beta-20261229-a1"
+}
