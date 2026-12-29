@@ -823,3 +823,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 無名「關機睡眠」第三項「保持淺睡」（NVS lock_keep；舊 shutdown=2 視同先淺後深）。電源選單關機仍照 10 分鐘深睡；低於 10% 時 10 分鐘後深睡。
 - logo 點陣共用一份（IMAO_SPLASH_LOGO_DEFINE），兩台各省約 41 KB。
 - workflow Size report：排除 bootloader／stable，找到不只一份就停，寫 source.txt。
+
+## koko213 / kopi134（內測，2026-12-29）
+- 無名：電源選單「關機」一律 APP_SLEEP_OFF（照原本 kiiko），鎖屏睡眠設定不影響；「徹底關機」與「先淺睡」的鎖屏行為相同（10 分鐘後深睡）。
+- 直排橫躺英文、數字往左 5px（以字級 60 等比例，side_axis_dx）；小紙單純數字串原本就照墨跡置中，不動。
+- 「圖片處理中…」字放大。

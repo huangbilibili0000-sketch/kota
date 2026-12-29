@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko212",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko212.bin",
+  "version": "2.0.0-rc118-koko213",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko213.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-290/metalio47/kiikoread-metalio47-2.0.0-rc118-koko212.bin",
-  "sha256": "9d29498ca2934442afafcb970c47b2d52454a0421664b7e61e648ce1309827b5",
-  "size": 4710256,
+  "source_path": "run-293/metalio47/kiikoread-metalio47-2.0.0-rc118-koko213.bin",
+  "sha256": "4c370db2e5b24bf9634cfe93a7061e674e457d23d3de4d0890fc4522f1f21bf5",
+  "size": 4710288,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko212 內測版\n書封選擇圖片：可用按鈕或滑動換頁。\n修正部分圖片無法加入，處理時會顯示提示。\n關機睡眠新增第三項「保持淺睡」。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "nonce": "koko212-beta-20261229-a1"
+  "notes": "2.0 koko213 內測版\n直排橫躺的英文、數字往左 5px，對齊中文。\n長按電源鍵選關機，一律完全斷電。\n圖片處理中的字放大。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "koko213-beta-20261229-a1"
 }
