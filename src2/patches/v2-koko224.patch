@@ -45497,7 +45497,7 @@ index 0a2048f..8f124b8 100644
      if (s_joinable) { xSemaphoreTake(s_done, portMAX_DELAY); s_joinable = false; }
      if (!s_verified || atomic_load(&s_cancel)) return ESP_ERR_INVALID_STATE;
 diff --git a/boards/metalio47/src/main/sleep.c b/boards/metalio47/src/main/sleep.c
-index 3c8b1f3..68e5b60 100644
+index 3c8b1f3..c383938 100644
 --- a/boards/metalio47/src/main/sleep.c
 +++ b/boards/metalio47/src/main/sleep.c
 @@ -28,6 +28,7 @@
@@ -45975,20 +45975,17 @@ index 3c8b1f3..68e5b60 100644
          if(app_settings_lock_style()==1)ui_wallpaper_cache_commit(fb);
          if(lock_screen_save(fb))(void)pico_boot_mark_frame_cached();
      }
-@@ -341,7 +713,63 @@ static void lock_hint_service(void) {
+@@ -341,7 +713,49 @@ static void lock_hint_service(void) {
  }
  
  
 +// koko162：票紙的黑白等量清理會閃，所以不在鎖屏當下做；鎖滿 5 分鐘、維護喚醒回到外層時補一次（每次鎖屏一次）。
 +// koko163：改清整個畫面，底欄平常是凍結的，影子只有這時能順便清掉。密碼鎖、電量 15% 以下、提示顯示中不做。
 +// The balanced ticket clean flashes, so run it once at the five-minute maintenance wake, over the whole screen so the footer is cleaned too.
-+// koko191：淡入淡出不閃，但影子會慢慢疊；每淡出鎖屏 5 次，鎖屏約 8 秒後（機器多半已放下）整個畫面全刷一次。
-+// 8 秒內解鎖就留到下次；有密碼鎖、電量 15% 以下不刷。使用者 2026-12-25 指定只用在「流暢」。
-+// Fades never flash but ghosts add up: every fifth faded lock, one full-screen pass about eight seconds in, when
-+// the device is usually put down. An earlier unlock leaves it due; PIN locks and low battery skip it.
-+// Smooth mode only, as the user asked.
++// 淡入淡出不閃，但影子會慢慢疊；每淡出鎖屏 5 次記一次該清，等鎖著沒人用時才閃一下清掉（只用在「流暢」，有密碼鎖不做）。
++// 使用者 2026-12-29：鎖屏後不要突然閃，也不要短時間連續閃。
++// Fades never flash but ghosts add up: every fifth faded lock owes one brief clean, done only once the lock has sat idle.
 +#define LOCK_CLEAN_EVERY 5u
-+#define LOCK_CLEAN_DELAY_MS 8000u
 +static unsigned s_lock_fades;
 +extern bool app_book_bookcase_locked(void);
 +static bool lock_clean_count(void) {
@@ -45999,7 +45996,7 @@ index 3c8b1f3..68e5b60 100644
 +    if (s_lock_fades < LOCK_CLEAN_EVERY) ++s_lock_fades;
 +    return s_lock_fades >= LOCK_CLEAN_EVERY && !lock_pin_enabled();
 +}
-+static bool s_lock_count_due; // 這次鎖屏要計次清潔 / this lock owes the counted pass
++static bool s_lock_count_due; // 計次到了，等五分鐘沒人用時清 / the counted pass, done after five idle minutes
 +static bool s_lock_paper_cleaned,s_lock_idle_repaid;
 +static void lock_full_clean(int repay) {
 +    const bool binary=display_system_binary_set(false); // 壁紙要保留灰階 / wallpapers keep their grays
@@ -46015,7 +46012,7 @@ index 3c8b1f3..68e5b60 100644
 +    const uint8_t style=app_settings_lock_style();
 +    if(app_settings_ghost_mode()>=APP_GHOST_TICKET && !display_dc_owed())return; // 鎖屏當下已經清過 / already cleaned when locking
 +    // koko224：翻頁欠的黑等鎖了五分鐘沒人用才還（每次鎖屏一趟，一閃就過）。/ Page-turn debt is repaid once, after five idle minutes.
-+    const bool owed=!s_lock_idle_repaid && display_dc_owed();
++    const bool owed=!s_lock_idle_repaid && (s_lock_count_due || display_dc_owed());
 +    if((!owed && (s_lock_paper_cleaned || (style!=0 && style!=4))) || !s_lock_hint_hl || lock_pin_enabled() ||
 +       s_lock_hint.pending_at || s_lock_hint.until)return;
 +    s_lock_paper_cleaned=s_lock_idle_repaid=true;
@@ -46023,31 +46020,12 @@ index 3c8b1f3..68e5b60 100644
 +    if(!pmu || pmu->soc_permille<150)return;
 +    lock_full_clean(owed?DISPLAY_REPAY_IDLE:DISPLAY_REPAY_BRIEF);
 +}
-+// 計次清潔：所有鎖屏樣式都做；提示顯示中先等。/ The counted pass covers every lock style and waits out a visible hint.
-+static void lock_counted_clean(void) {
-+    if(s_lock_hint.pending_at || s_lock_hint.until)return;
-+    s_lock_count_due=false;
-+    if(!s_lock_hint_hl || lock_pin_enabled())return;
-+    const pmu_snapshot_t *pmu=read_pico_pmu_ready()?read_pico_pmu_get():NULL;
-+    if(!pmu || pmu->soc_permille<150)return;
-+    s_lock_paper_cleaned=true;
-+    lock_full_clean(DISPLAY_REPAY_BRIEF);
-+}
-+
  static void lock_hint_begin(EpdiyHighlevelState *hl) {
 +    s_lock_paper_cleaned=s_lock_idle_repaid=s_lock_count_due=false;
      s_lock_hint_hl=s_boot_lock_active&&!s_boot_lock_known?NULL:hl;
      s_lock_hint.serial=read_pico_pmu_lock_key_serial();
  }
-@@ -356,6 +784,7 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
-     if (!(book_cover_jobs_quiesce(2000) && ui_avatar_quiesce(2000))) return APP_WAKE_TIMEOUT;
-     const int64_t start=esp_timer_get_time();
-     const int64_t deadline=timeout_ms?start+(int64_t)timeout_ms*1000:0;
-+    const int64_t clean_at=start+(int64_t)LOCK_CLEAN_DELAY_MS*1000;
-     bool pickup=acc && app_settings_pickup_wake();
-     sc7a20h_sample_t last={0}; bool last_valid=false;
-     int64_t motion_at=start;
-@@ -364,16 +793,33 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
+@@ -364,16 +778,33 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
      metalio_frontlight(0,50);
      app_wake_source_t wake=APP_WAKE_NONE;
      bool usb_was_blocked=metalio_usb_blocks_sleep();
@@ -46084,11 +46062,10 @@ index 3c8b1f3..68e5b60 100644
          if(lock_take_key_wakeup()) { wake=APP_WAKE_KEY; break; }
          bool usb=metalio_usb_blocks_sleep();
          if (usb && !usb_was_blocked) metalio_usb_serial_reconnect();
-@@ -386,13 +832,17 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
+@@ -386,13 +817,16 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
          lock_resume_io_service();
          lock_resume_service();
          lock_hint_service();
-+        if(s_lock_count_due && esp_timer_get_time()>=clean_at)lock_counted_clean();
 +        if(esp_timer_get_time()-start>=INT64_C(300000000))lock_paper_clean();
 +        s_slog.reason = usb ? SLOG_USB : (s_lock_hint.pending_at || s_lock_hint.until) ? SLOG_HINT :
 +                        (s_lock_io_pending && !s_lock_sd_parked) ? SLOG_IO : SLOG_OTHER;
@@ -46103,14 +46080,7 @@ index 3c8b1f3..68e5b60 100644
                  // 关机未完成仍保持锁定；30秒后重试，不因卡未挂载永远禁用关机。
                  // A failed power-off stays locked and retries after30s, without requiring a mounted card.
                  off_retry_at=esp_timer_get_time()+INT64_C(30000000);
-@@ -402,12 +852,17 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
-                 bool key=false;
-                 int64_t wake_by=deadline;
-                 if(off_at && s_lock_deep_ready && (!wake_by || off_retry_at<wake_by)) wake_by=off_retry_at;
-+                if(s_lock_count_due && (!wake_by || clean_at<wake_by)) wake_by=clean_at; // 到點先醒來清潔 / wake for the counted pass
-                 bool off_deadline=off_at && s_lock_deep_ready && wake_by==off_retry_at;
-                 if(off_deadline && s_lock_frame_cached && !lock_pin_enabled() && !frame_marked && !frame_mark_attempted) {
-                     frame_mark_attempted=true;
+@@ -408,6 +842,10 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
                      frame_marked=pico_boot_mark_frame_cached()==ESP_OK;
                  }
                  esp_err_t err=lock_light_sleep_once(acc,s_lock_sleep_touch,&key,wake_by,off_deadline);
@@ -46121,7 +46091,7 @@ index 3c8b1f3..68e5b60 100644
                  if(key) { wake=APP_WAKE_KEY; break; }
                  if(off_deadline && err==ESP_ERR_TIMEOUT && esp_timer_get_time()>=off_retry_at)
                      off_retry_at=esp_timer_get_time()+INT64_C(30000000);
-@@ -441,6 +896,7 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
+@@ -441,6 +879,7 @@ app_wake_source_t app_light_sleep_wait_timed(sc7a20h_handle_t acc,uint32_t timeo
          // Avoid repeated sleep/wake register transitions; block each loop for key/idle/watchdog scheduling.
          vTaskDelay(pdMS_TO_TICKS(30));
      }
@@ -46129,7 +46099,7 @@ index 3c8b1f3..68e5b60 100644
      lock_hint_finish(wake!=APP_WAKE_KEY);
      if(pickup) (void)sc7a20h_shared_irq_idle(acc);
      if (wake != APP_WAKE_TIMEOUT) metalio_frontlight_restore();
-@@ -494,13 +950,30 @@ static uint64_t lock_light_sleep_slice_us(int64_t wake_by) {
+@@ -494,13 +933,30 @@ static uint64_t lock_light_sleep_slice_us(int64_t wake_by) {
  }
  // TF/字体已同步关闭且电源轨仍停放时直接断电，不先恢复LCD/TF/前光。
  // With media already closed/synced and rails parked, power off without reviving LCD/SD/light.
@@ -46161,7 +46131,7 @@ index 3c8b1f3..68e5b60 100644
      metalio_frontlight(0,50);
      metalio_poweroff();
      vTaskDelay(pdMS_TO_TICKS(1000));
-@@ -518,6 +991,7 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+@@ -518,6 +974,7 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
      // 浅睡准备与恢复全程会使用 I2C/电源轨；先挂起充电监控，避免其插入这些事务。
      // Light-sleep preparation and restoration use I2C and rails; suspend the charger monitor first
      // so it cannot interleave with those transactions.
@@ -46169,7 +46139,7 @@ index 3c8b1f3..68e5b60 100644
      metalio_charger_suspend();
      bool touch_asleep=false,lcd_stopped=false,keys_ready=false,rails_cut=false,pins_prepared=false;
      uint16_t saved_rails=0;
-@@ -526,9 +1000,12 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+@@ -526,9 +983,12 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
      if (!s_lock_sd_parked) {
          s_lock_io_no_media = !info.mounted;
          s_lock_io_pending = true;
@@ -46182,7 +46152,7 @@ index 3c8b1f3..68e5b60 100644
      if(err==ESP_OK) {
          err=cst836u_set_mode(touch,CST836U_MODE_DEEPSLEEP);
          touch_asleep=err==ESP_OK;
-@@ -537,6 +1014,7 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+@@ -537,6 +997,7 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
          err = read_pico_sd_sync();
          s_lock_sd_parked = err == ESP_OK;
      }
@@ -46190,7 +46160,7 @@ index 3c8b1f3..68e5b60 100644
      if(err==ESP_OK) {
          metalio_haptic_stop();
          metalio_frontlight(0,50);
-@@ -555,29 +1033,49 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+@@ -555,29 +1016,49 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
      if(err==ESP_OK) { keys_ready=lock_prepare_key_wake(); if(!keys_ready) err=ESP_ERR_INVALID_STATE; }
      if(err==ESP_OK) err=esp_sleep_enable_timer_wakeup(lock_light_sleep_slice_us(wake_by));
      if(err==ESP_OK && metalio_usb_blocks_sleep()) err=ESP_ERR_INVALID_STATE;
@@ -46242,7 +46212,7 @@ index 3c8b1f3..68e5b60 100644
              err=esp_sleep_enable_timer_wakeup(lock_light_sleep_slice_us(wake_by));
              if(err!=ESP_OK) break;
          }
-@@ -589,20 +1087,23 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+@@ -589,20 +1070,23 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
          power_confirmed=metalio_confirm_power_key();
          if(power_confirmed)key_irq=true;
          else {
@@ -46267,7 +46237,7 @@ index 3c8b1f3..68e5b60 100644
      if(keys_ready) {
          lock_restore_key_wake();
          // 只补记已确认且在恢复期间松开的真实按键；共享IRQ本身不提供解锁授权。
-@@ -610,11 +1111,32 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+@@ -610,11 +1094,32 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
          if(power_confirmed) read_pico_pmu_latch_power_wakeup();
      }
      const int64_t restore_at=esp_timer_get_time();
@@ -46301,7 +46271,7 @@ index 3c8b1f3..68e5b60 100644
      metalio_haptic_resume();
      // If SD was never parked, reopen any handles paused before a failed sleep admission.
      if (!s_lock_sd_parked) (void)lock_resume_media_io(0);
-@@ -623,12 +1145,26 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
+@@ -623,12 +1128,26 @@ static esp_err_t lock_light_sleep_once(sc7a20h_handle_t acc,cst836u_handle_t tou
      // GPIO只唤醒CPU，按键事件按所选单击或双击策略消费。
      // GPIO wakes the CPU; consume key events according to the selected single or double press mode.
      if(key_irq){
@@ -46330,7 +46300,7 @@ index 3c8b1f3..68e5b60 100644
      // 恢复失败仍保持锁屏；仅真正的电源键可交给PIN/解锁逻辑。
      // Restore failure retains the lock; only a real power wake reaches PIN/unlock handling.
      ESP_LOGI(TAG,"S31 light restore: result=%s power_wake=%u",esp_err_to_name(err),*key_wake);
-@@ -744,6 +1280,8 @@ esp_err_t app_enter_host_sleep(app_sleep_mode_t mode) {
+@@ -744,6 +1263,8 @@ esp_err_t app_enter_host_sleep(app_sleep_mode_t mode) {
          if(err==ESP_OK && (metalio_usb_blocks_sleep() || read_pico_ioe_int_level()==0)) err=ESP_ERR_INVALID_STATE;
          if(err==ESP_OK) { rails_cut=true;err=metalio_sleep_cut_rails(&saved_rails); }
          if(err==ESP_OK) {
@@ -46339,7 +46309,7 @@ index 3c8b1f3..68e5b60 100644
              metalio_hold_for_deep_sleep();
              esp_deep_sleep_start();
          }
-@@ -894,37 +1432,37 @@ void enter_lock_and_sleep(
+@@ -894,37 +1415,37 @@ void enter_lock_and_sleep(
      const int64_t radio_at = esp_timer_get_time();
      uint8_t* framebuffer = epd_hl_get_framebuffer(hl);
      // 仅清目标内存，旧页面在拼贴准备期间仍留在屏幕；不提前清白物理面板。
@@ -46393,7 +46363,7 @@ index 3c8b1f3..68e5b60 100644
      }
      const int64_t presented_at = esp_timer_get_time();
      ESP_LOGI(TAG, "S31 lock style=%u GC48 result=%d transfer_ms=%lld ble_ms=%lld prepare_ms=%lld push_ms=%lld visible_ms=%lld", lock_style,
-@@ -945,7 +1483,6 @@ void enter_lock_and_sleep(
+@@ -945,7 +1466,6 @@ void enter_lock_and_sleep(
      // 中文：只缓存成功显示的完整锁屏，必须在密码层覆盖前提交。
      // English: Commit only successfully presented lock art, before the PIN overlay.
      if (lock_drawn && result == EPD_DRAW_SUCCESS) {
@@ -46401,14 +46371,14 @@ index 3c8b1f3..68e5b60 100644
          if (lock_style == 1) ui_wallpaper_cache_commit(framebuffer);
          s_lock_frame_cached=lock_screen_save(framebuffer);
      }
-@@ -956,22 +1493,41 @@ void enter_lock_and_sleep(
+@@ -956,22 +1476,41 @@ void enter_lock_and_sleep(
      ESP_LOGI(TAG, "lock LIGHT");
      epd_poweroff();
      s_lock_sleep_touch=touch;
 +    slog_begin();
 +    battery_log_lock(); // koko154：卡還掛著，先把鎖屏前的紀錄寫完
      lock_hint_begin(hl);
-+    s_lock_count_due=lock_clean_count();
++    s_lock_count_due=lock_clean_count(); // koko224：鎖屏後不再突然閃，改等沒人用 / no sudden flash after locking
      if(lock_pin_enabled()) {
          time_t now=time(NULL);
          app_settings_record_pin_lock(now>=1704067200 && now<=4102444799LL?(uint32_t)now:0);
@@ -46445,7 +46415,7 @@ index 3c8b1f3..68e5b60 100644
  
      // 仅清目标画布，保留面板和真实参考帧；当前页接着单次重绘，无额外白屏。
      // Clear only the target canvas, retaining panel/reference history for the next page presentation.
-@@ -981,6 +1537,7 @@ void enter_lock_and_sleep(
+@@ -981,6 +1520,7 @@ void enter_lock_and_sleep(
      if (ignore_until_ms) {
          *ignore_until_ms = esp_timer_get_time() / 1000 + APP_LOCK_IGNORE_BOOT_MS;
      }
@@ -46453,7 +46423,7 @@ index 3c8b1f3..68e5b60 100644
      ESP_LOGI(TAG, "unlocked");
  }
  
-@@ -996,10 +1553,16 @@ void app_lock_boot_gate(EpdiyHighlevelState *hl, cst836u_handle_t touch, sc7a20h
+@@ -996,10 +1536,16 @@ void app_lock_boot_gate(EpdiyHighlevelState *hl, cst836u_handle_t touch, sc7a20h
              // A hardware power-on with a confirmed power-key press at boot (long-press boot) restores
              // directly and skips the single/double-click gate; other resets keep the gate and PIN
              // verification is unaffected.
@@ -46471,7 +46441,7 @@ index 3c8b1f3..68e5b60 100644
          lock_hint_end();
          (void)app_lock_resume_frame(NULL);
          // 异常启动不自动续读，但真实解锁后可以消费已保留的锁定标记。
-@@ -1015,12 +1578,12 @@ void app_lock_boot_gate(EpdiyHighlevelState *hl, cst836u_handle_t touch, sc7a20h
+@@ -1015,12 +1561,12 @@ void app_lock_boot_gate(EpdiyHighlevelState *hl, cst836u_handle_t touch, sc7a20h
      app_lock_font_t saved; app_font_begin_lock(&saved);
      uint8_t *fb = epd_hl_get_framebuffer(hl);
      if (!lock_screen_restore(fb)) {

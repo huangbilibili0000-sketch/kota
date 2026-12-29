@@ -30369,7 +30369,7 @@ index 96dab56..cabada2 100644
 +    return ticket_draw(fb, reader_background, true);
 +}
 diff --git a/boards/pico/src/main/display.c b/boards/pico/src/main/display.c
-index fa62498..2f0967a 100644
+index fa62498..eee47d2 100644
 --- a/boards/pico/src/main/display.c
 +++ b/boards/pico/src/main/display.c
 @@ -54,16 +54,24 @@
@@ -30659,7 +30659,7 @@ index fa62498..2f0967a 100644
  static bool display_needs_full(void) { return s_full_refresh_requested; }
  
  // 统一硬件出口，递归调用也必须覆盖整个扫描过程。/ Guard complete scans, including recursive fallback paths.
-@@ -886,6 +974,60 @@ enum EpdDrawError display_panel_repair(EpdiyHighlevelState* hl) {
+@@ -886,6 +974,46 @@ enum EpdDrawError display_panel_repair(EpdiyHighlevelState* hl) {
      return result;
  }
  
@@ -30693,20 +30693,6 @@ index fa62498..2f0967a 100644
 +    LATENCY_DISPLAY_END();
 +    return result;
 +}
-+bool display_dc_auto_balance(EpdiyHighlevelState* hl) {
-+    dc_load();
-+    if (s_dc_debt < 40) return false;
-+    // 這裡一幀 15 毫秒，翻頁一相約 11 毫秒，所以還 3/4 的幀數就等量；只閃一下，剩下的留在帳上。
-+    // A frame here lasts 15 ms against about 11 per turn phase, so three quarters repays it; capped to one brief flash, the rest stays owed.
-+    int frames = s_dc_debt * 3 / 4;
-+    if (frames > DISPLAY_REPAY_IDLE * 3 / 4) frames = DISPLAY_REPAY_IDLE * 3 / 4; // 使用者 2026-12-29：閃一下可以，1～2 秒不行 / one brief flash only
-+    ESP_LOGI(TAG, "auto dc balance debt=%d frames=%d", s_dc_debt, frames);
-+    if (dc_balance_run(hl, frames, false) != EPD_DRAW_SUCCESS) return false;
-+    s_dc_debt -= frames * 4 / 3;
-+    if (s_dc_debt < 0) s_dc_debt = 0;
-+    dc_save();
-+    return true;
-+}
 +
 +// 正向：360 相淨負偏置（約 6 秒）。反向：120 相淨正偏置，為正向的 1/3（約 2 秒）。
 +// 使用者手動做過正向就算全部還清。/ A manual forward run settles the ledger.
@@ -30720,7 +30706,7 @@ index fa62498..2f0967a 100644
  enum EpdDrawError update_display_image_gray(EpdiyHighlevelState* hl) {
      LATENCY_DISPLAY_BEGIN();
      bool held = pico_online_display_begin();
-@@ -964,6 +1106,7 @@ enum EpdDrawError update_display_area_full_with(
+@@ -964,6 +1092,7 @@ enum EpdDrawError update_display_area_full_with(
      bool held = pico_online_display_begin();
      enum EpdDrawError result = display_needs_full()
          ? update_display_full_unlocked(hl) : update_display_area_full_with_unlocked(hl, waveform, mode, area);
@@ -30728,7 +30714,7 @@ index fa62498..2f0967a 100644
      pico_online_display_end(held);
      LATENCY_DISPLAY_END();
      return result;
-@@ -982,6 +1125,7 @@ enum EpdDrawError update_display_reader_area(EpdiyHighlevelState *hl,
+@@ -982,6 +1111,7 @@ enum EpdDrawError update_display_reader_area(EpdiyHighlevelState *hl,
                        : epd_hl_update_area_diff_exact(hl, mode, 25, area);
          epd_hl_waveform(hl, &E0470_WAVEFORM);
          rails_keepalive();
@@ -34187,7 +34173,7 @@ index 27143cc..6c5713c 100644
 -    return error;
 -}
 diff --git a/boards/pico/src/main/sleep.c b/boards/pico/src/main/sleep.c
-index 36e47d9..c11420b 100644
+index 36e47d9..fc7baf9 100644
 --- a/boards/pico/src/main/sleep.c
 +++ b/boards/pico/src/main/sleep.c
 @@ -31,7 +31,6 @@
@@ -34495,7 +34481,7 @@ index 36e47d9..c11420b 100644
      (void)app_sync_time_to_pmu();
      pmu_selftest_prepare_powerdown();
      esp_err_t err = read_pico_pmu_action(PMU_ACTION_HOST_NORMAL_RESTART, 250, 0x5052);
-@@ -641,21 +809,150 @@ bool lock_pin_grace_active(void) {
+@@ -641,21 +809,147 @@ bool lock_pin_grace_active(void) {
             (uint32_t)now - locked_at < (uint32_t)app_settings_pin_grace_minutes() * 60u;
  }
  
@@ -34606,13 +34592,10 @@ index 36e47d9..c11420b 100644
 +               snap + (size_t)row * row_bytes, row_bytes);
 +    }
 +}
-+// kopi114：淡入淡出不閃，但影子會慢慢疊；每淡出鎖屏 5 次，鎖屏約 8 秒後（機器多半已放下）整個畫面全刷一次。
-+// 8 秒內解鎖就留到下次；有密碼鎖、電量 15% 以下不刷。使用者 2026-12-25 指定只用在「流暢」。
-+// Fades never flash but ghosts add up: every fifth faded lock, one full-screen pass about eight seconds in, when
-+// the device is usually put down. An earlier unlock leaves it due; PIN locks and low battery skip it.
-+// Smooth mode only, as the user asked.
++// 淡入淡出不閃，但影子會慢慢疊；每淡出鎖屏 5 次記一次該清，等鎖著沒人用時才閃一下清掉（只用在「流暢」，有密碼鎖不做）。
++// 使用者 2026-12-29：鎖屏後不要突然閃，也不要短時間連續閃。
++// Fades never flash but ghosts add up: every fifth faded lock owes one brief clean, done only once the lock has sat idle.
 +#define LOCK_CLEAN_EVERY 5u
-+#define LOCK_CLEAN_DELAY_MS 8000u
 +static unsigned s_lock_fades;
 +extern bool app_book_bookcase_locked(void);
 +static bool lock_clean_count(void) {
@@ -34660,7 +34643,7 @@ index 36e47d9..c11420b 100644
  }
  
  void enter_lock_and_sleep(
-@@ -676,34 +973,66 @@ void enter_lock_and_sleep(
+@@ -676,34 +970,66 @@ void enter_lock_and_sleep(
      // 主动拼贴只在当前页上局部显示圆锁；各样式在RAM中准备完整最终画面。
      // Manual collages show a local badge over the current page; compose each complete final frame in RAM.
      uint8_t lock_style = app_settings_lock_style();
@@ -34742,7 +34725,7 @@ index 36e47d9..c11420b 100644
      if (lock_style == 1 && lock_drawn && result == EPD_DRAW_SUCCESS) ui_wallpaper_cache_commit(framebuffer);
  
      // PIN也只保存成功显示的原样式，密码输入层不能把兜底或键盘写成锁图。
-@@ -711,6 +1040,8 @@ void enter_lock_and_sleep(
+@@ -711,6 +1037,8 @@ void enter_lock_and_sleep(
      if(lock_drawn && result==EPD_DRAW_SUCCESS && lock_pin_enabled() && lock_screen_save(framebuffer))
          (void)pico_boot_mark_frame_cached();
      app_lock_wait_key_idle(800);
@@ -34751,50 +34734,33 @@ index 36e47d9..c11420b 100644
      // 锁屏先浅睡，十分钟后进入深睡；按键唤醒使用已保存的页面检查点。
      // Locks light-sleep first, enter deep sleep after ten minutes and wake through the saved page checkpoint.
      ESP_LOGI(TAG, "lock LIGHT");
-@@ -729,15 +1060,59 @@ void enter_lock_and_sleep(
+@@ -729,15 +1057,42 @@ void enter_lock_and_sleep(
          // The PIN loop checks grace after the actual wake key, never before waiting.
          lock_screen_authenticate(hl, touch, acc, false);
      }
 -    else wake = app_light_sleep_wait_timed(NULL, APP_LOCK_LIGHT_SLEEP_MS);
 +    bool paper_cleaned = lock_flash || app_settings_ghost_mode() == APP_GHOST_TICKET; // 鎖屏時清過就不再清
 +    const EpdRect whole = {0, 0, UI_LOCK_WIDTH, UI_LOCK_HEIGHT};
++    // kopi143：鎖屏後不再突然閃，計次清潔跟還帳都等十分鐘沒人用時一起做，只閃一下。
++    // No sudden flash after locking: the counted clean and the repayment share one brief pass after ten idle minutes.
 +    const bool count_due = lock_clean_count();
-+    if (!lock_pin_enabled()) {
-+        wake = app_light_sleep_wait_timed(NULL, count_due ? LOCK_CLEAN_DELAY_MS : APP_LOCK_LIGHT_SLEEP_MS);
-+        if (count_due && wake == APP_WAKE_TIMEOUT) {
-+            const pmu_snapshot_t *power = read_pico_pmu_get();
-+            const uint32_t key_serial = read_pico_pmu_lock_key_serial();
-+            bool pressed = false;
-+            if (power && power->soc_permille >= 150) {
-+                const enum EpdDrawError cleaned = update_display_reader_area(hl, display_reader_clean_begin(DISPLAY_REPAY_BRIEF), MODE_GC16, whole, true);
-+                display_reader_clean_end(cleaned == EPD_DRAW_SUCCESS);
-+                guard_draw_result(hl, cleaned);
-+                if (cleaned == EPD_DRAW_SUCCESS) { paper_cleaned = true; s_lock_fades = 0; }
-+                epd_poweroff();
-+                (void)read_pico_pmu_poll();
-+                pressed = read_pico_pmu_lock_key_serial() != key_serial; // 清潔途中按了電源鍵就解鎖 / honour a key pressed meanwhile
-+            }
-+            wake = pressed ? APP_WAKE_KEY
-+                           : app_light_sleep_wait_timed(NULL, APP_LOCK_LIGHT_SLEEP_MS - LOCK_CLEAN_DELAY_MS);
-+        }
-+    }
++    if (!lock_pin_enabled()) wake = app_light_sleep_wait_timed(NULL, APP_LOCK_LIGHT_SLEEP_MS);
      while (wake == APP_WAKE_TIMEOUT) {
          // PMU SOFT_SLEEP drops the ESP rail while keeping its RTC alive. A short
          // power-key press boots the host; the e-paper keeps this lock image.
-+        // kopi91：鎖了十分鐘、沒人在看時才自動平衡（會黑白一次再重畫鎖屏圖）；電量 15% 以下不做，途中按鍵就解鎖。
-+        // Balance only after ten idle minutes, redraw the lock art, skip on low battery and honour a key pressed meanwhile.
++        // 鎖了十分鐘、沒人在看時才清，最多閃一下；電量 15% 以下不做，途中按鍵就解鎖。
++        // Clean only after ten idle minutes with one brief flash; skip on low battery and honour a key pressed meanwhile.
 +        if (lock_drawn && result == EPD_DRAW_SUCCESS && !lock_pin_enabled()) {
 +            const pmu_snapshot_t *power = read_pico_pmu_get();
 +            const uint32_t key_serial = read_pico_pmu_lock_key_serial();
-+            // kopi96：沒做平衡時做一次完整 GC16（每次鎖屏最多一次），此時已十分鐘沒人在看。
-+            // kopi114：「流暢」改清整個畫面，原本只清票紙，上下資訊列的影子一直沒清到；其他模式照舊。
-+            // Without a balance run, one full pass; smooth mode covers the whole screen, since the paper alone left the status rows ghosted.
++            // 「流暢」或有欠帳時清整個畫面，只清票紙的話上下資訊列的影子清不到。/ Cover the whole screen in smooth mode or when debt is owed.
 +            const bool idle_ok = power && power->soc_permille >= 150;
-+            const bool balanced = idle_ok && display_dc_auto_balance(hl);
-+            const bool clean_paper = idle_ok && !balanced && ticket && !paper_cleaned;
-+            if (clean_paper) result = update_display_reader_area(hl, &E0470_FULL_WAVEFORM, MODE_GC16,
-+                app_settings_ghost_mode() == APP_GHOST_SMOOTH ? whole : paper, true);
-+            if (balanced || clean_paper) {
++            const bool clean_paper = idle_ok && !paper_cleaned && (ticket || count_due || display_dc_owed());
++            if (clean_paper) {
++                const bool wide = count_due || display_dc_owed() || app_settings_ghost_mode() == APP_GHOST_SMOOTH;
++                result = update_display_reader_area(hl, wide ? display_reader_clean_begin(DISPLAY_REPAY_IDLE) : &E0470_FULL_WAVEFORM,
++                    MODE_GC16, wide ? whole : paper, true);
++                if (wide) display_reader_clean_end(result == EPD_DRAW_SUCCESS);
 +                paper_cleaned = true;
 +                s_lock_fades = 0;
 +                epd_poweroff();
@@ -34812,7 +34778,7 @@ index 36e47d9..c11420b 100644
      pico_boot_clear_resume();
      s_lock_deep_ready=false;
      s_lock_hint_hl=NULL;
-@@ -757,7 +1132,9 @@ void enter_lock_and_sleep(
+@@ -757,7 +1112,9 @@ void enter_lock_and_sleep(
      }
      read_pico_pmu_drain_events();
      if (ignore_until_ms) {
@@ -34823,7 +34789,7 @@ index 36e47d9..c11420b 100644
      }
      ESP_LOGI(TAG, "unlocked");
  }
-@@ -787,9 +1164,9 @@ void app_lock_boot_gate(EpdiyHighlevelState *hl, cst836u_handle_t touch, sc7a20h
+@@ -787,9 +1144,9 @@ void app_lock_boot_gate(EpdiyHighlevelState *hl, cst836u_handle_t touch, sc7a20h
      if (!lock_screen_restore(fb)) {
          // 冷启动丢失锁屏缓存时没有当前页面，用干净底图并继续密码校验。
          // A cold start with no retained art has no current page; use a clean base and keep authentication.
@@ -67679,7 +67645,7 @@ index 0000000..2e2b8a5
 +    s_dc_paying = 0;
 +}
 diff --git a/main/display.h b/main/display.h
-index a62cc26..a6bedcb 100644
+index a62cc26..5eab63e 100644
 --- a/main/display.h
 +++ b/main/display.h
 @@ -11,6 +11,7 @@
@@ -67690,7 +67656,7 @@ index a62cc26..a6bedcb 100644
  
  #include "epd_highlevel.h"
  #include "epdiy.h"
-@@ -115,11 +116,25 @@ enum EpdDrawError update_display_from_white_with(
+@@ -115,11 +116,24 @@ enum EpdDrawError update_display_from_white_with(
  enum EpdDrawError update_display_white(EpdiyHighlevelState* hl);
  enum EpdDrawError update_display_full(EpdiyHighlevelState* hl);
  
@@ -67712,11 +67678,10 @@ index a62cc26..a6bedcb 100644
 +enum EpdDrawError display_dc_recover_reverse(EpdiyHighlevelState* hl);
 +/// kopi91：累積多推白的量夠大時自動推回並重畫目前畫面；不需要時立即返回 false。只在鎖屏進深睡前呼叫。
 +/// Auto-balance the accumulated white bias and repaint the current frame; false when nothing is due. Lock-time only.
-+bool display_dc_auto_balance(EpdiyHighlevelState* hl);
  /// 图片页清除旧光学状态，再驱动完整灰阶。/ Clear the prior optical state and drive the full gray ladder for images.
  enum EpdDrawError update_display_image_gray(EpdiyHighlevelState* hl);
  enum EpdDrawError update_display_with(
-@@ -146,6 +161,17 @@ enum EpdDrawError update_display_area_diff_with(
+@@ -146,6 +160,17 @@ enum EpdDrawError update_display_area_diff_with(
      EpdiyHighlevelState* hl, const EpdWaveform* waveform, enum EpdDrawMode mode,
      EpdRect area
  );
