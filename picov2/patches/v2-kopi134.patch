@@ -31031,7 +31031,7 @@ index 48f28e7..f1c33f8 100644
      return true;
  }
 diff --git a/boards/pico/src/main/font/ttf_font.c b/boards/pico/src/main/font/ttf_font.c
-index acc80d5..890ac4e 100644
+index acc80d5..5b293d0 100644
 --- a/boards/pico/src/main/font/ttf_font.c
 +++ b/boards/pico/src/main/font/ttf_font.c
 @@ -21,6 +21,7 @@
@@ -31937,7 +31937,7 @@ index acc80d5..890ac4e 100644
          if (glyph == NULL) continue;
          blit_rotated(framebuffer, x, y, cell, pixel_height, baseline, glyph, fg, bg);
          cell += glyph->advance_x;
-@@ -2997,83 +3392,321 @@ int ttf_draw_text_px_rotated(
+@@ -2997,83 +3392,336 @@ int ttf_draw_text_px_rotated(
      return cell;
  }
  
@@ -32031,6 +32031,20 @@ index acc80d5..890ac4e 100644
 +        length += tracking_px;
 +    }
 +}
++// 直排橫躺的數字串（10:30、3.14）沒有 p 那樣往下的尾巴，照英文的中線放會偏右，往左收回；標準字級 60 收 5px，其他字級等比例。
++// Digit runs have no descender, so the Latin H-to-p axis leaves them right of the column: pull them back 5 px at size 60.
++static bool side_run_is_number(uint32_t cp, const char* next) {
++    bool digit = false;
++    for (;;) {
++        if ((cp >= 'A' && cp <= 'Z') || (cp >= 'a' && cp <= 'z') || (cp >= 0xc0 && cp < 0x250)) return false;
++        if (cp >= '0' && cp <= '9') digit = true;
++        if (!*next) return digit;
++        cp = decode_utf8(&next);
++        if (cp >= 0x250 && !(cp >= 0x2010 && cp <= 0x201d) && !(cp >= 0xff01 && cp <= 0xff40)) return digit;
++    }
++}
++static int number_run_dx(int pixel_height) { return -(pixel_height * 5 + 30) / 60; }
++
 +static int vertical_alnum_class(uint32_t cp, uint32_t prev, const char *next) {
 +    if (cp >= '0' && cp <= '9') return 1;
 +    if (vertical_user_latin_cp(cp)) return 2;
@@ -32112,7 +32126,7 @@ index acc80d5..890ac4e 100644
      int run_dx = 0;
      bool in_centered_run = false;
 +    int rotated_dx = 0;
-+    bool in_rotated_run = false;
++    bool in_rotated_run = false, run_number = false;
 +    int run_kind = 0, run_length = 0, user_dy = 0; // 使用者的數字／英文位置，每串算一次 / resolved once per run
 +    bool run_fresh = false;
      while (*cursor != '\0') {
@@ -32146,6 +32160,7 @@ index acc80d5..890ac4e 100644
 -        if (cp >= '0' && cp <= '9') {
 +        const int kind = side ? 2 : vertical_alnum_class(cp, previous_cp, cursor);
 +        if (kind != run_kind) {
++            run_number = side && side_run_is_number(cp, cursor);
 +            run_kind = kind; user_dy = vertical_alnum_offset(kind); run_fresh = user_dy != 0;
 +            if (run_fresh) run_length = side ? side_run_length(pixel_height, cp, cursor, tracking_px) :
 +                                              vertical_run_length(pixel_height, cp, kind, cursor, tracking_px, cell_px);
@@ -32251,7 +32266,7 @@ index acc80d5..890ac4e 100644
 +                    em_dash ? (em_dash_second ? 0 : 14) :
 +                    (cp >= '0' && cp <= '9') ? 14 :
 +                    ttf_vertical_bracket(cp) && vertical_bracket_opens(cp) && glyph->advance_x < cell_px ? cell_px - glyph->advance_x : 0;
-+                int draw_dx = side ? side_dx : rotated_run ? rotated_dx : 0;
++                int draw_dx = side ? side_dx + (run_number ? number_run_dx(pixel_height) : 0) : rotated_run ? rotated_dx : 0;
 +                if (em_dash && glyph->height > 0) {
 +                    const int v_min = baseline - glyph->top;
 +                    const int v_max = v_min + glyph->height;
@@ -32298,7 +32313,7 @@ index acc80d5..890ac4e 100644
          if (*cursor != '\0') cell += tracking_px;
      }
      return cell;
-@@ -3088,13 +3721,23 @@ static bool cjk_spacing_point(uint32_t cp) {
+@@ -3088,13 +3736,23 @@ static bool cjk_spacing_point(uint32_t cp) {
  // so a caller can reserve room for it.
  int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking_px) {
      if (text == NULL) return 0;
@@ -32326,7 +32341,7 @@ index acc80d5..890ac4e 100644
          if (*cursor != '\0') total += tracking_px;
      }
      return total;
-@@ -3114,11 +3757,12 @@ void ttf_draw_text_px_fitted(
+@@ -3114,11 +3772,12 @@ void ttf_draw_text_px_fitted(
      uint32_t previous = 0;
      while (*cursor) {
          run_apply((size_t)(cursor - text));
@@ -32340,7 +32355,7 @@ index acc80d5..890ac4e 100644
              int advance = space ? space->advance_x : 0;
              space_stretch += text_space_stretch(advance);
              space_shrink += text_space_shrink(advance);
-@@ -3147,16 +3791,19 @@ void ttf_draw_text_px_fitted(
+@@ -3147,16 +3806,19 @@ void ttf_draw_text_px_fitted(
      int adjusted = 0, cursor_x = x;
      cursor = text;
      while (*cursor) {
@@ -32364,7 +32379,7 @@ index acc80d5..890ac4e 100644
                  }
              }
          }
-@@ -3202,13 +3849,14 @@ void ttf_draw_text_px_bw(
+@@ -3202,13 +3864,14 @@ void ttf_draw_text_px_bw(
      const char* cursor = text;
      while (*cursor != '\0') {
          run_apply((size_t)(cursor - text));

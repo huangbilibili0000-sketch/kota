@@ -79654,7 +79654,7 @@ index 2fa6c2b..2bed7a5 100644
  bool app_font_activate_reading(void);
  bool app_font_retry_active(void);
 diff --git a/main/font/ttf_font.c b/main/font/ttf_font.c
-index 3e68f1e..d18cf67 100644
+index 3e68f1e..98fc204 100644
 --- a/main/font/ttf_font.c
 +++ b/main/font/ttf_font.c
 @@ -19,6 +19,7 @@
@@ -80033,8 +80033,10 @@ index 3e68f1e..d18cf67 100644
 -    if (s_draw_runs != NULL && ttf_font_slot_ready(s_draw_runs[0].slot)) {
 -        ttf_font_select(s_draw_runs[0].slot);
 -    }
--}
--
++    if (s_draw_runs != NULL) run_select(&s_draw_runs[0]);
++    else ttf_style_select(0, 100);
+ }
+ 
 -// 一行里的 run 很少（通常只有一个），线性看过去比二分更快也更好读。
 -// A line has few runs, usually one, so a linear walk beats a binary search.
 -static uint8_t run_slot_at(size_t offset) {
@@ -80044,10 +80046,8 @@ index 3e68f1e..d18cf67 100644
 -        slot = s_draw_runs[i].slot;
 -    }
 -    return slot;
-+    if (s_draw_runs != NULL) run_select(&s_draw_runs[0]);
-+    else ttf_style_select(0, 100);
- }
- 
+-}
+-
 -// 绘制循环每个字都调用，所以只在真的换槽时才动游标。没有 run 表时什么都不做，
 +// 绘制循环每个字都调用；一行里的 run 很少，线性看过去就好。没有 run 表时什么都不做，
  // 保持单字体调用方的行为完全不变。
@@ -80636,7 +80636,7 @@ index 3e68f1e..d18cf67 100644
  
  // 竖排取形三级回退：竖排呈现形 -> 换过的横排字形转 90° -> 原字形转 90°。
  // 字体缺哪一级就退到下一级，引号不会因为缺字形整段消失。
-@@ -3403,30 +3798,271 @@ int ttf_draw_text_px_rotated(
+@@ -3403,30 +3798,285 @@ int ttf_draw_text_px_rotated(
      const char* cursor = text;
      while (*cursor != '\0') {
          run_apply((size_t)(cursor - text));
@@ -80834,6 +80834,20 @@ index 3e68f1e..d18cf67 100644
 +        length += tracking_px;
 +    }
 +}
++// 直排橫躺的數字串（10:30、3.14）沒有 p 那樣往下的尾巴，照英文的中線放會偏右，往左收回；標準字級 60 收 5px，其他字級等比例。
++// Digit runs have no descender, so the Latin H-to-p axis leaves them right of the column: pull them back 5 px at size 60.
++static bool side_run_is_number(uint32_t cp, const char* next) {
++    bool digit = false;
++    for (;;) {
++        if ((cp >= 'A' && cp <= 'Z') || (cp >= 'a' && cp <= 'z') || (cp >= 0xc0 && cp < 0x250)) return false;
++        if (cp >= '0' && cp <= '9') digit = true;
++        if (!*next) return digit;
++        cp = decode_utf8(&next);
++        if (cp >= 0x250 && !(cp >= 0x2010 && cp <= 0x201d) && !(cp >= 0xff01 && cp <= 0xff40)) return digit;
++    }
++}
++static int number_run_dx(int pixel_height) { return -(pixel_height * 5 + 30) / 60; }
++
 +static int vertical_alnum_class(uint32_t cp, uint32_t prev, const char *next) {
 +    if (cp >= '0' && cp <= '9') return 1;
 +    if (vertical_user_latin_cp(cp)) return 2;
@@ -80914,9 +80928,13 @@ index 3e68f1e..d18cf67 100644
      int cell = 0;
      const char* cursor = text;
      uint32_t previous_cp = 0;
-@@ -3440,20 +4076,63 @@ int ttf_draw_text_px_vertical(
+@@ -3439,21 +4089,68 @@ int ttf_draw_text_px_vertical(
+     // is measured and centered as a whole instead.
      int run_dx = 0;
      bool in_centered_run = false;
++#if KIIKO_BOARD_METALIO47
++    bool run_number = false;
++#endif
      while (*cursor != '\0') {
 -        run_apply((size_t)(cursor - text));
 +        const size_t cap_off = (size_t)(cursor - text);
@@ -80946,6 +80964,7 @@ index 3e68f1e..d18cf67 100644
 +#if KIIKO_BOARD_METALIO47
 +        const int kind = side ? 2 : vertical_alnum_class(cp, previous_cp, cursor);
 +        if (kind != run_kind) {
++            run_number = side && side_run_is_number(cp, cursor);
 +            run_kind = kind; user_dy = vertical_alnum_offset(kind); run_fresh = user_dy != 0;
 +            if (run_fresh) run_length = side ? side_run_length(pixel_height, cp, cursor, tracking_px) :
 +                                              vertical_run_length(pixel_height, cp, kind, cursor, tracking_px);
@@ -80983,7 +81002,7 @@ index 3e68f1e..d18cf67 100644
              // 量这一串的墨迹范围：竖排里每个字都落在同一个 x 上，前进只在 y 方向，所以横向范围
              // 就是各字身框的并集——把前进量算进去会把框量歪，整串随之偏移。
              // Measure this run's ink box: in a vertical column every glyph shares one x and the advance
-@@ -3463,31 +4142,102 @@ int ttf_draw_text_px_vertical(
+@@ -3463,31 +4160,103 @@ int ttf_draw_text_px_vertical(
              int ink_left = glyph->left;
              int ink_right = glyph->left + glyph->width;
              const char* scan = cursor;
@@ -81040,7 +81059,8 @@ index 3e68f1e..d18cf67 100644
 +                    user_dy = vertical_run_shift(user_dy, y + cell + base_dy + glyph->left, y + cell + base_dy + run_length);
 +                    run_fresh = false;
 +                }
-+                blit_rotated(framebuffer, x + rot_dx, y, cell + punct_dy + user_dy + base_dy,
++                const int num_dx = (side ? run_number : cp >= '0' && cp <= '9') ? number_run_dx(pixel_height) : 0;
++                blit_rotated(framebuffer, x + rot_dx + num_dx, y, cell + punct_dy + user_dy + base_dy,
 +                             pixel_height, baseline, glyph, fg, bg);
 +#else
                  blit_rotated(framebuffer, x, y, cell, pixel_height, baseline, glyph, fg, bg);
@@ -81095,7 +81115,7 @@ index 3e68f1e..d18cf67 100644
          if (*cursor != '\0') cell += tracking_px;
      }
      return cell;
-@@ -3505,10 +4255,19 @@ int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking
+@@ -3505,10 +4274,19 @@ int ttf_vertical_text_height_px(int pixel_height, const char* text, int tracking
      pixel_height = clamp_px(pixel_height);
      int total = 0;
      const char* cursor = text;
@@ -81118,7 +81138,7 @@ index 3e68f1e..d18cf67 100644
          if (*cursor != '\0') total += tracking_px;
      }
      return total;
-@@ -3528,11 +4287,12 @@ void ttf_draw_text_px_fitted(
+@@ -3528,11 +4306,12 @@ void ttf_draw_text_px_fitted(
      uint32_t previous = 0;
      while (*cursor) {
          run_apply((size_t)(cursor - text));
@@ -81132,7 +81152,7 @@ index 3e68f1e..d18cf67 100644
              int advance = space ? space->advance_x : 0;
              space_stretch += text_space_stretch(advance);
              space_shrink += text_space_shrink(advance);
-@@ -3561,11 +4321,14 @@ void ttf_draw_text_px_fitted(
+@@ -3561,11 +4340,14 @@ void ttf_draw_text_px_fitted(
      int adjusted = 0, cursor_x = x;
      cursor = text;
      while (*cursor) {
@@ -81151,7 +81171,7 @@ index 3e68f1e..d18cf67 100644
          if (*cursor) {
              const char* peek = cursor;
              uint32_t next = decode_utf8(&peek);
-@@ -3607,13 +4370,14 @@ void ttf_draw_text_px_bw(
+@@ -3607,13 +4389,14 @@ void ttf_draw_text_px_bw(
      const char* cursor = text;
      while (*cursor != '\0') {
          run_apply((size_t)(cursor - text));
@@ -81169,7 +81189,7 @@ index 3e68f1e..d18cf67 100644
                  for (int gx = 0; gx < glyph->width; gx++) {
                      uint8_t alpha = glyph->bitmap[gy * glyph->width + gx];
                      uint8_t ink = alpha >= 128 ? fg : bg;
-@@ -3630,6 +4394,9 @@ void ttf_draw_text_px_bw(
+@@ -3630,6 +4413,9 @@ void ttf_draw_text_px_bw(
  // 中文：浅睡恢复同一个槽和文件；不调用字体选择/设置保存，避免临时异常覆盖阅读字体。
  // English: Reopen the same face without font selection/settings writes, preserving reader intent.
  esp_err_t ttf_font_suspend_io(void) {
@@ -81179,7 +81199,7 @@ index 3e68f1e..d18cf67 100644
      ttf_font_slots_init();
      for (int i=0; i<TTF_FONT_SLOTS; ++i) {
          ttf_slot_t *face = &s_slots[i];
-@@ -3656,8 +4423,14 @@ esp_err_t ttf_font_resume_io(void) {
+@@ -3656,8 +4442,14 @@ esp_err_t ttf_font_resume_io(void) {
          if (fd < 0 || fstat(fd, &now) || now.st_size != face->f_io_stat.st_size ||
              now.st_mtime != face->f_io_stat.st_mtime || lseek(fd, face->f_io_position, SEEK_SET) < 0) {
              if (fd >= 0) close(fd);
