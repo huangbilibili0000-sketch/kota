@@ -837,3 +837,8 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 
 ## 正式版 koko214 / kopi135（2026-12-29）
 - 無名 run-295（stable patch）、小紙 run-165 的 pico-stable。取代 koko211 / kopi132。
+
+## koko215 / kopi136（內測，2026-12-29）
+- 個性化「書架樣式」：平面感（預設）、立體感（NVS shelf_solid，未進備份）。立體感只影響大圖示書架。
+- 畫法在 main/apps/book_shelf_solid.inc＋book_shelf_wood.h（648×288、4bpp 木紋，一層重複三次）；app_book.c 以 shelf_solid() 分支接入，平面書架路徑不變。
+- 要移除：刪上述兩檔、shelf_solid() 分支與 SETTINGS_SHELF_LOOK。

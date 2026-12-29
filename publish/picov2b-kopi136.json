@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi136",
+  "bin": "Pico-update_2.0.0-rc110-kopi136.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-166/pico/kiikoread-pico-2.0.0-rc110-kopi136.bin",
+  "sha256": "d2d21c628d7efbfdf8419af1effdcd968343ad8990950d1aa6df4d434e88d69a",
+  "size": 3742752,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi136 內測版\n個性化新增「書架樣式」：平面感、立體感。\n立體感是淺色木櫃，書封斜放、有書背；只有大圖示會變。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi136-beta-20261229-a1"
+}
