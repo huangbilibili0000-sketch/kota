@@ -1,17 +1,17 @@
 {
   "manifest": "s31v2-stable.json",
-  "version": "2.0.0-rc118-koko211",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko211-stable.bin",
+  "version": "2.0.0-rc118-koko214",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko214-stable.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-289/metalio47/kiikoread-metalio47-2.0.0-rc118-koko211.bin",
-  "sha256": "20cdfbf3bd56b722bde9a31ed7413494dc78bae4652384959e2c191fe8da2cc1",
-  "size": 4751136,
+  "source_path": "run-295/metalio47/kiikoread-metalio47-2.0.0-rc118-koko214.bin",
+  "sha256": "b6fe7ef9f81ce3072522d81d8de77562bacde1119a9e6e4938ee86c81cac5271",
+  "size": 4712688,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko211 正式版\n書架可切換大圖示，沒封面的書可選圖案、書名或自己的圖。\n註解改小字，點了跳出卡片。直排的英文、數字、標點更整齊。\n修改自 kiiko，非官方，請勿商用。",
+  "notes": "2.0 koko214 正式版\n鎖屏可選「保持淺睡」；長按選關機會完全斷電。\n直排的數字、英文可以上下左右調整位置。\n書封可以選自己的圖片，選圖頁可換頁。\n修改自 kiiko，非官方，請勿商用。",
   "stable_approved": true,
-  "nonce": "koko211-stable-20261228-a1"
+  "nonce": "koko214-stable-20261229-a1"
 }
