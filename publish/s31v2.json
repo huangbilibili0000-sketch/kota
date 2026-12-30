@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko229",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko229.bin",
+  "version": "2.0.0-rc118-koko230",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko230.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-314/metalio47/kiikoread-metalio47-2.0.0-rc118-koko229.bin",
-  "sha256": "7dbec6fe0146d669b5e5433279504fbd4dd81ccb3a59f278a2f743f1122fdcf1",
-  "size": 4835296,
+  "source_path": "run-315/metalio47/kiikoread-metalio47-2.0.0-rc118-koko230.bin",
+  "sha256": "78d12d6b39bf07b1d3488fbedf34978472fffc4b8ae7cc4c2a8677034f382298",
+  "size": 4836128,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko229 內測版\n選了閱讀背景也有水波紋翻頁。\n閱讀背景選單寫明圖片放哪個資料夾。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "nonce": "koko229-beta-20261230-a1"
+  "notes": "2.0 koko230 內測版\n閱讀背景：副檔名寫錯也能讀，整張圖不裁切，讀不出來會寫原因。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "koko230-beta-20261230-a1"
 }
