@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi144",
+  "version": "2.0.0-rc110-kopi145",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi144.bin",
-  "sha256": "baf6b49e4983251b3e42b34ad5283a7cb12917d7031233e021dc76064f7f51c0",
-  "notes": "小紙 2.0 kopi144 內測版\n很黑的封面，鎖屏票根和立體感書架看得清楚了。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3746816
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi145.bin",
+  "sha256": "44aafbddb62ee0cbaad1073166c084d1a92efa1195e8aa1b6a02850799bd694e",
+  "notes": "小紙 2.0 kopi145 內測版\n新增首頁樣式（個性化），圖案放記憶卡「首頁樣式」。\n直排的「·」置中佔一格。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3761584
 }

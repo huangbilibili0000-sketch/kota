@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko224",
+  "version": "2.0.0-rc118-koko227",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko224.bin",
-  "sha256": "ce38d6372df7b88e32c96dbf1680ecaf5cb259ce82cedd4171c39df4b356c885",
-  "notes": "2.0 koko224 內測版\n鎖屏後不再突然閃，也不再連閃。\n清殘影、出錯重刷都只閃一下。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 4815936
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko227.bin",
+  "sha256": "7c19d721ee6157b78fa1059bbfdad4ef5193f57b94c68775b03df095ac237f33",
+  "notes": "2.0 koko227 內測版\n首頁樣式改放記憶卡「首頁樣式」，共 12 款，可換頁。\n沒插卡時顯示基本首頁。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 4832672
 }
