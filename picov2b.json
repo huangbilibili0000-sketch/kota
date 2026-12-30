@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi148",
+  "version": "2.0.0-rc110-kopi149",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi148.bin",
-  "sha256": "226ad3d3cd2b9566bc223e1f4237b3e9f639aa5eaedececb06fcb7e16a9d1bd7",
-  "notes": "小紙 2.0 kopi148 內測版\n修正連電腦後介面字不見。\n閱讀背景：副檔名寫錯也能讀，整張圖不裁切，讀不出來會寫原因。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3764432
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi149.bin",
+  "sha256": "831eea3515861063711424d4c2ca8c3e1f3221b8dc5e7c30bd012b2d7322a9e2",
+  "notes": "小紙 2.0 kopi149 內測版\n閱讀背景可讀更多圖檔：GIF、BMP、交錯式 PNG，手機照片會自動轉正。\n讀不了的圖會提示先轉檔。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3768864
 }
