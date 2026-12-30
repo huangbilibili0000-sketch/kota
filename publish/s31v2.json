@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko230",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko230.bin",
+  "version": "2.0.0-rc118-koko231",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko231.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-315/metalio47/kiikoread-metalio47-2.0.0-rc118-koko230.bin",
-  "sha256": "78d12d6b39bf07b1d3488fbedf34978472fffc4b8ae7cc4c2a8677034f382298",
-  "size": 4836128,
+  "source_path": "run-316/metalio47/kiikoread-metalio47-2.0.0-rc118-koko231.bin",
+  "sha256": "90d8510f9b968b3814e2911c53819e45530567a8a9bfe779435bd95aeb3a077a",
+  "size": 4840736,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko230 內測版\n閱讀背景：副檔名寫錯也能讀，整張圖不裁切，讀不出來會寫原因。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "nonce": "koko230-beta-20261230-a1"
+  "notes": "2.0 koko231 內測版\n閱讀背景可讀更多圖檔：GIF、BMP、交錯式 PNG，手機照片會自動轉正。\n讀不了的圖會提示先轉檔。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "koko231-beta-20261230-a1"
 }
