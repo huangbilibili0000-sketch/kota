@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko228",
+  "version": "2.0.0-rc118-koko229",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko228.bin",
-  "sha256": "1e46ad687bdb7264da4bd3331a80f371c29595dd11015a0928ad96d891ebbef7",
-  "notes": "2.0 koko228 內測版\n新增閱讀背景：閱讀設定＞排版，圖片放記憶卡「閱讀背景」。\n水波紋翻頁更明顯。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 4835120
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko229.bin",
+  "sha256": "7dbec6fe0146d669b5e5433279504fbd4dd81ccb3a59f278a2f743f1122fdcf1",
+  "notes": "2.0 koko229 內測版\n選了閱讀背景也有水波紋翻頁。\n閱讀背景選單寫明圖片放哪個資料夾。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 4835296
 }

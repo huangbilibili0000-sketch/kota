@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi146",
+  "version": "2.0.0-rc110-kopi147",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi146.bin",
-  "sha256": "9743d858fdddfbbbf95e09093616715adb89bee646b207f570c9ec6bf746bf9c",
-  "notes": "小紙 2.0 kopi146 內測版\n新增閱讀背景：閱讀設定＞排版，圖片放記憶卡「閱讀背景」。\n水波紋翻頁更明顯，低殘影也能用。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3763520
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi147.bin",
+  "sha256": "1d55d0bd9feaf44bda1356acf9640bd5e7f8d24172d7aecf49fa36f8417a03d8",
+  "notes": "小紙 2.0 kopi147 內測版\n選了閱讀背景也有水波紋翻頁。\n閱讀背景選單寫明圖片放哪個資料夾。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3763600
 }
