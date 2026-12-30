@@ -1,0 +1,3 @@
+board: pico
+map: build/boards/pico/build/Read_Pico.map
+v2-kopi145.patch
