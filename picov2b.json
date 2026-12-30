@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi145",
+  "version": "2.0.0-rc110-kopi146",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi145.bin",
-  "sha256": "44aafbddb62ee0cbaad1073166c084d1a92efa1195e8aa1b6a02850799bd694e",
-  "notes": "小紙 2.0 kopi145 內測版\n新增首頁樣式（個性化），圖案放記憶卡「首頁樣式」。\n直排的「·」置中佔一格。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3761584
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi146.bin",
+  "sha256": "9743d858fdddfbbbf95e09093616715adb89bee646b207f570c9ec6bf746bf9c",
+  "notes": "小紙 2.0 kopi146 內測版\n新增閱讀背景：閱讀設定＞排版，圖片放記憶卡「閱讀背景」。\n水波紋翻頁更明顯，低殘影也能用。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3763520
 }
