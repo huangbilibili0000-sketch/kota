@@ -939,3 +939,6 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 ## koko231 / kopi149（內測，2026-12-30）
 - 閱讀背景：可讀交錯式 PNG、GIF（第一格）、BMP、EXIF 旋轉的 JPG；HEIC／AVIF／動態 WebP／CMYK 顯示「請先轉成 JPG 或 PNG」；不完整的檔案另外提示。
 - 剩餘：無名 392 KB、小紙 415 KB。尚未實機確認。正式版仍為 koko224 / kopi144。
+
+## 正式版 koko231 / kopi149（2026-12-30）
+- 使用者指示上正式版；程式與同號內測相同，只有更新來源不同。無名 s31v2-builds run-318（v2-koko231-stable.patch），小紙 picov2-builds run-181/pico-stable。
