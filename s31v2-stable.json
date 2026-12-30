@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko224",
+  "version": "2.0.0-rc118-koko231",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko224-stable.bin",
-  "sha256": "9c2da25aa85a6a59216a80dbb46e8ae4826c64e9ce07e29537378a7d0aecf885",
-  "notes": "2.0 koko224 正式版\n修正有些封面全黑，深色封面看得清楚。\n書架可選「立體感」木櫃（個性化→書架樣式）。\n清殘影只閃一下，不再黑一秒多。\n修改自 kiiko，非官方，請勿商用。",
-  "size": 4815936
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko231-stable.bin",
+  "sha256": "cc2b969289ce838ebb9559a01185273b259c87464cd6520c46c012e964c12828",
+  "notes": "2.0 koko231 正式版\n新增閱讀背景（閱讀設定→排版），圖片放記憶卡「閱讀背景」。\n新增首頁樣式（個性化），需先放樣式檔。\n水波紋翻頁更明顯。\n修改自 kiiko，非官方，請勿商用。",
+  "size": 4840736
 }
