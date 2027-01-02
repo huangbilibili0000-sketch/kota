@@ -982,3 +982,11 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 診斷：確認（讀回 CCCD 真的開著的數量）、封包總數與最近 ATT 代碼（`--wrap=ble_l2cap_rx`，1B＝按鍵）、連線間隔與延遲、型號／韌體／PnP。
 - 新增 `tools/ble_android_host_test.py`：假翻頁器跑完整流程，兩機原始碼都通過。
 - 建置腳本列檔案清單改用 sed，避免 head 提早關閉造成 141。
+
+## koko238 / kopi156（內測＋正式版，2027-01-02）
+- **改之前的版本：無名 koko237、小紙 kopi155**（內測）；**正式版改之前：koko231 / kopi149**。
+- koko237 / kopi155 實機確認：KeyKey Mini（BLE3）L1 上下頁、L2 音量鍵、L3 閱星曈都能翻頁。哪一步是關鍵未逐項驗證，請保留整套 Android 順序。
+- 無名：GBK、Big5、英文斷字表改用小紙的 deflate 版，首次使用解到 PSRAM。解開後與原表逐筆相同。兩台都加上首次使用的等待，避免兩個工作同時用到時拿到空表。
+- 藍牙頁：診斷框只在設定按鍵逾時、連到一半失敗、通道沒開成時出現，收到新按鍵就收起；按鍵設定收成一行，點了展開。
+- 金鑰存滿：以前 `store_status_cb` 沒設，第 5 台的金鑰存不進去。新增 `key_store_full()`，先清不在清單裡的殘留，再清最久沒用的；清單淘汰時同時刪金鑰。
+- 新增 `tools/compressed_tables_host_test.py`、`tools/ble_key_store_host_test.py`。
