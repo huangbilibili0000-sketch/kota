@@ -942,3 +942,9 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 
 ## 正式版 koko231 / kopi149（2026-12-30）
 - 使用者指示上正式版；程式與同號內測相同，只有更新來源不同。無名 s31v2-builds run-318（v2-koko231-stable.patch），小紙 picov2-builds run-181/pico-stable。
+
+## koko232 / kopi150（內測，2027-01-02）
+- **改之前的版本（要退回就用這兩版）：無名 koko231、小紙 kopi149**（同時是目前的正式版）。bin 在 main 根目錄，請勿刪除；patch 為 `src2/patches/v2-koko231.patch`、`picov2/patches/v2-kopi149.patch`。
+- 藍牙翻頁器：依原廠 v2.0.96（268777349）新增 KeyKey（以名稱前綴辨識全部通道）、Free-M、Free2-R、HBTR002-XT；已知機型最多收 8 組輸入報告，通用裝置維持 4 組。
+- KeyKey 認單一位元組 01／02、8 位元組鍵盤、音量鍵；看不懂的幀留給按鍵學習。通用鍵盤快速連按與 Boot Keyboard 依官方 0.5.0 Beta 3，兩台都開。
+- 只改 `ble_page_turner.c`、`supported_remotes.h` 與主機測試。主機模擬通過，尚未實機確認。
