@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi153",
+  "version": "2.0.0-rc110-kopi154",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi153.bin",
-  "sha256": "10992270b453ee4378648ea7d87b1260f7a5ecceb48ca5ec5a443c84f0eb6d49",
-  "notes": "小紙 2.0 kopi153 內測版\n藍牙翻頁器連線補上手機會做的步驟，改善 KeyKey 連上卻沒反應。\n請先刪除舊配對再重新配對。\n藍牙頁用滿整個畫面。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3776608
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi154.bin",
+  "sha256": "2dd160b1d42cfe45bf9016c9cddbc6c8081adeea4daa9ffd6c2937a7e6862ec9",
+  "notes": "小紙 2.0 kopi154 內測版\n閱讀器會回答藍牙翻頁器的詢問，改善 KeyKey 連上卻沒反應。\n藍牙頁按圓圈會回到書裡，不再跳首頁。\n請先刪除舊配對再重新配對。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3797584
 }
