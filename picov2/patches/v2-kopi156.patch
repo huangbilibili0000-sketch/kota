@@ -77275,7 +77275,7 @@ index c59b72c..95682ce 100644
  '''
  with tempfile.TemporaryDirectory(prefix='kiiko-ble-models-') as directory:
 diff --git a/tools/ble_turner_host_test.py b/tools/ble_turner_host_test.py
-index 4223b47..7094a1d 100644
+index 4223b47..e6547b0 100644
 --- a/tools/ble_turner_host_test.py
 +++ b/tools/ble_turner_host_test.py
 @@ -12,7 +12,7 @@ import tempfile
@@ -77365,7 +77365,7 @@ index 4223b47..7094a1d 100644
 + /* 設定按鍵逾時才跳診斷框；先前收過按鍵也要跳得出來，之後收到新的才收起 */
 + s_diag.channels=s_diag.subscribed=1;s_diag.received=5;s_ble_feedback[0]=0;s_ble_problem=false;(void)ble_receive_feedback();assert(!s_ble_problem);
 + s_ble_learning=1;s_ble_learn_at=esp_timer_get_time();wait_ms(10500);assert(ble_receive_feedback()&&s_ble_problem&&!s_ble_learning);
-+ (void)ble_receive_feedback();assert(s_ble_problem);++s_diag.received;assert(ble_receive_feedback()&&!s_ble_problem);s_ble_learn_at=esp_timer_get_time();
++ (void)ble_receive_feedback();assert(s_ble_problem);++s_diag.received;assert(ble_receive_feedback()&&!s_ble_problem);s_ble_learn_at=esp_timer_get_time();memset(&s_diag,0,sizeof(s_diag));
   // 有界队列、断连和松开不造成误绑定。/ Bound queues and ignore releases or disconnected input.
   reset_input();s_has_keyboard_page=false;s_preferred_byte=0xFF;
   for(int n=0;n<100;n++){uint8_t burst[8]={0};burst[2]=(n%2)?0x4b:0;ingest_report(burst,8);}
