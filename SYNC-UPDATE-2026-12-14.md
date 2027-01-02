@@ -974,3 +974,11 @@ OTA 下載凍結根因修正（實機 koko91 下載 koko92 凍結 23%，前次�
 - 可改鍵裝置有一般報告時不再訂閱 Boot Keyboard（通道會顯示 5/6，屬正常）。
 - 診斷多「回答 次數:代碼」，用 `--wrap=ble_att_tx` 計算我們回答過幾次。
 - 藍牙頁與掃描頁按圓圈（UI_KEY_2）改為回上一層。
+
+## koko237 / kopi155（內測，2027-01-02）
+- **改之前的版本：無名 koko236、小紙 kopi154**。
+- koko236 實機「回答 0」：翻頁器沒問過閱讀器，上一版的推測不成立。使用者確認同一支 KeyKey 在 iPhone、文石、掌閱都正常；閱讀器綠燈、藍燈都零通知。NimBLE 從 ACL 到 NOTIFY_RX 的路徑看過，沒有會丟掉的地方。
+- 可改鍵裝置改照 Android 的順序：MTU → GAP／GATT／裝置資訊／電量服務的特徵與讀值 → 輸出與功能報告 → HID Information → 描述符 → 整份 Report Map → 只開一般輸入報告 → 訂閱服務變更與電量 → 送鍵盤燈號 0 → 套用 PPCP 連線參數。不再寫 Protocol Mode、不送 Exit Suspend、不先關再開。
+- 診斷：確認（讀回 CCCD 真的開著的數量）、封包總數與最近 ATT 代碼（`--wrap=ble_l2cap_rx`，1B＝按鍵）、連線間隔與延遲、型號／韌體／PnP。
+- 新增 `tools/ble_android_host_test.py`：假翻頁器跑完整流程，兩機原始碼都通過。
+- 建置腳本列檔案清單改用 sed，避免 head 提早關閉造成 141。

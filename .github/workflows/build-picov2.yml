@@ -32,7 +32,7 @@ jobs:
           if [ -z "$patch" ]; then echo "no picov2 patch yet"; exit 1; fi  # 只有推 patch 才會觸發
           echo "PATCH=$(basename "$patch")" >> "$GITHUB_ENV"
           git apply --binary "$patch"
-          git status --short | head -50
+          git status --short | sed -n 1,50p
       - name: Build Pico
         shell: bash
         working-directory: src
