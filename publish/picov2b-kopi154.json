@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi154",
+  "bin": "Pico-update_2.0.0-rc110-kopi154.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-186/pico/kiikoread-pico-2.0.0-rc110-kopi154.bin",
+  "sha256": "2dd160b1d42cfe45bf9016c9cddbc6c8081adeea4daa9ffd6c2937a7e6862ec9",
+  "size": 3797584,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi154 內測版\n閱讀器會回答藍牙翻頁器的詢問，改善 KeyKey 連上卻沒反應。\n藍牙頁按圓圈會回到書裡，不再跳首頁。\n請先刪除舊配對再重新配對。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi154-beta-20270102-a1"
+}
