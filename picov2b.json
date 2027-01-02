@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi149",
+  "version": "2.0.0-rc110-kopi150",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi149.bin",
-  "sha256": "831eea3515861063711424d4c2ca8c3e1f3221b8dc5e7c30bd012b2d7322a9e2",
-  "notes": "小紙 2.0 kopi149 內測版\n閱讀背景可讀更多圖檔：GIF、BMP、交錯式 PNG，手機照片會自動轉正。\n讀不了的圖會提示先轉檔。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3768864
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi150.bin",
+  "sha256": "4d3a6e8306fdd30822b6a7a3df0545e73c5e023a629166b6fe0f4a2ccba14276",
+  "notes": "小紙 2.0 kopi150 內測版\n藍牙翻頁器新增 KeyKey、Free-M、Free2-R、HBTR002-XT。\nKeyKey 按一下翻一頁，按住不連翻。\n音量鍵可直接翻頁，鍵盤型可快速連按。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3770464
 }
