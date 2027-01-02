@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi152",
+  "bin": "Pico-update_2.0.0-rc110-kopi152.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-184/pico/kiikoread-pico-2.0.0-rc110-kopi152.bin",
+  "sha256": "8fdff75eef66a294f14cbce163cba16377254918892367542a25642f78efa85f",
+  "size": 3773200,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi152 內測版\n藍牙移到閱讀介面底部，設定頁那一列刪除。\n底部改成：目錄、書籤、設定、文字、藍牙、同步。\n藍牙 3 分鐘沒連上會自動關閉。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi152-beta-20270102-a1"
+}
