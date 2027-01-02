@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc110-kopi150",
+  "version": "2.0.0-rc110-kopi151",
   "project": "Read_Pico",
   "board": "RDP-G01-W",
   "layout": "pico-dual-4m-v1",
   "minimum_base_version": "0.3.3-rc72",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi150.bin",
-  "sha256": "4d3a6e8306fdd30822b6a7a3df0545e73c5e023a629166b6fe0f4a2ccba14276",
-  "notes": "小紙 2.0 kopi150 內測版\n藍牙翻頁器新增 KeyKey、Free-M、Free2-R、HBTR002-XT。\nKeyKey 按一下翻一頁，按住不連翻。\n音量鍵可直接翻頁，鍵盤型可快速連按。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 3770464
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Pico-update_2.0.0-rc110-kopi151.bin",
+  "sha256": "fd940e0f5283314a71f6c4589d713c3f7d33e46553e8103545f16f62bc95bedb",
+  "notes": "小紙 2.0 kopi151 內測版\n藍牙翻頁器：接上所有按鍵通道，改過名字的也能用。\n連上後顯示通道和收到的按鍵。\n藍牙頁加寬，字都在框內；「學習」改「設定按鍵」。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 3772720
 }

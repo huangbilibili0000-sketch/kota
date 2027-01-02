@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "2.0.0-rc118-koko232",
+  "version": "2.0.0-rc118-koko233",
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko232.bin",
-  "sha256": "14de9ccfd28548c470aab3c2af21c7816f8e5ab27bc4858edbf1a0a300b55b3c",
-  "notes": "2.0 koko232 內測版\n藍牙翻頁器新增 KeyKey、Free-M、Free2-R、HBTR002-XT。\nKeyKey 按一下翻一頁，按住不連翻。\n音量鍵可直接翻頁，鍵盤型可快速連按。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "size": 4842800
+  "url": "https://huangbilibili0000-sketch.github.io/kota/Metalio-S31-update_2.0.0-rc118-koko233.bin",
+  "sha256": "8ef69cbfc7653a87c40b7c4765e41f6cc3f881a40e845a1d85f9e19e89f176bb",
+  "notes": "2.0 koko233 內測版\n藍牙翻頁器：接上所有按鍵通道，改過名字的也能用。\n連上後顯示通道和收到的按鍵。\n藍牙頁加寬，字都在框內；「學習」改「設定按鍵」。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "size": 4846416
 }
