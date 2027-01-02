@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko236",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko236.bin",
+  "version": "2.0.0-rc118-koko237",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko237.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-323/metalio47/kiikoread-metalio47-2.0.0-rc118-koko236.bin",
-  "sha256": "e0b0a40f98717fcc05a91ef3501fbdadea38e49020aa872d50764f3ff1695204",
-  "size": 4876304,
+  "source_path": "run-324/metalio47/kiikoread-metalio47-2.0.0-rc118-koko237.bin",
+  "sha256": "62752ec0d7277ecd3597cdde55fedf3e9036d0ff22988921a336f3f1cd575922",
+  "size": 4877696,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko236 內測版\n閱讀器會回答藍牙翻頁器的詢問，改善 KeyKey 連上卻沒反應。\n藍牙頁按圓圈會回到書裡，不再跳首頁。\n請先刪除舊配對再重新配對。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "nonce": "koko236-beta-20270102-a1"
+  "notes": "2.0 koko237 內測版\n藍牙翻頁器改照 Android 的方式連線，改善 KeyKey 連上卻沒反應。\n請先刪除舊配對再重新配對，連上後等約 10 秒再按。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "koko237-beta-20270102-a1"
 }
