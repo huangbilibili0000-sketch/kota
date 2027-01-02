@@ -1,16 +1,16 @@
 {
   "manifest": "s31v2.json",
-  "version": "2.0.0-rc118-koko234",
-  "bin": "Metalio-S31-update_2.0.0-rc118-koko234.bin",
+  "version": "2.0.0-rc118-koko235",
+  "bin": "Metalio-S31-update_2.0.0-rc118-koko235.bin",
   "source_branch": "s31v2-builds",
-  "source_path": "run-321/metalio47/kiikoread-metalio47-2.0.0-rc118-koko234.bin",
-  "sha256": "1ebcd6ac1c83ff3de7811d714f2e17619c819debe1e846e16755154edf6c338b",
-  "size": 4847184,
+  "source_path": "run-322/metalio47/kiikoread-metalio47-2.0.0-rc118-koko235.bin",
+  "sha256": "8f04dac8b62a2e1e4366cba69c8d8e5b3ae26890efb9736b115019338f7533d2",
+  "size": 4851536,
   "max_size": 5242880,
   "project": "Kiikoread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "metalio-s31-dual-5m-v1",
   "minimum_base_version": "0.3.3-rc98",
-  "notes": "2.0 koko234 內測版\n藍牙移到閱讀介面底部，設定頁那一列刪除。\n底部改成：目錄、書籤、設定、文字、藍牙、同步。\n藍牙 3 分鐘沒連上會自動關閉。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
-  "nonce": "koko234-beta-20270102-a1"
+  "notes": "2.0 koko235 內測版\n藍牙翻頁器連線補上手機會做的步驟，改善 KeyKey 連上卻沒反應。\n請先刪除舊配對再重新配對。\n藍牙頁用滿整個畫面。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "koko235-beta-20270102-a1"
 }

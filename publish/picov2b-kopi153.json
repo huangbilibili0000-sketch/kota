@@ -1,0 +1,16 @@
+{
+  "manifest": "picov2b.json",
+  "version": "2.0.0-rc110-kopi153",
+  "bin": "Pico-update_2.0.0-rc110-kopi153.bin",
+  "source_branch": "picov2-builds",
+  "source_path": "run-185/pico/kiikoread-pico-2.0.0-rc110-kopi153.bin",
+  "sha256": "10992270b453ee4378648ea7d87b1260f7a5ecceb48ca5ec5a443c84f0eb6d49",
+  "size": 3776608,
+  "max_size": 4194304,
+  "project": "Read_Pico",
+  "board": "RDP-G01-W",
+  "layout": "pico-dual-4m-v1",
+  "minimum_base_version": "0.3.3-rc72",
+  "notes": "小紙 2.0 kopi153 內測版\n藍牙翻頁器連線補上手機會做的步驟，改善 KeyKey 連上卻沒反應。\n請先刪除舊配對再重新配對。\n藍牙頁用滿整個畫面。\n修改自 kiiko，非官方，請勿商用。（待實機確認）",
+  "nonce": "kopi153-beta-20270102-a1"
+}
